@@ -1,0 +1,32 @@
+.button {
+  display: inline-flex;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.primary {
+  color: #fff;
+  background: #111;
+}
+
+.primary:hover {
+  background: #333;
+}
+
+.secondary {
+  border-color: #e5e7eb;
+  color: #111;
+  background: #fff;
+}
+
+.secondary:hover {
+  background: #f3f4f6;
+}

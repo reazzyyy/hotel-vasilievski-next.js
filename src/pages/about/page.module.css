@@ -1,0 +1,29 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.content {
+  max-width: 720px;
+  padding: 48px 32px;
+  border-radius: 16px;
+  color: var(--text-primary, #000);
+  background: var(--foreground);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 8%);
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary, #444);
+}
