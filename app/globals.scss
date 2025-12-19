@@ -1,0 +1,41 @@
+// Импорт глобальных переменных
+@import "../src/shared/styles/variables";
+@import "modern-normalize";
+
+// Используем переменные из variables.scss
+:root {
+  // Оставляем совместимость со старыми переменными
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  color: var(--color-foreground);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-alice);
+  font-weight: 400;
+  line-height: 1;
+}
