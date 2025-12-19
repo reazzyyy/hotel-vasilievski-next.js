@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${alice.variable}`}>
+    <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
         <Header />
         <main>
