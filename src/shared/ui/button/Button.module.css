@@ -1,5 +1,5 @@
 .button {
-  display: inline-flex;
+  display: flex;
   width: fit-content;
   padding: 12px 24px;
   border: 1px solid transparent;
@@ -42,7 +42,7 @@
 
 .tertiary {
   color: var(--color-text-primary);
-  background: white;
+  background: #fff;
 }
 
 .tertiary:hover:not(:disabled) {
