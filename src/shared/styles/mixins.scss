@@ -1,4 +1,5 @@
 /* stylelint-disable */
+@use "sass:math";
 
 $breakpoints: (
   xs: 340px,
@@ -46,7 +47,8 @@ $breakpoints: (
 // clamp для адаптивности
 @mixin fluid-size($property, $minSize, $maxSize, $minViewport: 360px, $maxViewport: 1920px) {
   // Вычисляем slope как безразмерное число (px/px = число)
-  $slope: ($maxSize - $minSize) / ($maxViewport - $minViewport);
+  $slope: math.div($maxSize - $minSize, $maxViewport - $minViewport) or
+    calc(($maxSize - $minSize) / ($maxViewport - $minViewport));
 
   #{$property}: clamp($minSize, #{"calc(#{$minSize} + #{$slope} * (100vw - #{$minViewport}))"}, $maxSize);
 }
