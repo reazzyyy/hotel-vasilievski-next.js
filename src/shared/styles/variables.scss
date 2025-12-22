@@ -6,11 +6,24 @@
   --color-primary-light: #eabbb7;
   --color-secondary: #cfd2d2;
   --color-secondary-hover: #f3dad8;
+  --color-secondary-light: #e5e7e8;
+
+  // Градиенты
+  --color-gradient-start: #813038;
+  --color-gradient-end: #64282f;
 
   // Фон и текст
   --color-background: #f5f6f6;
   --color-foreground: #222c;
   --color-background-secondary: #f5f5f5;
+  --color-background-balck: #252727;
+  --color-text-primary: #222;
+  --color-text-brend: #813038;
+  --color-text-neutral-600: #595f61;
+  --color-text-neutral-400: #838a8d;
+  --color-text-neutral-300: #adb3b3;
+  --color-text-white: #fff;
+  --color-text-link: #4164ee;
 
   // Акцентные цвета
   --color-error: #fb7185;
@@ -82,4 +95,13 @@
     --color-border-light: #2a2a2a;
     --color-border-dark: #404040;
   }
+}
+
+// clamp для адаптивности
+@mixin fluid-size($property, $minSize, $maxSize, $minViewport: 360px, $maxViewport: 1920px) {
+  #{$property}: clamp(
+    $minSize,
+    calc(#{$minSize} + (#{$maxSize} - #{$minSize}) * ((100vw - #{$minViewport}) / (#{$maxViewport} - #{$minViewport}))),
+    $maxSize
+  );
 }
