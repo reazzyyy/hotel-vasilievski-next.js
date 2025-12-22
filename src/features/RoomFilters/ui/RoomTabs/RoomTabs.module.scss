@@ -1,0 +1,26 @@
+.rooms {
+  &-tabs {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 28px;
+    padding: 4px;
+    border-radius: 8px;
+    background-color: #e5e7e8;
+  }
+
+  &__tab {
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #cfd2d2;
+    }
+
+    &_active {
+      color: var(--color-text-primary);
+      background-color: #cfd2d2;
+    }
+  }
+}
