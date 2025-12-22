@@ -83,3 +83,12 @@
     --color-border-dark: #404040;
   }
 }
+
+// clamp для адаптивности
+@mixin fluid-size($property, $minSize, $maxSize, $minViewport: 360px, $maxViewport: 1920px) {
+  #{$property}: clamp(
+    $minSize,
+    calc(#{$minSize} + (#{$maxSize} - #{$minSize}) * ((100vw - #{$minViewport}) / (#{$maxViewport} - #{$minViewport}))),
+    $maxSize
+  );
+}
