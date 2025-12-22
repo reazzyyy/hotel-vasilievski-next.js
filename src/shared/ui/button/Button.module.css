@@ -30,3 +30,15 @@
 .secondary:hover {
   background: #f3f4f6;
 }
+
+.white {
+  width: 267px;
+  height: 44px;
+  padding: 12px 24px;
+  font-family: var(--font-manrope);
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  background: #FFF;
+  text-wrap: nowrap;
+}

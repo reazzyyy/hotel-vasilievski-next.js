@@ -29,6 +29,12 @@ a {
   color: inherit;
 }
 
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 h1,
 h2,
 h3,
@@ -38,4 +44,17 @@ h6 {
   font-family: var(--font-alice);
   font-weight: 400;
   line-height: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (width <= 768px) {
+  .container {
+    padding: 0 16px;
+  }
 }
