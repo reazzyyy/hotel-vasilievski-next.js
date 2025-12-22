@@ -7,7 +7,7 @@
   background-color: #fff;
 }
 
-.descriptionContainer {
+.description-container {
   display: flex;
   padding: 0 24px 24px;
   flex-direction: column;
@@ -37,9 +37,13 @@
       content: "";
     }
   }
+
+  &-title {
+    color: var(--color-text-neutral-400);
+  }
 }
 
-.priceContainer {
+.price-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,4 +51,6 @@
 
 .price {
   font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
