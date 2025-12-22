@@ -18,7 +18,6 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
-        <Header />
         <main>
           {children}
 

@@ -1,4 +1,5 @@
 export default async function RentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <div>RentPage {id}</div>;
+
+  return <div>RentPageDetail {id}</div>;
 }
