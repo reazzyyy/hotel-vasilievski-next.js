@@ -53,22 +53,17 @@ h6 {
   padding: 0 20px;
 }
 
-@media (width <= 768px) {
-  .container {
-    padding: 0 16px;
-  }
-}
-
-h4, p {
-    font-family: var(--font-manrope);
-    font-weight: 600;
-    line-height: 100%;
+h4,
+p {
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  line-height: 100%;
 }
 
 span {
   font-family: var(--font-manrope);
+  font-size: 16px;
   font-weight: 500;
-  @include fluid-size(font-size, 16px, 16px);
 }
 
 h1 {
@@ -80,7 +75,7 @@ h2 {
 }
 
 h3 {
-  @include fluid-size(font-size, 32px, 32px);
+  font-size: 32px;
 }
 
 h4 {
@@ -92,9 +87,8 @@ p {
 }
 
 .text-sm {
-  @include fluid-size(font-size, 14px, 14px);
+  font-size: 14px;
 }
-
 
 ul {
   margin: 0;
