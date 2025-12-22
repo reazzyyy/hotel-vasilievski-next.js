@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'icon';
   icon?: string;
   link?: string;
 };

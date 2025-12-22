@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import styles from './page.module.scss';
+import { Button } from '@shared/ui/button/Button';
+import Image from 'next/image';
 
 export default function UiKitPage() {
   return (
@@ -18,6 +20,20 @@ export default function UiKitPage() {
         <h4>Заголовок H4 — мелкий заголовок</h4>
         <p>Базовый текст абзаца. Используется для обычных описаний, параграфов и длинных текстов в макетах.</p>
         <span className={'text-sm'}>Текст в span для подписей/лейблов.</span>
+      </section>
+
+      <section className={styles['section-typography']}>
+        <h2>Кнопки</h2>
+        <Button>Primary</Button>
+        <Button variant="primary" disabled>Primary disabled</Button>
+        <Button variant="primary"><Image src="/globe.svg" alt="arrow-right" width={16} height={16} />Primary with icon</Button>
+        <Button variant="icon"><Image src="/globe.svg" alt="arrow-right" width={16} height={16} /></Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="secondary" disabled>Secondary disabled</Button>
+        <Button variant="secondary"><Image src="/globe.svg" alt="arrow-right" width={16} height={16} />Secondary with icon</Button>
+        <Button variant="tertiary">Tertiary</Button>
+        <Button variant="tertiary" disabled>Tertiary disabled</Button>
+        <Button variant="tertiary"><Image src="/globe.svg" alt="arrow-right" width={16} height={16} />Tertiary with icon</Button>
       </section>
 
       <Link href="/">На главную</Link>
