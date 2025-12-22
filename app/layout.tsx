@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.scss';
-import { Header } from '@shared/ui/header/Header';
-import { Footer } from '@shared/ui/footer/Footer';
+import { Header } from '@widgets/header/Header';
+import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
 import { manrope, alice } from '@/shared/styles/fonts';
 
