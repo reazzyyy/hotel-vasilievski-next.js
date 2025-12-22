@@ -1,16 +1,16 @@
 .button {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   padding: 12px 24px;
   border: 1px solid transparent;
   border-radius: 12px;
+  border-radius: var(--radius-md);
   align-items: center;
   justify-content: center;
   gap: 8px;
   font-weight: 500;
   transition: var(--transition-base);
   cursor: pointer;
-  border-radius: var(--radius-md);
-  width: fit-content;
 }
 
 .primary {
@@ -24,12 +24,11 @@
 
 .primary:disabled {
   background: var(--color-primary-light);
-  
 }
 
 .secondary {
-  background: var(--color-secondary);
   color: var(--color-text-primary);
+  background: var(--color-secondary);
 }
 
 .secondary:hover:not(:disabled) {
@@ -37,18 +36,18 @@
 }
 
 .secondary:disabled {
-  background: var(--color-secondary-light);
   color: var(--color-text-neutral-400);
+  background: var(--color-secondary-light);
 }
 
 .tertiary {
-  background: white;
   color: var(--color-text-primary);
+  background: #fff;
 }
 
 .tertiary:hover:not(:disabled) {
-  background: var(--color-secondary-light);
   color: var(--color-text-primary);
+  background: var(--color-secondary-light);
 }
 
 .icon {
