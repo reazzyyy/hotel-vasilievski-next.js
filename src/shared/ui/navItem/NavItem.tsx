@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import style from './NavItem.module.scss'
 
 type NavigationItemProps = {
   label: string;
@@ -7,5 +8,5 @@ type NavigationItemProps = {
 
 
 export function NavItem({ label, href }: NavigationItemProps) {
-  return <Link href={href}>{label}</Link>;
+  return <Link className={style.link} href={href}>{label}</Link>;
 };
