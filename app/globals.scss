@@ -1,6 +1,6 @@
 // Импорт глобальных переменных
-@import "../src/shared/styles/index";
-@import "modern-normalize";
+@use "../src/shared/styles/index" as *;
+@use "modern-normalize";
 
 * {
   box-sizing: border-box;
