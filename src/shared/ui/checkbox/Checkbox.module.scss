@@ -49,3 +49,19 @@
   line-height: 1.1;
   color: #222;
 }
+
+.checkbox.error .checkmark {
+  border-color: #e53935;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error-message {
+  font-size: 12px;
+  line-height: 1.2;
+  color: #e53935;
+}

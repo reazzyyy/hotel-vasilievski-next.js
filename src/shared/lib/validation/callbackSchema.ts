@@ -1,0 +1,12 @@
+import { z } from 'zod';
+
+export const callbackSchema = z.object({
+  name: z.string().min(2, 'Минимум 2 символа'),
+  phone: z.string().regex(/^\+?[0-9]{10,15}$/, 'Неверный формат телефона'),
+  message: z.string().optional(),
+  privacyPolicy: z.boolean().refine((value) => value, {
+    message: 'Необходимо согласие',
+  }),
+});
+
+export type CallbackFormData = z.infer<typeof callbackSchema>;

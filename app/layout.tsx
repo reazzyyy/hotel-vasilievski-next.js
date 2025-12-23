@@ -22,7 +22,11 @@ export default function RootLayout({
         <main>
           {children}
 
-          <Callback />
+          <Callback
+            title="Заказать обратный звонок"
+            description="Оставьте ваш номер телефона, и мы расскажем вам, как классно провести время в нашем отеле!"
+            variant="textarea"
+          />
         </main>
         <Footer />
       </body>
