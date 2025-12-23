@@ -1,18 +1,23 @@
 @import "../../shared/styles/mixins";
 
-.header-wrapper {
+.header {
   position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 0;
-  border-radius: 12px;
-  background: var(--color-text-white);
-  border: solid 2px var(--color-primary-border);
   z-index: 10000;
 }
 
+.header-wrapper {
+  position: relative;
+  z-index: 2; /* Выше dropdown-panel */
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  border: solid 2px var(--color-primary-border);
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-text-white);
+  anchor-name: --header;
+}
 
 .nav {
   display: flex;
@@ -21,19 +26,19 @@
 
 .menu {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   margin: 0;
   padding: 0;
+  align-items: center;
+  justify-content: space-between;
 
   li {
-    list-style: none;
-    transition: color 0.2s ease;
     padding: 10px 12px;
-    @include fluid-size(font-size, 16px, 16px);
+    transition: color 0.2s ease;
+    list-style: none;
 
+    @include fluid-size(font-size, 16px, 16px);
   }
-  
+
   li:hover {
     color: var(--color-primary);
     transition: color 0.2s ease;
@@ -56,56 +61,58 @@
 
 .right-item {
   display: flex;
-  align-items: center;
   flex-direction: column;
+  align-items: center;
   gap: 3px;
 
   span {
     color: var(--color-text-neutral-400);
+
     @include fluid-size(font-size, 12px, 12px);
   }
-
 }
 
 .phone {
-  @include fluid-size(font-size, 17px, 18px);
   font-weight: 600;
+
+  @include fluid-size(font-size, 17px, 18px);
 }
 
 .button {
   display: inline-flex;
-  align-items: center;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #64282f;
-  color: #fff;
+  align-items: center;
   text-decoration: none;
+  color: #fff;
+  background: #64282f;
 }
 
 /* ---------- Dropdown Panel ---------- */
 .dropdown-panel {
-  z-index:0;
   position: absolute;
-  left: 0;
-  right: 0;
+  z-index: 1; /* Ниже header-wrapper (z-index: 2) */
   top: 100%;
+  left: 50%;
+  width: 100%;
+  max-width: 1720px;
+  margin-top: -16px; /* Подтянуть под шапку */
   padding: 16px 0;
-  background: var(--color-secondary-light);
-
-  opacity: 0;
-  transform: translateY(0);
-  padding-top: 11px;
-  pointer-events: none;
+  padding-top: 24px; /* Компенсация margin-top */
   border-radius: 12px;
-
-  transition: opacity 250ms ease, transform 250ms ease;
-
-
+  opacity: 0;
+  background: var(--color-secondary-light);
+  transform: translate(-50%, -10px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+  pointer-events: none;
+  position-anchor: --header;
 }
 
 .panel-open {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
   pointer-events: auto;
 }
 
@@ -113,11 +120,9 @@
   display: flex;
   flex-direction: column;
 
- & .link {
+  & .link {
     padding: 10px 12px;
-
-}
-  
+  }
 }
 
 /* ---------- Dropdown Trigger & Icon ---------- */
@@ -138,38 +143,37 @@
 
 .icon-wrapper img {
   display: block;
-  transition: transform 200ms;
   transform-origin: 50% 60%; /* slightly down from center */
+  transition: transform 200ms;
 }
 
 .icon-open {
   transform: rotate(180deg);
 }
 
-
-@include bp (lg) {
-
+@include bp(lg) {
 }
+
 .menu-wrapper {
-  z-index:0;
   position: absolute;
-  left: 0;
-  right: 0;
+  z-index: 0;
   top: 100%;
+  right: 0;
+  left: 0;
   padding: 16px 0;
-  background: var(--color-secondary-light);
-
-  opacity: 0;
-  transform: translateY(0);
   padding-top: 11px;
-  pointer-events: none;
   border-radius: 12px;
-
-  transition: opacity 250ms ease, transform 250ms ease;
+  opacity: 0;
+  background: var(--color-secondary-light);
+  transform: translateY(0);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+  pointer-events: none;
 }
 
 .menu-open {
   opacity: 1;
-  pointer-events: auto;
   transform: translateY(0);
+  pointer-events: auto;
 }
