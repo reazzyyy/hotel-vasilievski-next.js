@@ -5,8 +5,8 @@ import { ByTimeProps } from './type';
 
 export function ByTimeCard(props: ByTimeProps) {
   return (
-    <div className={styles.byTimeCard}>
-      <div className={styles.byTimeCard__left}>
+    <div className={styles['by-time-card']}>
+      <div className={styles['by-time-card-left']}>
         {props.category.map((category, index) => (
           <div key={index} className={styles.category}>
             <Image src={category.icon} alt={category.title} width={36} height={36} />
@@ -36,9 +36,16 @@ export function ByTimeCard(props: ByTimeProps) {
           </div>
         </div>
       </div>
-      <div className={styles.byTimeCard__right}>
+      <div className={styles['by-time-card-right']}>
         {props.images.map((item, idx) => (
-          <Image key={`${idx}`} src={item} alt="" width={414} height={496} className={styles.image} />
+          <Image
+            key={`${idx}`}
+            src={item}
+            alt="Изображения досугов"
+            width={414}
+            height={496}
+            className={styles.image}
+          />
         ))}
       </div>
     </div>

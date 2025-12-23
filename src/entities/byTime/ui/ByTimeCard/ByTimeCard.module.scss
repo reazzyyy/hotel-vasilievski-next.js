@@ -1,30 +1,26 @@
-.byTimeCard {
-  position: sticky;
-  top: 120px;
+@use "../../../../shared/styles/mixins.scss" as *;
+
+.by-time-card {
   display: flex;
-  border: 2px solid rgb(245 246 246 / 100%);
+  border: 2px solid var(--color-background);
   border-radius: 12px;
   justify-content: space-between;
   background-color: #fff;
   box-shadow: 2px 10px 11px 0 rgb(34 34 34 / 2%);
 
-  &:nth-of-type(2) {
-    top: 240px;
-  }
-
-  &:nth-of-type(3) {
-    top: 360px;
-  }
-
-  &__left {
+  &-left {
     display: flex;
     max-width: 705px;
     padding: 40px 0 40px 40px;
     flex-direction: column;
     justify-content: space-between;
+
+    @include bp(xxl) {
+      padding: 20px;
+    }
   }
 
-  &__right {
+  &-right {
     display: flex;
     padding: 12px 12px 12px 0;
     gap: 8px;
@@ -36,25 +32,55 @@
     }
   }
 
-  &:nth-of-type(1) .byTimeCard__right img:last-of-type {
+  &:nth-of-type(1) .by-time-card-right img:last-of-type {
     max-width: 271px;
   }
 
-  &:nth-of-type(2) .byTimeCard__right img:first-of-type {
+  &:nth-of-type(2) .by-time-card-right img:first-of-type {
     max-width: 271px;
   }
 
-  &:nth-of-type(3) .byTimeCard__right img {
+  &:nth-of-type(3) .by-time-card-right img {
     max-width: 225px;
   }
 
   @include bp(xxl) {
+    flex-direction: column-reverse;
+
+    & .by-time-card-right img:not(:first-child) {
+      display: none;
+    }
+
+    & .by-time-card-right {
+      padding: 4px;
+
+      img {
+        min-width: 100%;
+        border-radius: 12px;
+      }
+    }
+  }
+
+  @include bp(md) {
+    & .by-time-card-right {
+      padding: 4px;
+
+      img {
+        max-height: 240px;
+        border: 4px solid var(--color-text-white);
+      }
+    }
   }
 }
 
 .category {
   display: flex;
+  align-items: center;
   gap: 12px;
+
+  @include bp(xxl) {
+    margin-bottom: 12px;
+  }
 }
 
 .info {
@@ -64,7 +90,14 @@
   padding: 8px 12px;
   border-radius: 12px;
   align-items: center;
-  background-color: #f5f6f6;
+  background-color: var(--color-background);
+
+  @include bp(xxl) {
+    min-width: 279px;
+    flex-direction: column;
+    align-items: unset;
+    gap: 8px;
+  }
 
   & .characteristic {
     display: flex;
@@ -81,14 +114,18 @@
         height: 12px;
         margin: 0 12px;
         align-items: center;
-        color: #cfd2d2;
+        color: var(--color-secondary);
         content: "|";
+
+        @include bp(xxl) {
+          display: none;
+        }
       }
     }
   }
 
   span {
-    color: rgb(131 138 141 / 100%);
+    color: var(--color-text-neutral-400);
   }
 }
 
@@ -97,11 +134,20 @@
   font-family: var(--font-manrope);
   font-size: 18px;
   font-weight: 600;
-  color: rgb(89 95 97 / 100%);
+  color: var(--color-text-neutral-600);
 }
 
 .buttons {
   display: flex;
   gap: 12px;
   text-wrap: nowrap;
+
+  @include bp(md) {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+      width: 100%;
+    }
+  }
 }
