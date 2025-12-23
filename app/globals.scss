@@ -15,6 +15,10 @@
   --foreground: var(--color-foreground);
 }
 
+html {
+  line-height: 1;
+}
+
 body {
   font-family: var(--font-family-base);
   font-weight: 600;
