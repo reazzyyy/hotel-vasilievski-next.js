@@ -86,22 +86,13 @@
 }
 
 // Темная тема
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #0a0a0a;
-    --color-foreground: #ededed;
-    --color-background-secondary: #1a1a1a;
-    --color-border: #333;
-    --color-border-light: #2a2a2a;
-    --color-border-dark: #404040;
-  }
-}
-
-// clamp для адаптивности
-@mixin fluid-size($property, $minSize, $maxSize, $minViewport: 360px, $maxViewport: 1920px) {
-  #{$property}: clamp(
-    $minSize,
-    calc(#{$minSize} + (#{$maxSize} - #{$minSize}) * ((100vw - #{$minViewport}) / (#{$maxViewport} - #{$minViewport}))),
-    $maxSize
-  );
-}
+// @media (prefers-color-scheme: dark) {
+//   :root {
+//     --color-background: #0a0a0a;
+//     --color-foreground: #ededed;
+//     --color-background-secondary: #1a1a1a;
+//     --color-border: #333;
+//     --color-border-light: #2a2a2a;
+//     --color-border-dark: #404040;
+//   }
+// }
