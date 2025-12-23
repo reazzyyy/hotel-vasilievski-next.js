@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.scss';
+import { Header } from '@shared/ui/header/Header';
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
 import { manrope, alice } from '@/shared/styles/fonts';
@@ -19,6 +20,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
+        <Header />
         <main>
           {children}
 
