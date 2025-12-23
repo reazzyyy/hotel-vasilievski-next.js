@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.scss';
 import { Footer } from '@widgets/footer/Footer';
-import { Callback } from '@features/callback/Callback';
+import { Callback } from '@features/Сallback/ui/Callback';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';

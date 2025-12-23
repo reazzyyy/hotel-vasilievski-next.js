@@ -10,7 +10,14 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   link?: string;
 };
 
-export function Button({ children, className, variant = 'primary', icon = '', link = '', ...rest }: ButtonProps) {
+export default function Button({
+  children,
+  className,
+  variant = 'primary',
+  icon = '',
+  link = '',
+  ...rest
+}: ButtonProps) {
   return (
     <button className={clsx(styles.button, styles[variant], className)} {...rest}>
       {link ? <Link href={link}>{children}</Link> : children}

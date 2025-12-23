@@ -1,0 +1,90 @@
+.callback {
+  display: flex;
+
+  &-container {
+    position: relative;
+    padding: 80px 0;
+    border-radius: 16px;
+    background-color: var(--color-primary);
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 25%;
+      height: 100%;
+      background-image: url("/callback-before.svg");
+      background-position: left top;
+      background-repeat: no-repeat;
+      background-size: cover;
+      content: "";
+    }
+
+    &::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 20%;
+      height: 100%;
+      background-image: url("/callback-after.svg");
+      background-position: right bottom;
+      background-repeat: no-repeat;
+      background-size: cover;
+      content: "";
+    }
+  }
+
+  & h2,
+  p {
+    margin-bottom: 30px;
+    text-align: center;
+    color: #fff;
+  }
+
+  & p {
+    max-width: 570px;
+    justify-self: center;
+    color: rgb(255 255 255 / 60%);
+  }
+
+  &__form {
+    display: flex;
+    width: 570px;
+    border: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    gap: 8px;
+  }
+
+  &__inputs {
+    display: flex;
+    border: none;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &__link {
+    color: #fff;
+  }
+
+  &__checkbox {
+    display: flex;
+    margin-bottom: 12px;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 1.1;
+
+    & span {
+      color: rgb(255 255 255 / 40%);
+    }
+  }
+
+  &__button {
+    width: 100%;
+  }
+}

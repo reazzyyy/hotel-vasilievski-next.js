@@ -9,7 +9,7 @@ import vkIcon from '/public/vk.svg';
 import arrowRightIcon from '/public/arrow-right.svg';
 import vasilievskyIcon from '/public/logo-grey.svg';
 import relevantIcon from '/public/relevant.svg';
-import { Button } from '@shared/ui';
+import Button from '@shared/ui/button/Button';
 
 export function Footer() {
   return (

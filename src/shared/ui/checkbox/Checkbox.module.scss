@@ -1,0 +1,51 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkmark {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #99a9c1;
+  border-radius: 4px;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.input:checked + .checkmark {
+  border-color: #222;
+  background-color: #222;
+}
+
+.input:checked + .checkmark .icon {
+  opacity: 1;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 1.1;
+  color: #222;
+}
