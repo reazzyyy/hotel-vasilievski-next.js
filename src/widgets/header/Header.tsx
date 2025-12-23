@@ -36,16 +36,13 @@ const Menu: MenuItem[] = [
 export function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  const activeDropdownItems =
-    activeDropdown &&
-    Menu.find((item) => item.type === 'dropdown' && item.label === activeDropdown);
+  const activeDropdownItems = Menu.find(
+    (item): item is MenuItem & { type: 'dropdown' } => item.type === 'dropdown' && item.label === activeDropdown,
+  );
 
   return (
     <div className="container">
-      <div
-        className={styles['header-wrapper']}
-        onMouseLeave={() => setActiveDropdown(null)}
-      >
+      <div className={styles['header-wrapper']} onMouseLeave={() => setActiveDropdown(null)}>
         <header className={styles.header}>
           <nav className={styles.nav}>
             <ul className={styles.menu}>
@@ -53,22 +50,13 @@ export function Header() {
                 const isOpen = activeDropdown === item.label;
 
                 return (
-                  <li
-                    key={item.label}
-                    onMouseEnter={() =>
-                      item.type === 'dropdown' && setActiveDropdown(item.label)
-                    }
-                  >
+                  <li key={item.label} onMouseEnter={() => item.type === 'dropdown' && setActiveDropdown(item.label)}>
                     {item.type === 'link' ? (
                       <NavItem label={item.label} href={item.href} />
                     ) : (
                       <div className={styles['dropdown-trigger']}>
                         {item.label}
-                        <div
-                          className={`${styles['icon-wrapper']} ${
-                            isOpen ? styles['icon-open'] : ''
-                          }`}
-                        >
+                        <div className={`${styles['icon-wrapper']} ${isOpen ? styles['icon-open'] : ''}`}>
                           <Image src={ArrowIcon} alt="Стрелка" width={16} height={16} />
                         </div>
                       </div>
@@ -78,11 +66,7 @@ export function Header() {
               })}
             </ul>
 
-            <Image
-              src={vasilievskyLogo}
-              alt="Васильевский парк отель"
-              priority
-            />
+            <Image src={vasilievskyLogo} alt="Васильевский парк отель" priority />
 
             <div className={styles.right}>
               <div className={styles['right-item']}>
@@ -99,11 +83,7 @@ export function Header() {
             </div>
           </nav>
 
-          <div
-            className={`${styles['dropdown-panel']} ${
-              activeDropdownItems ? styles['panel-open'] : ''
-            }`}
-          >
+          <div className={`${styles['dropdown-panel']} ${activeDropdownItems ? styles['panel-open'] : ''}`}>
             <div className={styles['dropdown-content']}>
               {activeDropdownItems?.items.map((item) => (
                 <NavItem key={item.href} label={item.label} href={item.href} />
