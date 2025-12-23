@@ -1,17 +1,36 @@
+import { NavItem } from '../navItem/NavItem';
+import { Dropdown } from '../dropdown/Dropdown';
 import styles from './Header.module.scss';
-import Link from 'next/link';
+
+// простые пункты меню (без дропдауна)
+const navItems = [
+  { label: 'Отель', href: '/' },
+  { label: 'Ресторан', href: '/restaurant' },
+  { label: 'Контакты', href: '/contacts' },
+];
+
 export function Header() {
   return (
-    <div className={styles.header}>
-      Header
-      <ul>
-        <li>
-          <Link href="/">Home</Link>
-        </li>
-        <li>
-          <Link href="/about">About</Link>
-        </li>
-      </ul>
-    </div>
+    <header className={styles.header}>
+      <nav className={styles.nav}>
+        <ul>
+          {navItems.map((item) => (
+            <li key={item.label}>
+              <NavItem label={item.label} href={item.href} />
+            </li>
+          ))}
+
+          <li>
+            <Dropdown
+              label="Номера"
+              items={[
+                { label: 'Стандарт', href: '/rooms/standard' },
+                { label: 'Люкс', href: '/rooms/lux' },
+              ]}
+            />
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 }

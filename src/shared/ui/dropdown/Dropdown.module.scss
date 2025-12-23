@@ -1,0 +1,46 @@
+.container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  /* триггер: текст + иконка стрелки (иконку потом добавишь псевдоэлементом или svg) */
+  .trigger {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  /* выпадающее меню */
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  
+    min-width: 160px;
+    margin-top: 8px;
+    padding: 8px 0;
+  
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  
+    display: none; /* по умолчанию скрыто */
+    z-index: 10;
+  }
+  
+  /* показываем меню при ховере на весь контейнер */
+  .container:hover .menu {
+    display: block;
+  }
+
+  .item {
+    padding: 8px 12px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  
+  .item:hover {
+    background: #f3f3f3;
+  }
+
