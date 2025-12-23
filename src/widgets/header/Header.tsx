@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { NavItem } from '../navItem/NavItem';
+import { NavItem } from '../../shared/ui/navItem/NavItem';
 import styles from './Header.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
@@ -84,7 +84,6 @@ export function Header() {
               priority
             />
 
-            {/* Статичный правый блок */}
             <div className={styles.right}>
               <div className={styles['right-item']}>
                 <input type="search" placeholder="Поиск" />
@@ -100,7 +99,6 @@ export function Header() {
             </div>
           </nav>
 
-          {/* Dropdown Panel */}
           <div
             className={`${styles['dropdown-panel']} ${
               activeDropdownItems ? styles['panel-open'] : ''
