@@ -1,0 +1,14 @@
+.by-time {
+  &-wrapper {
+    &__title {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    &__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+  }
+}

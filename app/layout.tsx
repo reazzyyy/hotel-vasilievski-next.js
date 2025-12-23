@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.scss';
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
+import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -23,6 +24,7 @@ export default function RootLayout({
           {children}
 
           <Callback />
+          <ByTimeSection />
         </main>
         <Footer />
       </body>
