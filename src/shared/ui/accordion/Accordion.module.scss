@@ -1,0 +1,101 @@
+// Accordion.module.scss
+@use "../../../shared/styles/mixins.scss" as *;
+
+.accordion {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+.item {
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: var(--color-text-white);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span:nth-of-type(2) {
+    display: flex;
+    padding: 10px;
+    border-radius: 12px;
+    align-items: center;
+    background-color: var(--color-secondary);
+
+    @include bp(md) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  width: 100%;
+  padding: 24px;
+  border: none;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+
+  @include bp(md) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.title {
+  flex: 1;
+  font-family: var(--font-alice);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+.iconSvg {
+  .horizontalLine {
+    transition: transform 0.3s ease;
+  }
+
+  .verticalLine {
+    transform-origin: center;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &.open {
+    .verticalLine {
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.contentWrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+
+  .open & {
+    max-height: 500px;
+  }
+}
+
+.content {
+  max-width: 720px;
+  padding: 0 24px 24px;
+  font-family: var(--font-manrope);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-neutral-600);
+  text-wrap: wrap;
+
+  @include bp(md) {
+    padding: 0;
+  }
+}
