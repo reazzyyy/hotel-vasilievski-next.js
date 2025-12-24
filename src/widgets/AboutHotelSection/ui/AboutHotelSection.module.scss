@@ -1,0 +1,111 @@
+@use "../../../shared/styles/mixins.scss" as *;
+
+.about-hotel {
+  &--flex {
+    display: flex;
+    align-items: center;
+
+    @include bp(xxlCustom) {
+      flex-direction: column;
+    }
+  }
+
+  &-sliders {
+    position: relative;
+    max-width: 850px;
+    height: 560px;
+    border-radius: 12px;
+
+    @include bp(lg) {
+      max-width: 100%;
+    }
+  }
+
+  & .title {
+    margin-bottom: 40px;
+  }
+
+  & .header {
+    max-width: 810px;
+    margin-left: 60px;
+  }
+
+  & .description {
+    font-family: var(--font-manrope);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 160%;
+  }
+
+  & .controls {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 24px;
+    display: flex;
+    width: 95%;
+    justify-content: space-between;
+
+    button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 8px;
+      font-weight: 200;
+      color: var(--color-text-white);
+      background: #ffffff1a;
+      backdrop-filter: blur(56px);
+      cursor: pointer;
+
+      &[disabled] {
+        opacity: 0.5;
+        backdrop-filter: none;
+      }
+    }
+  }
+
+  &-info {
+    display: flex;
+    margin-top: 24px;
+    margin-bottom: 85px;
+    justify-content: space-between;
+
+    @include bp(xxxlCustom) {
+      margin-bottom: 40px;
+      gap: 10px;
+    }
+
+    > div {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      span:first-of-type {
+        margin-bottom: 12px;
+        font-family: var(--font-alice);
+        font-size: 48px;
+        font-weight: 400;
+        line-height: 90%;
+
+        @include bp(xxxlCustom) {
+          font-size: 36px;
+        }
+      }
+
+      span:last-of-type {
+        font-family: var(--font-manrope);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 160%;
+        color: var(--color-text-neutral-600);
+        text-wrap: wrap;
+      }
+    }
+
+    hr {
+      background-color: var(--color-secondary);
+    }
+  }
+}
