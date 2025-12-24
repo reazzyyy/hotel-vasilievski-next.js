@@ -1,5 +1,5 @@
 'use client';
-import { Children, useState } from 'react';
+import { useState } from 'react';
 import styles from './Accordion.module.scss';
 import clsx from 'clsx';
 import type { AccordionItemProps } from './model';
