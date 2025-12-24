@@ -24,7 +24,6 @@ export default function RootLayout({
           {children}
 
           <Callback />
-          <ByTimeSection />
         </main>
         <Footer />
       </body>
