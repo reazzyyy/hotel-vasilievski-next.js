@@ -49,9 +49,6 @@
   }
 }
 
-.logo {
-  margin: 0 15px;
-}
 
 .right {
   display: flex;
@@ -86,6 +83,11 @@
   text-decoration: none;
   color: #fff;
   background: #64282f;
+}
+
+.header-input {
+  max-width: 172px;
+  width: 100%;
 }
 
 /* ---------- Dropdown Panel ---------- */

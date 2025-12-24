@@ -22,7 +22,7 @@ export default function RootLayout({
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
         <HeaderDesktop />
-        {/* <HeaderLaptop /> */}
+        <HeaderLaptop />
         <main>
           {children}
 

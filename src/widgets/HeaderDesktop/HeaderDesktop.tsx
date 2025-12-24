@@ -7,6 +7,7 @@ import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import clsx from 'clsx';
+import {Input} from '../../shared/ui/input/Input'
 
 type MenuItem =
   | { type: 'link'; label: string; href: string }
@@ -121,7 +122,7 @@ export function HeaderDesktop() {
 
             <div className={styles.right}>
               <div className={styles['right-item']}>
-                <input type="search" placeholder="Поиск" />
+              <Input placeholder="Поиск" className={styles['header-input']}/>
               </div>
               <div className={styles['right-item']}>
                 <a className={styles.phone} href="tel:+78469226737">
