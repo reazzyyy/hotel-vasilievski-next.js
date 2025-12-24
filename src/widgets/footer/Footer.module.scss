@@ -1,4 +1,4 @@
-@import "../../shared/styles/mixins";
+@use "../../shared/styles/mixins" as *;
 
 .footer {
   padding-top: 48px;
@@ -73,6 +73,7 @@
   font-size: 32px;
   font-weight: 400;
   line-height: 100%;
+  color: var(--color-text-white);
 }
 
 .items {

@@ -1,4 +1,5 @@
 // Импорт переменных
-@import "./variables";
-@import "./mixins"; // Глобальные стили можно добавить здесь, если нужно
+@forward "./variables";
+@forward "./mixins";
+
 // Или оставить их в app/globals.css
