@@ -45,3 +45,4 @@ export const BY_TIME_SM: ByTimeProps[] = [
     buttonsText: 'Забронировать спа',
   },
 ];
+
