@@ -6,6 +6,8 @@ export type RoomCardProps = {
   characteristics: { icon: string; title: string }[];
   images: string[];
   price: string;
+  isTouchDevice?: boolean;
+  isMobile?: boolean;
 };
 
 export const ROOM_CARDS_SM: RoomCardProps[] = [
