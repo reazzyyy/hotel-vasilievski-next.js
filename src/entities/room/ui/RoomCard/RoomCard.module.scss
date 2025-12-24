@@ -1,7 +1,9 @@
+@use "../../../../shared/styles/mixins.scss" as *;
+
 .room {
   display: flex;
-  width: 415px;
   border-radius: 16px;
+  flex: 1 0 calc(25% - 20px);
   flex-direction: column;
   gap: 20px;
   background-color: #fff;
@@ -47,10 +49,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .price {
   font-size: 24px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--color-text-primary);
+
+  @include bp(md) {
+    font-size: 16px;
+  }
+}
+
+a.price-button {
+  @include bp(md) {
+    padding: 12px 18px;
+  }
 }
