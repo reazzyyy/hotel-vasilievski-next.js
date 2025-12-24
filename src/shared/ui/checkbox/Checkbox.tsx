@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import styles from './Checkbox.module.scss';
 
@@ -22,28 +22,56 @@ export default function Checkbox({
   onChangeAction,
   error,
 }: CheckboxProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const isControlled = checked !== undefined;
-  const [internalChecked, setInternalChecked] = useState(defaultChecked);
   const hasError = error && error.length > 0;
 
-  const isChecked = isControlled ? checked : internalChecked;
+  // Синхронизация для неконтролируемого режима (Server Actions)
+  useEffect(() => {
+    if (!isControlled && inputRef.current) {
+      inputRef.current.checked = defaultChecked;
+    }
+  }, [defaultChecked, isControlled]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!isControlled) {
-      setInternalChecked(e.target.checked);
-    }
     onChangeAction?.(e.target.checked);
   };
 
+  // Контролируемый режим
+  if (isControlled) {
+    return (
+      <div className={styles['checkbox-wrapper']}>
+        <label className={clsx(styles.checkbox, hasError && styles.error)} htmlFor={id}>
+          <input
+            id={id}
+            name={name || id}
+            type="checkbox"
+            className={styles.input}
+            checked={checked}
+            onChange={handleChange}
+            aria-invalid={hasError}
+          />
+          <span className={styles.checkmark}>
+            <img src="/checked.svg" alt="" className={styles.icon} />
+          </span>
+          <span className={styles.label}>{label}</span>
+        </label>
+        {hasError && <span className={styles['error-message']}>{error[0]}</span>}
+      </div>
+    );
+  }
+
+  // Неконтролируемый режим (для Server Actions)
   return (
     <div className={styles['checkbox-wrapper']}>
       <label className={clsx(styles.checkbox, hasError && styles.error)} htmlFor={id}>
         <input
+          ref={inputRef}
           id={id}
           name={name || id}
           type="checkbox"
           className={styles.input}
-          checked={isChecked}
+          defaultChecked={defaultChecked}
           onChange={handleChange}
           aria-invalid={hasError}
         />

@@ -15,12 +15,19 @@ export type FormState = {
 };
 
 export async function submitCallback(prevState: FormState, formData: FormData): Promise<FormState> {
+  console.log('=== FormData entries ===');
+  for (const [key, value] of formData.entries()) {
+    console.log(`  ${key}: ${value}`);
+  }
+
   const rawData = {
     name: formData.get('name') as string,
     phone: formData.get('phone') as string,
-    message: formData.get('message') as string | undefined,
+    message: formData.get('message') as string | null,
     privacyPolicy: formData.get('privacyPolicy') === 'on',
   };
+
+  console.log('=== Parsed rawData ===', rawData);
 
   const parsedData = callbackSchema.safeParse(rawData);
 

@@ -1,7 +1,5 @@
 'use client';
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { submitCallback, type FormState } from '../model/actions';
+import { useState, useId, useEffect } from 'react';
 import clsx from 'clsx';
 import Link from 'next/link';
 import Input from '@shared/ui/input/Input';
@@ -16,19 +14,72 @@ type CallbackProps = {
   variant?: 'textarea';
 };
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button className={styles['callback__button']} variant="tertiary" type="submit" disabled={pending}>
-      {pending ? 'Отправка...' : 'Отправить'}
-    </Button>
-  );
-}
-
-const initialState: FormState = {};
+type FormState = {
+  success?: boolean;
+  errors?: {
+    name?: string[];
+    phone?: string[];
+    message?: string[];
+    privacyPolicy?: string[];
+  };
+  error?: string;
+};
 
 export function Callback(props: CallbackProps) {
-  const [state, formAction] = useActionState(submitCallback, initialState);
+  const formId = useId();
+  const [isPending, setIsPending] = useState(false);
+  const [state, setState] = useState<FormState>({});
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    message: '',
+    privacyPolicy: false,
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
+    }));
+  };
+
+  useEffect(() => {
+    if (state.success) {
+      setFormData({
+        name: '',
+        phone: '',
+        message: '',
+        privacyPolicy: false,
+      });
+    }
+  }, [state.success]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsPending(true);
+    setState({});
+
+    try {
+      const response = await fetch('/api/callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setState(result);
+      } else {
+        setState({ success: true });
+      }
+    } catch {
+      setState({ error: 'Ошибка сети' });
+    } finally {
+      setIsPending(false);
+    }
+  };
 
   if (state.success) {
     return (
@@ -50,7 +101,7 @@ export function Callback(props: CallbackProps) {
           <h2>{props.title}</h2>
           <p>{props.description}</p>
           {state.error && <p className={styles['callback__error']}>{state.error}</p>}
-          <form action={formAction} className={styles['callback__form']}>
+          <form onSubmit={handleSubmit} className={styles['callback__form']}>
             <fieldset className={styles['callback__inputs']}>
               <Input
                 name="name"
@@ -58,6 +109,8 @@ export function Callback(props: CallbackProps) {
                 type="text"
                 placeholder="Имя*"
                 required
+                value={formData.name}
+                onChange={handleInputChange}
                 error={state.errors?.name}
               />
               <Input
@@ -66,17 +119,27 @@ export function Callback(props: CallbackProps) {
                 type="tel"
                 placeholder="Телефон*"
                 required
+                value={formData.phone}
+                onChange={handleInputChange}
                 error={state.errors?.phone}
               />
             </fieldset>
             {props.variant === 'textarea' && (
-              <Textarea name="message" placeholder="Сообщение" error={state.errors?.message} />
+              <Textarea
+                name="message"
+                placeholder="Сообщение"
+                value={formData.message}
+                onChange={handleInputChange}
+                error={state.errors?.message}
+              />
             )}
             <fieldset className={styles['callback__checkbox']}>
               <Checkbox
-                id="privacyPolicy"
+                id={`privacyPolicy-${formId}`}
                 name="privacyPolicy"
                 label="Отправляя форму, Вы соглашаетесь с "
+                checked={formData.privacyPolicy}
+                onChangeAction={(checked) => setFormData((prev) => ({ ...prev, privacyPolicy: checked }))}
                 error={state.errors?.privacyPolicy}
               />
               <Link className={styles['callback__link']} href="/privacy-policy">
@@ -85,7 +148,14 @@ export function Callback(props: CallbackProps) {
               </Link>
             </fieldset>
 
-            <SubmitButton />
+            <Button
+              className={styles['callback__button']}
+              variant="tertiary"
+              type="submit"
+              disabled={isPending}
+            >
+              {isPending ? 'Отправка...' : 'Отправить'}
+            </Button>
           </form>
         </div>
       </div>
