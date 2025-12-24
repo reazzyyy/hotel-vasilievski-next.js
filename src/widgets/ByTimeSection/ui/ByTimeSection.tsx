@@ -1,7 +1,7 @@
 import { ByTimeCard } from '@entities/byTime/ui/ByTimeCard/ByTimeCard';
 import styles from './ByTimeSection.module.scss';
-import { BY_TIME_SM } from '@entities/byTime/ui/ByTimeCard/type';
-import type { ByTimeProps } from '@entities/byTime/ui/ByTimeCard/type';
+import { BY_TIME_SM } from '@entities/byTime/model';
+import type { ByTimeProps } from '@entities/byTime/model';
 
 export function ByTimeSection() {
   return (

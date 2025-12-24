@@ -4,17 +4,9 @@ import { forwardRef, useImperativeHandle, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { PromotionCard } from '../PromotionCard/PromotionCard';
-import { PromotionCardProps } from '../PromotionCard/type';
+import type { PromotionCardProps, PromotionSliderRef, PromotionSliderProps } from '../../model';
+
 import styles from './PromotionSlider.module.scss';
-
-export type PromotionSliderRef = {
-  slideNext: () => void;
-  slidePrev: () => void;
-};
-
-interface PromotionSliderProps {
-  cards: PromotionCardProps[];
-}
 
 export const PromotionSlider = forwardRef<PromotionSliderRef, PromotionSliderProps>(({ cards }, ref) => {
   const swiperRef = useRef<SwiperType | null>(null);

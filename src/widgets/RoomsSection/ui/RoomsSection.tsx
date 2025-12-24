@@ -4,7 +4,7 @@ import { RoomTabs } from '@features/RoomFilters/ui/RoomTabs/RoomTabs';
 import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
 import styles from './RoomsSection.module.scss';
 import { Button } from '@shared/ui/button/Button';
-import { ROOM_CARDS_SM } from '@entities/room/ui/RoomCard/type';
+import { ROOM_CARDS_SM } from '@entities/room/model';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useIsMobile } from '@shared/lib';

@@ -6,6 +6,15 @@ export type PromotionCardProps = {
   images: string;
 };
 
+export type PromotionSliderRef = {
+  slideNext: () => void;
+  slidePrev: () => void;
+};
+
+export interface PromotionSliderProps {
+  cards: PromotionCardProps[];
+}
+
 export const PROMOTION_CARD_SM: PromotionCardProps[] = [
   {
     id: '1',
@@ -114,3 +123,4 @@ export const PROMOTION_CARD_ALL: PromotionCardProps[] = [
     images: '/promotion/card-1.png',
   },
 ];
+

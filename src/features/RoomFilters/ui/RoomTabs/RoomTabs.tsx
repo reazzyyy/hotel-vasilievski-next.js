@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import styles from './RoomTabs.module.scss';
 import clsx from 'clsx';
-import { ROOM_TABS } from './type';
+import { ROOM_TABS } from '../../model';
 
 export function RoomTabs({ activeTab, onTabChange }: { activeTab: string; onTabChange: (tab: string) => void }) {
   const [isOpen, setIsOpen] = useState(false);
