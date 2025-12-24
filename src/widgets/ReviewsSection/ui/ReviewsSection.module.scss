@@ -1,0 +1,28 @@
+@use "../../../shared/styles/mixins" as *;
+
+.reviews {
+  &-container {
+    max-width: 1840px;
+    padding: 80px 60px 50px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 50%, #813038 0%, #64282f 100%);
+
+    @include bp(md) {
+      padding: 40px 20px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 40px;
+    text-align: center;
+    color: #fff;
+
+    @include bp(md) {
+      text-align: left;
+    }
+  }
+
+  &__button {
+    margin: 40px auto;
+  }
+}

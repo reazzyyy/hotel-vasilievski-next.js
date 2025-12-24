@@ -28,3 +28,4 @@ export const ROOM_TABS: RoomTab[] = [
     description: 'Люкс',
   },
 ];
+
