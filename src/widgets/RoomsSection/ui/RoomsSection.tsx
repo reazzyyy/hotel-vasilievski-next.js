@@ -5,29 +5,14 @@ import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
 import styles from './RoomsSection.module.scss';
 import { Button } from '@shared/ui/button/Button';
 import { ROOM_CARDS_SM } from '@entities/room/ui/RoomCard/type';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { useDebouncedCallback } from '@shared/lib';
+import { useIsMobile } from '@shared/lib';
 
 export function RoomsSection() {
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const isMobile = useIsMobile();
   const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  const debouncedCheckIsMobile = useDebouncedCallback(() => {
-    setIsMobile(window.innerWidth <= 768);
-  }, 150);
-
-  useLayoutEffect(() => {
-    // Initial check - runs synchronously before paint
-    setIsMobile(window.innerWidth <= 768);
-
-    window.addEventListener('resize', debouncedCheckIsMobile);
-
-    return () => {
-      window.removeEventListener('resize', debouncedCheckIsMobile);
-    };
-  }, [debouncedCheckIsMobile]);
 
   useEffect(() => {
     const checkTouchDevice = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
