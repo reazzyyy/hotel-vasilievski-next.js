@@ -14,20 +14,48 @@
     position: relative;
     max-width: 850px;
     height: 560px;
-    border-radius: 12px;
+
+    img {
+      border-radius: 12px;
+      object-fit: cover;
+    }
 
     @include bp(lg) {
+      height: 320px;
+
+      img {
+        max-width: 100%;
+        height: 320px;
+      }
+    }
+
+    @include bp(md) {
       max-width: 100%;
     }
   }
 
   & .title {
     margin-bottom: 40px;
+
+    @include bp(lg) {
+      margin-bottom: 28px;
+    }
   }
 
   & .header {
     max-width: 810px;
     margin-left: 60px;
+
+    @include bp(xxlCustom) {
+      margin-top: 20px;
+      margin-left: unset;
+    }
+
+    a {
+      @include bp(lg) {
+        min-width: 100%;
+      }
+    }
   }
 
   & .description {
@@ -38,14 +66,6 @@
   }
 
   & .controls {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    left: 24px;
-    display: flex;
-    width: 95%;
-    justify-content: space-between;
-
     button {
       width: 44px;
       height: 44px;
@@ -63,6 +83,28 @@
         backdrop-filter: none;
       }
     }
+
+    button:first-of-type {
+      position: absolute;
+      z-index: 2;
+      top: 45%;
+      left: 24px;
+
+      @include bp(md) {
+        left: 10px;
+      }
+    }
+
+    button:last-of-type {
+      position: absolute;
+      z-index: 2;
+      top: 45%;
+      right: 24px;
+
+      @include bp(md) {
+        right: 10px;
+      }
+    }
   }
 
   &-info {
@@ -70,6 +112,10 @@
     margin-top: 24px;
     margin-bottom: 85px;
     justify-content: space-between;
+
+    @include bp(md) {
+      flex-direction: column;
+    }
 
     @include bp(xxxlCustom) {
       margin-bottom: 40px;
@@ -92,6 +138,10 @@
         @include bp(xxxlCustom) {
           font-size: 36px;
         }
+
+        @include bp(md) {
+          font-size: 48px;
+        }
       }
 
       span:last-of-type {
@@ -106,6 +156,13 @@
 
     hr {
       background-color: var(--color-secondary);
+    }
+
+    hr:first-of-type,
+    hr:last-child {
+      @include bp(md) {
+        display: none;
+      }
     }
   }
 }

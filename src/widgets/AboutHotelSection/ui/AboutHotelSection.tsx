@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useState, useLayoutEffect } from 'react';
+import { useRef, useState } from 'react';
+import { useIsMobile } from '@shared/lib/hooks/index';
 import styles from './AboutHotelSection.module.scss';
 import { Button } from '@shared/ui';
 import { AboutHotelSliderRef } from '@entities/aboutHotel/ui/AboutHotelSlider/AboutHotelSlider';
@@ -10,13 +11,7 @@ import { ABOUT_HOTEL_SM } from '@entities/aboutHotel/ui/AboutHotelCard/type';
 export function AboutHotelSection() {
   const sliderRef = useRef<AboutHotelSliderRef>(null);
 
-  const [isMobile, setIsMobile] = useState(false);
-
-  useLayoutEffect(() => {
-    if (window.innerWidth < 1500) {
-      setIsMobile(true);
-    }
-  }, []);
+  const isMobile = useIsMobile(1500);
 
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
