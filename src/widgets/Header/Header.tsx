@@ -1,0 +1,27 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { HeaderDesktop } from '../HeaderDesktop/HeaderDesktop';
+import { HeaderLaptop } from '../HeaderLaptop/HeaderLaptop';
+import { HeaderTablet } from '../HeaderTablet/HeaderTablet';
+import { HeaderMobile } from '../HeaderMobile/HeaderMobile';
+
+export function Header() {
+  const [windowWidth, setWindowWidth] = useState<number | null>(null);
+
+  useEffect(() => {
+    setWindowWidth(window.innerWidth);
+
+    const handleResize = () => setWindowWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  if (windowWidth === null) return null;
+
+  if (windowWidth >= 1200) return <HeaderDesktop />;
+  if (windowWidth >= 992) return <HeaderLaptop />;
+  if (windowWidth >= 768) return <HeaderTablet />;
+  return <HeaderMobile />;
+}

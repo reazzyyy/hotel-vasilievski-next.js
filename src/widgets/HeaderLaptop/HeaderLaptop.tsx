@@ -6,6 +6,8 @@ import { NavItem } from '../../shared/ui/navItem/NavItem';
 import styles from '../HeaderDesktop/HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
+import { Button } from '../../shared/ui/button/Button'
+import {Input} from '../../shared/ui/input/Input'
 
 type MenuItem =
     | { type: 'link'; label: string; href: string }
@@ -84,100 +86,74 @@ export function HeaderLaptop() {
     );
 
     return (
-        <header>
-            <div className="container">
-                <div
-                    className={styles['header-wrapper']}
-                    onMouseLeave={() => setActiveDropdown(null)}
-                >
-                    <nav className={styles.nav}>
-                        <button
-                            className={styles.button}
-                            onClick={() => {
-                                setMenuOpen((prev) => !prev);
-                                setActiveDropdown(null);
-                            }}
-                        >
-                            Меню
-                        </button>
+<header className={styles.header}>
+  <div className="container">
+    <div className={styles['header-wrapper']}>
+      <nav className={styles.nav}>
+        <Button variant="primary" className={styles.button}
+          onClick={() => setMenuOpen(prev => !prev)}><Image src="/globe.svg" alt="arrow-right" width={16} height={16} />Меню</Button>
+        <Input/>
 
-                        <div className={styles['right-item']}>
-                            <input type="search" placeholder="Поиск" />
-                        </div>
+        <Image
+          src={vasilievskyLogo}
+          className={styles.logo}
+          alt="Васильевский парк отель"
+          width={172}
+          height={83}
+        />
 
-                        <Image
-                            src={vasilievskyLogo}
-                            className={styles.logo}
-                            alt="Васильевский парк отель"
-                            width={172}
-                            height={83}
-                        />
+        <div className={styles.right}>
+          <div className={styles['right-item']}>
+            <a className={styles.phone} href="tel:+78469226737">+7 (846) 922-67-37</a>
+            <span>Бронирование круглосуточно</span>
+          </div>
+          <div className={styles['right-item']}>
+                <Button>Забронировать</Button>
+              </div>
+              <div className={styles['right-item']}>
+              <Button variant="icon"><Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} /></Button>
+              </div>
+        </div>
+      </nav>
+    </div>
 
-                        <div className={styles.right}>
-                            <div className={styles['right-item']}>
-                                <a className={styles.phone} href="tel:+78469226737">
-                                    +7 (846) 922-67-37
-                                </a>
-                                <span>Бронирование круглосуточно</span>
-                            </div>
-                            <div className={styles['right-item']}>
-                                <a href="/booking" className={styles.button}>
-                                    Забронировать
-                                </a>
-                            </div>
-                        </div>
-                    </nav>
+    {menuOpen && (
+      <div className={`${styles['menu-wrapper']} ${styles['menu-open']}`}>
+        <ul className={styles.menu}>
+          {MENU.map(item => {
+            const isOpen = activeDropdown === item.label;
+            return (
+              <li
+                key={item.label}
+                onMouseEnter={() => item.type === 'dropdown' && setActiveDropdown(item.label)}
+                onMouseLeave={() => item.type === 'dropdown' && setActiveDropdown(null)}
+              >
+                {item.type === 'link' ? (
+                  <NavItem label={item.label} href={item.href} />
+                ) : (
+                  <div className={styles['dropdown-trigger']}>
+                    {item.label}
+                    <div className={`${styles['icon-wrapper']} ${isOpen ? styles['icon-open'] : ''}`}>
+                      <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
+                    </div>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-                    {menuOpen && (
-                        <div className={`${styles['menu-wrapper']} ${menuOpen ? styles['menu-open'] : ''}`}>
-                            <ul className={styles.menu}>
-                                {MENU.map((item) => {
-                                    const isOpen = activeDropdown === item.label;
-                                    return (
-                                        <li
-                                            key={item.label}
-                                            onMouseEnter={() =>
-                                                item.type === 'dropdown' && setActiveDropdown(item.label)
-                                            }
-                                        >
-                                            {item.type === 'link' ? (
-                                                <NavItem label={item.label} href={item.href} />
-                                            ) : (
-                                                <div className={styles['dropdown-trigger']}>
-                                                    {item.label}
-                                                    <div
-                                                        className={`${styles['icon-wrapper']} ${isOpen ? styles['icon-open'] : ''
-                                                            }`}
-                                                    >
-                                                        <Image
-                                                            src={ArrowIcon}
-                                                            alt="Стрелка"
-                                                            width={24}
-                                                            height={24}
-                                                        />
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
+        <div className={`${styles['dropdown-panel']} ${activeDropdown ? styles['panel-open'] : ''}`}>
+          <div className={styles['dropdown-content']}>
+            {MENU.find(i => i.label === activeDropdown)?.items.map(i => (
+              <NavItem key={i.href} label={i.label} href={i.href} />
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</header>
 
-                            {/* Дропдаун панели */}
-                            <div
-                                className={`${styles['dropdown-panel']} ${activeDropdownItems ? styles['panel-open'] : ''
-                                    }`}
-                            >
-                                <div className={styles['dropdown-content']}>
-                                    {activeDropdownItems?.items.map((item) => (
-                                        <NavItem key={item.href} label={item.label} href={item.href} />
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </div>
-        </header>
     );
 }
