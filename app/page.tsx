@@ -7,7 +7,12 @@ import { PromotionSection } from '@widgets/PromotionSection/ui/PromotionSection'
 import { FaqSection } from '@widgets/faqSection/ui/FaqSection';
 
 import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSection';
+
 import { HeroSection } from '@pages/home/ui/HeroSection';
+
+
+import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
+
 
 export default function Home() {
   return (
@@ -23,6 +28,8 @@ export default function Home() {
       <ReviewsSection />
 
       <FaqSection />
+
+      <NewsSection />
 
       <AboutHotelSection />
     </>
