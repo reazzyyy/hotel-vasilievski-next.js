@@ -4,7 +4,7 @@ import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { ReviewsSection } from '@widgets/ReviewsSection/ui/ReviewsSection';
 import { PromotionSection } from '@widgets/PromotionSection/ui/PromotionSection';
 
-import { FaqSection } from '@widgets/faqSection/ui/faqSection';
+import { FaqSection } from '@widgets/faqSection/ui/FaqSection';
 
 import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSection';
 import { HeroSection } from '@pages/home/ui/HeroSection';
