@@ -2,13 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import type { YMapLocationRequest } from '@yandex/ymaps3-types';
-import styles from './Map.module.scss';
-import { ContactInfo } from './ContactInfo';
 
-type mapCenterType = [number, number];
+import type { MapCenterType } from '../model';
+
+import { ContactInfo } from './ContactInfo';
+import styles from './Map.module.scss';
 
 export function Map() {
-  const [mapCenter, setMapCenter] = useState<mapCenterType>([49.290129, 53.140468]);
+  const [mapCenter, setMapCenter] = useState<MapCenterType>([49.290129, 53.140468]);
 
   // Обновление координат центра при изменении размера окна
   useEffect(() => {
