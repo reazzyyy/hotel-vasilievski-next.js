@@ -4,9 +4,16 @@ import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 
 import { PromotionSection } from '@widgets/PromotionSection/ui/PromotionSection';
 
+import { FaqSection } from '@widgets/faqSection/ui/faqSection';
+
+import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSection';
+import { HeroSection } from '@pages/home/ui/HeroSection';
+
 export default function Home() {
   return (
     <>
+      <HeroSection />
+
       <RoomsSection />
 
       <ByTimeSection />
