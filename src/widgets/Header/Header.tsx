@@ -21,7 +21,7 @@ export function Header() {
   if (windowWidth === null) return null;
 
   if (windowWidth >= 1700) return <HeaderDesktop />;
-  if (windowWidth >= 1280) return <HeaderLaptop />;
+  if (windowWidth >= 1130) return <HeaderLaptop />;
   if (windowWidth >= 744) return <HeaderTablet />;
   return <HeaderMobile />;
 }
