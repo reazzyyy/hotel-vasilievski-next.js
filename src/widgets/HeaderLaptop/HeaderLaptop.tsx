@@ -17,12 +17,6 @@ import { MENU, type MenuItem } from '../../shared/data/menu';
 export function HeaderLaptop() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-
-    const activeDropdownItems = MENU.find(
-        (item): item is MenuItem & { type: 'dropdown' } =>
-            item.type === 'dropdown' && item.label === activeDropdown,
-    );
-
     return (
       <header className={styles.header}   >
         <div className="container">

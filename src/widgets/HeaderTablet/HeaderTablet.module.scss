@@ -1,5 +1,9 @@
 @import "../../shared/styles/mixins";
 
+
+.logo {
+    margin: 0 16px;
+  }
 .header {
     position: relative;
     z-index: 10000;
@@ -18,6 +22,10 @@
     background: var(--color-text-white);
     anchor-name: --header;
 }
+
+.button-menu {
+    margin-right: 8px;
+  }
 
 .nav {
     display: flex;
@@ -193,4 +201,29 @@
 
 .icon-open {
     transform: rotate(180deg);
+}
+
+
+.menu-tablet {
+  justify-content: start;
+  margin: 0 20px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--Neutral-200, #CFD2D2);
+
+}
+
+.menu-wrapper-tablet {
+  max-width: calc(100% - 40px)
+}
+
+.right-item-tablet {
+  width: fit-content;
+  margin:  0 auto;
+  padding: 18px 0 13px;
+}
+
+.dropdown-panel-tablet {
+  width: 100%;
+  padding: 24px 20px;
 }
