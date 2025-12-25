@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
+import React from 'react';
 import './globals.scss';
 import { Header} from '@widgets/Header/Header';
 
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
+import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import { Map } from '@widgets/Map/ui/Map';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -18,14 +22,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Получаем API ключ из переменных окружения
+  const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY || '';
+
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
         <Header />
+        <Script
+          src={`https://api-maps.yandex.ru/3.0/?apikey=${yandexMapsApiKey}&lang=ru_RU`}
+          strategy="beforeInteractive"
+        />
         <main>
           {children}
 
           <Callback />
+          <Map />
         </main>
         <Footer />
       </body>

@@ -1,19 +1,27 @@
 import clsx from 'clsx';
-import type { ButtonHTMLAttributes } from 'react';
-import styles from './Button.module.scss';
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'icon' | 'icon-secondary' | 'icon-white';
-  icon?: string;
-  link?: string;
-};
+import type { ButtonProps } from './model';
 
-export function Button({ children, className, variant = 'primary', icon = '', link = '', ...rest }: ButtonProps) {
-  return (
-    <button className={clsx(styles.button, styles[variant], className)} {...rest}>
-      {link ? <Link href={link}>{children}</Link> : children}
+import styles from './Button.module.scss';
+
+export function Button({ children, className, variant = 'primary', icon = '', link, ...rest }: ButtonProps) {
+  return link ? (
+    <Link
+      className={clsx(styles.button, styles[variant], className)}
+      {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      href={link}
+    >
+      {children}
+    </Link>
+  ) : (
+    <button
+      className={clsx(styles.button, styles[variant], className)}
+      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
+    >
+      {children}
     </button>
   );
 }
