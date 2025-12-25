@@ -2,7 +2,9 @@
 
 .header {
   position: relative;
-  z-index: 10000;
+  z-index: 3;
+  width: fit-content;
+  margin: 0 auto;
 }
 
 .header-wrapper {
@@ -10,7 +12,7 @@
   z-index: 2;
   display: flex;
   width: 100%;
-  padding: 12px 0;
+  padding: 0 28px;
   border: solid 2px var(--color-primary-border);
   border-radius: 12px;
   align-items: center;
@@ -47,13 +49,18 @@
       color: var(--color-primary);
     }
   }
+
+  @include bp(md) {
+    flex-wrap: wrap;
+    justify-content: start;
+  }
 }
 
 
 .right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
 .right-item {
@@ -90,20 +97,16 @@
   width: 100%;
 }
 
-/* ---------- Dropdown Panel ---------- */
 .dropdown-panel {
   position: absolute;
   z-index: 1;
-  /* Ниже header-wrapper (z-index: 2) */
   top: 100%;
   left: 50%;
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 1720px;
   margin-top: -16px;
-  /* Подтянуть под шапку */
   padding: 16px 0;
   padding-top: 24px;
-  /* Компенсация margin-top */
   border-radius: 12px;
   opacity: 0;
   background: var(--color-secondary-light);
@@ -125,12 +128,11 @@
   display: flex;
   flex-direction: column;
 
-  & .link {
+  & a {
     padding: 10px 12px;
   }
 }
 
-/* ---------- Dropdown Trigger & Icon ---------- */
 .dropdown-trigger {
   display: flex;
   align-items: center;
@@ -149,15 +151,12 @@
 .icon-wrapper img {
   display: block;
   transform-origin: 50% 60%;
-  /* slightly down from center */
   transition: transform 200ms;
 }
 
 .icon-open {
   transform: rotate(180deg);
 }
-
-@include bp(lg) {}
 
 .menu-wrapper {
   position: absolute;

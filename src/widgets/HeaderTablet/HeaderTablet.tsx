@@ -96,8 +96,8 @@ export function HeaderTablet() {
         <div className={styles['header-wrapper']}>
           <nav className={styles.nav}>
             <Button variant="primary" className={styles.button}
-              onClick={() => setMenuOpen(prev => !prev)}><Image src="/globe.svg" alt="arrow-right" width={16} height={16} />Меню</Button>
-            <Input />
+              onClick={() => setMenuOpen(prev => !prev)}><Image src="/globe.svg" alt="arrow-right" width={16} height={16} /></Button>
+             <Input placeholder="Поиск" className={styles['header-input']} />
 
             <Image
               src={vasilievskyLogo}
