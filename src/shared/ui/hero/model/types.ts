@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface HeroProps {
-  title: string | ReactNode;
+  title?: string | ReactNode;
   subtitle?: string | ReactNode;
   background?: {
     video?: string;
