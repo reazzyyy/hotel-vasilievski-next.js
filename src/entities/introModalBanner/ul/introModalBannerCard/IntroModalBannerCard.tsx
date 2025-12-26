@@ -6,7 +6,14 @@ import { Button } from '@shared/ui';
 export function IntroModalBannerCard(props: IntroModalBannerProps) {
   return (
     <div className={styles.backupCard}>
-      <Image key={props.id} src={props.images} alt="" width={804} height={616}></Image>
+      <Image
+        key={props.id}
+        src={props.images}
+        alt=""
+        className={styles.backupCard__image}
+        width={804}
+        height={616}
+      ></Image>
 
       <div className={styles.backupCard__info}>
         <h2 className={styles.title}>{props.title}</h2>
@@ -38,4 +45,3 @@ export function IntroModalBannerCard(props: IntroModalBannerProps) {
     </div>
   );
 }
-

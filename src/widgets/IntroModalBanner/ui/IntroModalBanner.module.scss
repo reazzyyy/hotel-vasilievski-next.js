@@ -1,3 +1,5 @@
+@use "../../../shared/styles/mixins" as *;
+
 .intro-modal-banner {
   position: fixed;
   z-index: 9999999;
@@ -5,6 +7,19 @@
   inset-inline: 5%;
   max-width: 1720px;
   margin-inline: auto;
+
+  @include bp(xxlCustom) {
+    top: 1%;
+    inset-inline: 1%;
+    max-width: 85%;
+    max-height: 90%;
+
+    @include bp(lg) {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
 }
 
 .overlay {
@@ -23,5 +38,13 @@
   top: 20px;
   right: 20px;
   background-color: #cfd2d2;
-}
 
+  @include bp(lg) {
+    position: relative;
+    top: unset;
+    right: unset;
+    display: flex;
+    width: 225px;
+    margin: 0 auto;
+  }
+}
