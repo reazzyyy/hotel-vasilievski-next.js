@@ -44,9 +44,11 @@
 }
 
 .vk {
-  display: flex;
-  align-items: center;
-  color: #4164ee;
+  & a {
+    display: flex;
+    align-items: center;
+    color: #4164ee;
+  }
 }
 
 @media (width <= 768px) {
