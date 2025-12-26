@@ -21,7 +21,7 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
       { icon: '/persons.svg', title: '2 спальни' },
     ],
     images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
-    price: 'от 100₽',
+    price: 'от 10 000₽',
   },
   {
     id: '2',

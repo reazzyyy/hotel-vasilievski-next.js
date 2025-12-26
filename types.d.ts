@@ -10,7 +10,11 @@ import '@yandex/ymaps3-signpost';
 import '@yandex/ymaps3-spinner';
 
 declare global {
-  const React: typeof import('react18');
+  namespace React {
+    type ReactNode = import('react').ReactNode;
+    type ComponentType<P = {}> = import('react').ComponentType<P>;
+    type FC<P = {}> = import('react').FC<P>;
+  }
   const ReactDOM: typeof import('react-dom18');
   const Vue: typeof import('@vue/runtime-dom');
   let map: YMap;

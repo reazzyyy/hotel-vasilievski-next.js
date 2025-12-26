@@ -1,0 +1,43 @@
+.hero {
+  min-height: 70vh;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  max-width: 900px;
+}
+
+.subtitle {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #fff;
+  text-align: center;
+  max-width: 700px;
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 50vh;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+}
+
