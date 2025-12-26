@@ -33,11 +33,7 @@ deploy:
     - ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "rm -rf $SERVER_PATH/.next $SERVER_PATH/node_modules/*"
     
     # 🔹 Копируем исходники на сервер, исключая node_modules, .next и .git
-    - rsync -avz --delete \
-        --exclude=node_modules \
-        --exclude=.next \
-        --exclude=.git \
-        ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
+    - rsync -avz --delete --exclude=node_modules --exclude=.next --exclude=.git ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
 
     # 🔹 На сервере собираем зависимости, билдим и перезапускаем PM2
     - ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "
