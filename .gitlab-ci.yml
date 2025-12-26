@@ -12,15 +12,20 @@ build:
 
 deploy:
   stage: deploy
-  image: ubuntu:24.04
+  image: alpine
   before_script:
-    - apt-get update && apt-get install -y openssh-client rsync
+    - apk add --no-cache openssh rsync
     - mkdir -p ~/.ssh
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
     - chmod 600 ~/.ssh/id_ed25519
-    - ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts
+    - ssh-keyscan $SERVER_HOST >> ~/.ssh/known_hosts
   script:
-    - rsync -avz --delete ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
-    - ssh $SERVER_USER@$SERVER_HOST "cd $SERVER_PATH && npm ci && npm run build && pm2 restart next-app"
+    - rsync -avz --delete . $SERVER_USER@$SERVER_HOST:$SERVER_PATH
+    - ssh $SERVER_USER@$SERVER_HOST "
+        cd $SERVER_PATH &&
+        npm ci &&
+        npm run build &&
+        pm2 restart next-app
+      "
   only:
     - main
