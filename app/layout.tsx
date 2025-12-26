@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.scss';
+import { Header} from '@widgets/Header/ui/Header';
+
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
 import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
@@ -26,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
+        <Header />
         <Script
           src={`https://api-maps.yandex.ru/3.0/?apikey=${yandexMapsApiKey}&lang=ru_RU`}
           strategy="beforeInteractive"
