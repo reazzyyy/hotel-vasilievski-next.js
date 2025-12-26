@@ -21,6 +21,8 @@ export function HeaderMobile() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [hideHeader, setHideHeader] = useState(false);
+
 
   const headerRef = useRef<HTMLElement>(null);
 
@@ -33,21 +35,47 @@ export function HeaderMobile() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    if (!menuOpen) {
+      setActiveDropdown(null);
+    }
   }, [menuOpen]);
+  
+  useEffect(() => {
+    let lastScroll = window.scrollY;
+  
+    const onScroll = () => {
+      if (menuOpen) return;
+  
+      const current = window.scrollY;
+  
+      if (current > lastScroll && current > 80) {
+        setHideHeader(true);  
+      } else {
+        setHideHeader(false); 
+      }
+  
+      lastScroll = current;
+    };
+  
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [menuOpen]);
+  
 
   const toggleDropdown = (label: string) => {
     setActiveDropdown(prev => (prev === label ? null : label));
   };
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-    setActiveDropdown(null);
-  };
-
   return (
     <>
-      <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
+     <header
+        ref={headerRef}
+        className={clsx(
+          styles.header,
+          menuOpen && styles['header-open'],
+          hideHeader && styles.hidden
+        )}
+        >
         <div className='container'>
           <div className={styles.bar}>
             <Button variant="icon-secondary" className={styles.burger} onClick={() => setMenuOpen(prev => !prev)}>
@@ -66,60 +94,60 @@ export function HeaderMobile() {
             </Button>
           </div>
         </div>
-      </header>
+      </header> 
 
       <aside className={clsx(styles.panel, menuOpen && styles.open)}  style={{ paddingTop: (headerHeight || 60) + 45 }}>
-<div className='container'>
-<Input placeholder='поиск'/>
-        <nav className={styles.menu}>
-          <ul>
-            {MENU.map(item => {
-              const isOpen = activeDropdown === item.label;
+        <div className='container'>
+        <Input placeholder='поиск'/>
+                <nav className={styles.menu}>
+                  <ul>
+                    {MENU.map(item => {
+                      const isOpen = activeDropdown === item.label;
 
-              return (
-<li key={item.label} className={clsx(styles['menu-item'], isOpen && styles.open)}>
-  {item.type === 'dropdown' ? (
-    <>
-      <div className={styles['item-header']} onClick={() => toggleDropdown(item.label)}>
-        <span>{item.label}</span>
-        <Image
-          src={ArrowIcon}
-          alt=""
-          width={24}
-          height={24}
-          className={clsx(isOpen && styles.rotated)}
-        />
-      </div>
-      <ul className={clsx(styles.dropdown, isOpen && styles.open)}>
-        {item.items.map(sub => (
-          <li key={sub.href}>
-            <NavItem label={sub.label} href={sub.href} />
-          </li>
-        ))}
-      </ul>
-    </>
-  ) : (
-    <NavItem label={item.label} href={item.href} className={styles['item-header']} />
-  )}
-</li>
-              );
-            })}
-          </ul>
+                      return (
+                    <li key={item.label} className={clsx(styles['menu-item'], isOpen && styles.open)}>
+                      {item.type === 'dropdown' ? (
+                        <>
+                          <div className={styles['item-header']} onClick={() => toggleDropdown(item.label)}>
+                            <span>{item.label}</span>
+                            <Image
+                              src={ArrowIcon}
+                              alt=""
+                              width={24}
+                              height={24}
+                              className={clsx(isOpen && styles.rotated)}
+                            />
+                          </div>
+                          <ul className={clsx(styles.dropdown, isOpen && styles.open)}>
+                            {item.items.map(sub => (
+                              <li key={sub.href}>
+                                <NavItem label={sub.label} href={sub.href} />
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <NavItem label={item.label} href={item.href} className={styles['item-header']} />
+                      )}
+                    </li>
+                      );
+                    })}
+                  </ul>
 
-          <div className={styles.footer}>
-            <div className={styles['footer-phone']}>
-              <a href="tel:+78469226737" className={styles.phone}>
-                +7 (846) 922-67-37
-              </a>
-              <span>Бронирование круглосуточно</span>
-            </div>
+                  <div className={styles.footer}>
+                    <div className={styles['footer-phone']}>
+                      <a href="tel:+78469226737" className={styles.phone}>
+                        +7 (846) 922-67-37
+                      </a>
+                      <span>Бронирование круглосуточно</span>
+                    </div>
 
-            <Button variant="tertiary" className={styles['footer-button']}>
-             Забронировать
-            </Button>
-          </div>
-        </nav>
-</div>
+                    <Button variant="tertiary" className={styles['footer-button']}>
+                    Забронировать
+                    </Button>
+                  </div>
+                </nav>
+        </div>
       </aside>
     </>
   );
