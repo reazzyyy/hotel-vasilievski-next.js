@@ -64,3 +64,9 @@
     background-color: var(--color-secondary);
   }
 }
+
+.transparent {
+  color: #fff;
+  background-color: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(56px);
+}

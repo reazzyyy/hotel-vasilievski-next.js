@@ -1,0 +1,61 @@
+.contactInfo {
+  position: absolute;
+  z-index: 1000;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 24px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+
+  // Выравнивание по контейнеру на больших экранах
+  @media (width >= 1800px) {
+    left: calc((100% - 1760px) / 2 + 20px);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #333;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: none;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.vk {
+  display: flex;
+  align-items: center;
+  color: #4164ee;
+}
+
+@media (width <= 768px) {
+  .contactInfo {
+    top: unset;
+    right: 20px;
+    bottom: 10px;
+    left: 20px;
+    width: unset;
+    max-width: unset;
+  }
+}
