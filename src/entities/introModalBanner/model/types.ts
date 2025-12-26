@@ -1,4 +1,4 @@
-export type ModalBackupProps = {
+export type IntroModalBannerProps = {
   id: string;
   images: string;
   title: string;
@@ -9,14 +9,14 @@ export type ModalBackupProps = {
   subText: string;
 };
 
-export type ModalBackupSliderProps = {
-  cards: ModalBackupProps[];
+export type IntroModalBannerSliderProps = {
+  cards: IntroModalBannerProps[];
 };
 
-export const MODAL_BACKUP_SM: ModalBackupProps[] = [
+export const INTRO_MODAL_BANNER_SM: IntroModalBannerProps[] = [
   {
     id: '1',
-    images: '/modal-backup/modal-backup-image-1.png',
+    images: '/hero-bg.png',
     title: 'Золотая осень в парк-отеле Васильевский',
     date: { icon: '/modal-backup/calendar-days.svg', text: '01 - 24.10.25' },
     subTitle: '2 суток проживания по системе «Все включено»',
@@ -104,3 +104,4 @@ export const MODAL_BACKUP_SM: ModalBackupProps[] = [
     subText: 'Проживание детей до 12 лет на доп. местах в будние дни предоставляется бесплатно',
   },
 ];
+

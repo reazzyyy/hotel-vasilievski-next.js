@@ -1,25 +1,11 @@
-import { ModalBackupProps } from '@entities/modalBackup/model';
-import styles from './ModalBackupCard.module.scss';
+import { IntroModalBannerProps } from '@entities/introModalBanner/model';
+import styles from './IntroModalBannerCard.module.scss';
 import Image from 'next/image';
 import { Button } from '@shared/ui';
 
-export function ModalBackupCard(props: ModalBackupProps) {
+export function IntroModalBannerCard(props: IntroModalBannerProps) {
   return (
     <div className={styles.backupCard}>
-      <Button variant="icon" className={styles.backupCard__close}>
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className={styles.iconSvg}
-        >
-          <rect x="4" y="11" width="16" height="2" fill="currentColor" className={styles.horizontalLine} />
-          <rect x="11" y="4" width="2" height="16" fill="currentColor" className={styles.verticalLine} />
-        </svg>
-      </Button>
-
       <Image key={props.id} src={props.images} alt="" width={804} height={616}></Image>
 
       <div className={styles.backupCard__info}>
@@ -52,3 +38,4 @@ export function ModalBackupCard(props: ModalBackupProps) {
     </div>
   );
 }
+

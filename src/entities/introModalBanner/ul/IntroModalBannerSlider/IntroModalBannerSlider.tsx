@@ -4,13 +4,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { useRef, useState, useEffect } from 'react';
 
-import styles from './ModalBackupSlider.module.scss';
-import { ModalBackupSliderProps } from '@entities/modalBackup/model';
-import { ModalBackupCard } from '../modalBackupCard/ModalBackupCard';
+import styles from './IntroModalBannerSlider.module.scss';
+import { IntroModalBannerSliderProps } from '@entities/introModalBanner/model';
+import { IntroModalBannerCard } from '../introModalBannerCard/IntroModalBannerCard';
 import { Pagination } from 'swiper/modules';
 import { Button } from '@shared/ui';
 
-export function ModalBackupSlider({ cards }: ModalBackupSliderProps) {
+export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
@@ -66,7 +66,7 @@ export function ModalBackupSlider({ cards }: ModalBackupSliderProps) {
         >
           {cards.map((card) => (
             <SwiperSlide key={card.id}>
-              <ModalBackupCard {...card} />
+              <IntroModalBannerCard {...card} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -75,3 +75,4 @@ export function ModalBackupSlider({ cards }: ModalBackupSliderProps) {
     </div>
   );
 }
+

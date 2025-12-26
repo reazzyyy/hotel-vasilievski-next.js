@@ -8,18 +8,12 @@
 
   & img {
     border-radius: 4px;
+    object-fit: cover;
   }
 
   &__info {
     max-width: 828px;
   }
-}
-
-button.backupCard__close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background-color: #cfd2d2;
 }
 
 .title {
@@ -81,3 +75,4 @@ button.backupCard__close {
     color: #838a8d;
   }
 }
+

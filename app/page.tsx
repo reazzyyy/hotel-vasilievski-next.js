@@ -1,6 +1,6 @@
 import { RoomsSection } from '@widgets/RoomsSection/ui/RoomsSection';
 
-import { ModalBackup } from '@widgets/ModalBackup/ui/ModalBackup';
+import { IntroModalBanner } from '@widgets/IntroModalBanner/ui/IntroModalBanner';
 
 import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { ReviewsSection } from '@widgets/ReviewsSection/ui/ReviewsSection';
@@ -19,7 +19,7 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <ModalBackup />
+      <IntroModalBanner />
 
       <RoomsSection />
 
