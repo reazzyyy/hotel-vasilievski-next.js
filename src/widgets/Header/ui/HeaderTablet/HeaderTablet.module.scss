@@ -1,9 +1,10 @@
-@import "../../shared/styles/mixins";
+@import "../../../../shared/styles/mixins.scss";
 
 
-.logo {
-    margin: 0 16px;
-  }
+.logo-wrapper-tablet {
+  margin-right: 10px;
+}
+
 .header {
     position: relative;
     z-index: 10000;

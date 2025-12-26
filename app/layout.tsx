@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import React from 'react';
 import './globals.scss';
-import { Header} from '@widgets/Header/Header';
+import { Header} from '@widgets/Header/ui/Header';
 
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';

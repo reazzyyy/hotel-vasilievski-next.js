@@ -2,15 +2,15 @@
 
 import { useState} from 'react';
 import Image from 'next/image';
-import { NavItem } from '../../shared/ui/navItem/NavItem';
+import { NavItem } from '../../../../shared/ui/navItem/NavItem';
 import styles from '../HeaderDesktop/HeaderDesktop.module.scss';
 import style from './HeaderTablet.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
-import { Button } from '../../shared/ui/button/Button'
-import { Input } from '../../shared/ui/input/Input'
+import { Button } from '../../../../shared/ui/button/Button'
+import { Input } from '../../../../shared/ui/input/Input'
 import clsx from 'clsx';
-import { MENU, type MenuItem } from '../../shared/data/menu';
+import { MENU, type MenuItem } from '../../../../shared/data/menu';
 
 export function HeaderTablet() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,13 +33,15 @@ export function HeaderTablet() {
               /></Button>
              <Input placeholder="Поиск" className={styles['header-input']} />
 
+             <div className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
             <Image
               src={vasilievskyLogo}
-              className={style.logo}
+              className={styles.logo}
               alt="Васильевский парк отель"
               width={172}
               height={83}
             />
+            </div>
 
             <div className={styles.right}>
 

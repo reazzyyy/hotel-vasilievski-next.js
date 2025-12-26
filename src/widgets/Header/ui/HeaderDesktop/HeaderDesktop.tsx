@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { NavItem } from '../../shared/ui/navItem/NavItem';
+import { NavItem } from '../../../../shared/ui/navItem/NavItem';
 import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import clsx from 'clsx';
-import { Input } from '../../shared/ui/input/Input'
-import { Button } from '../../shared/ui/button/Button'
-import { MENU, type MenuItem } from '../../shared/data/menu';
+import { Input } from '../../../../shared/ui/input/Input'
+import { Button } from '../../../../shared/ui/button/Button'
+import { MENU, type MenuItem } from '../../../../shared/data/menu';
 
 function renderMenuItems(items: MenuItem[], activeDropdown: string | null, setActiveDropdown: (label: string) => void) {
   return items.map((item) => {
@@ -45,6 +45,7 @@ export function HeaderDesktop() {
           <nav className={styles.nav}>
             <ul className={styles.menu}>{renderMenuItems(MENU.slice(0, -1), activeDropdown, setActiveDropdown)}</ul>
 
+            <div className={styles['logo-wrapper']}>
             <Image
               src={vasilievskyLogo}
               className={styles.logo}
@@ -52,6 +53,7 @@ export function HeaderDesktop() {
               width={172}
               height={83}
             />
+            </div>
 
             <ul className={styles.menu}>{renderMenuItems(MENU.slice(-1), activeDropdown, setActiveDropdown)}</ul>
 

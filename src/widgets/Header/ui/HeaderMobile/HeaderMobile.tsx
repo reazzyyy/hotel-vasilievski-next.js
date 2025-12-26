@@ -5,9 +5,9 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
-import { NavItem } from '../../shared/ui/navItem/NavItem';
-import { Button } from '../../shared/ui/button/Button';
-import { Input } from '../../shared/ui/input/Input';
+import { NavItem } from '../../../../shared/ui/navItem/NavItem';
+import { Button } from '../../../../shared/ui/button/Button';
+import { Input } from '../../../../shared/ui/input/Input';
 
 import Logo from '/public/logo.svg';
 import LogoWhite from '/public/logo-white.svg';
@@ -15,7 +15,7 @@ import BurgerIcon from '/public/burger.svg';
 import CloseIcon from '/public/close-white.svg';
 import ArrowIcon from '/public/chevron-down-white.svg';
 import PhoneIcon from '/public/phone-icon.svg';
-import { MENU, type MenuItem } from '../../shared/data/menu';
+import { MENU, type MenuItem } from '../../../../shared/data/menu';
 
 export function HeaderMobile() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,9 +58,9 @@ export function HeaderMobile() {
                 height={24}
               />
             </Button>
-
-            <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
-
+            <div className={menuOpen ? styles.logoOpen : styles.logo}>
+              <Image src={menuOpen ? LogoWhite : Logo}    alt="Логотип" width={172} height={83} />
+            </div>
             <Button variant="icon" className={styles['phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
             </Button>
@@ -68,7 +68,7 @@ export function HeaderMobile() {
         </div>
       </header>
 
-      <aside className={clsx(styles.panel, menuOpen && styles.open)}  style={{ paddingTop: (headerHeight || 60) + 25 }}>
+      <aside className={clsx(styles.panel, menuOpen && styles.open)}  style={{ paddingTop: (headerHeight || 60) + 45 }}>
 <div className='container'>
 <Input placeholder='поиск'/>
         <nav className={styles.menu}>

@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { HeaderDesktop } from '../HeaderDesktop/HeaderDesktop';
-import { HeaderLaptop } from '../HeaderLaptop/HeaderLaptop';
-import { HeaderTablet } from '../HeaderTablet/HeaderTablet';
-import { HeaderMobile } from '../HeaderMobile/HeaderMobile';
+import { HeaderDesktop } from './HeaderDesktop/HeaderDesktop';
+import { HeaderLaptop } from './HeaderLaptop/HeaderLaptop';
+import { HeaderTablet } from './HeaderTablet/HeaderTablet';
+import { HeaderMobile } from './HeaderMobile/HeaderMobile';
 
 export function Header() {
   const [windowWidth, setWindowWidth] = useState<number | null>(null);
