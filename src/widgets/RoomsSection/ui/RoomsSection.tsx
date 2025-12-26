@@ -11,7 +11,7 @@ import { useDebouncedCallback } from '@shared/lib';
 
 export function RoomsSection() {
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const isMobile = useIsMobile(991);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   const debouncedCheckIsMobile = useDebouncedCallback(() => {
@@ -53,7 +53,17 @@ export function RoomsSection() {
         <RoomTabs activeTab={activeTab} onTabChange={onTabChange} />
         {isMobile ? (
           <div className={styles['rooms-slider']}>
-            <Swiper slidesPerView={1.2} spaceBetween={8} className={styles['rooms-swiper']}>
+            <Swiper
+              slidesPerView={1.2}
+              spaceBetween={8}
+              breakpoints={{
+                768: {
+                  slidesPerView: 1.6,
+                  spaceBetween: 8,
+                },
+              }}
+              className={styles['rooms-swiper']}
+            >
               {filteredCards.map((roomCard) => (
                 <SwiperSlide key={roomCard.id}>
                   <RoomCard {...roomCard} isTouchDevice={isTouchDevice} isMobile={isMobile} />

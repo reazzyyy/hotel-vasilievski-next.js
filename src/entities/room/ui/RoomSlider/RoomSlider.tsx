@@ -29,7 +29,7 @@ export function RoomSlider({
 
   return (
     <Link href={`/rent/${id}`}>
-      <div className={styles.roomSlider}>
+      <div className={styles['room-slider']}>
         {!isTouchDevice &&
           images.map((image, index) => (
             <div
@@ -37,12 +37,12 @@ export function RoomSlider({
               onMouseEnter={() => {
                 onHover(index);
               }}
-              className={styles.roomSlider__sector}
+              className={styles['room-slider__sector']}
               style={{ width: `${sectorWidth}%`, left: `${sectorWidth * index}%` }}
             ></div>
           ))}
         {!isTouchDevice && (
-          <div className={styles.roomSlider__swiper}>
+          <div className={styles['room-slider__swiper']}>
             <Swiper
               slidesPerView={1}
               modules={[Pagination]}
@@ -52,7 +52,15 @@ export function RoomSlider({
             >
               {images.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <Image src={image} alt={image} width={415} height={280} priority={index === 0} />
+                  <Image
+                    src={image}
+                    alt={image}
+                    width={415}
+                    height={280}
+                    sizes="(max-width: 968px) 100vw"
+                    priority={index === 0}
+                    className={styles['room-slider__image']}
+                  />
                 </SwiperSlide>
               ))}
             </Swiper>
