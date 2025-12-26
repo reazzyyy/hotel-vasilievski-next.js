@@ -2,10 +2,7 @@
   "name": "vasilievski",
   "version": "0.1.0",
   "private": true,
-    "engines": {
-    "node": ">=20",
-    "npm": ">=9"
-  },
+  
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
