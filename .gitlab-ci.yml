@@ -5,18 +5,13 @@ stages:
   - deploy
 
 # -------------------
-# 1️⃣ Сборка проекта
+# 1️⃣ Сборка проекта в CI (артефакты не нужны)
 # -------------------
 build:
   stage: build
   script:
     - npm ci
     - npm run build
-  artifacts:
-    paths:
-      - .next
-      - package.json
-      - package-lock.json
 
 # -------------------
 # 2️⃣ Деплой на сервер
@@ -34,10 +29,17 @@ deploy:
     # Добавляем сервер в known_hosts
     - ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts
   script:
-    # 1️⃣ Копируем файлы, исключая node_modules
-    - rsync -avz --delete --exclude 'node_modules' ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
+    # 🔹 Удаляем старые временные файлы на сервере (по желанию)
+    - ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "rm -rf $SERVER_PATH/.next $SERVER_PATH/node_modules/*"
+    
+    # 🔹 Копируем исходники на сервер, исключая node_modules, .next и .git
+    - rsync -avz --delete \
+        --exclude 'node_modules' \
+        --exclude '.next' \
+        --exclude '.git' \
+        ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
 
-    # 2️⃣ На сервере собираем node_modules и билдим проект
+    # 🔹 На сервере собираем зависимости, билдим и перезапускаем PM2
     - ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "
         cd $SERVER_PATH &&
         npm ci &&
