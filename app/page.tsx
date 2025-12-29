@@ -14,6 +14,7 @@ import { HeroSection } from '@pages/home/ui/HeroSection';
 
 import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
 
+
 export default function Home() {
   return (
     <>
