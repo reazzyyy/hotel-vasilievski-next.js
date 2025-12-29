@@ -32,6 +32,17 @@ section {
   padding: 80px 20px;
 }
 
+@media (width <= 768px) {
+  section {
+    padding: 40px 20px;
+  }
+}
+
+header,
+footer {
+  padding: 0 20px;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -102,7 +113,7 @@ p {
 
 .container {
   width: 100%;
-  max-width: 1760px;
+  max-width: 1720px;
   margin: 0 auto;
 }
 

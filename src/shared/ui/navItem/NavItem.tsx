@@ -1,12 +1,17 @@
 import Link from 'next/link';
-import style from './NavItem.module.scss'
+import style from './NavItem.module.scss';
+import clsx from 'clsx';
 
 type NavigationItemProps = {
   label: string;
   href: string;
+  className?: string;
 };
 
-
-export function NavItem({ label, href }: NavigationItemProps) {
-  return <Link className={style.link} href={href}>{label}</Link>;
-};
+export function NavItem({ label, href, className }: NavigationItemProps) {
+  return (
+    <Link className={clsx(style.link, className)} href={href}>
+      {label}
+    </Link>
+  );
+}

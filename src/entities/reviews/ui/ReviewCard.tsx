@@ -76,7 +76,7 @@ export function ReviewCard({
         </div>
         <a href={link} className={styles['review-card__link']}>
           <Image
-            src={'/yandex.png'}
+            src={'/yandex.svg'}
             alt={'Логотип Яндекса'}
             width={24}
             height={24}

@@ -1,12 +1,15 @@
-@import "../../../../shared/styles/mixins.scss";
+@use "../../../../shared/styles/mixins" as *;
 
 .header {
   position: relative;
   z-index: 3;
-  width: fit-content;
+
+  // width: fit-content;
   margin: 0 auto;
+  margin-bottom: 24px;
   padding-top: 20px;
 }
+
 .logo-wrapper {
   position: relative;
 
@@ -16,17 +19,16 @@
 }
 
 .logo-wrapper::after {
-  content: '';
   position: absolute;
-  width: 100%;
-
-  height: 101px;
-  background-size: cover;
-  background-repeat: no-repeat;
-  left:0;
-  top: -10px;
-  background-image: url(../../../../../public/logo-test.svg);
   z-index: -1;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 101px;
+  background-image: url("../../../../../public/logo-test.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: "";
 }
 
 .header-wrapper {
@@ -45,7 +47,9 @@
 
 .nav {
   display: flex;
+  width: 100%;
   align-items: center;
+  justify-content: space-between;
 }
 
 .menu {
@@ -78,7 +82,6 @@
   }
 }
 
-
 .right {
   display: flex;
   align-items: center;
@@ -105,8 +108,8 @@
 }
 
 .header-input {
-  max-width: 172px;
   width: 100%;
+  max-width: 172px;
 }
 
 .dropdown-panel {
@@ -114,7 +117,7 @@
   z-index: 1;
   top: 100%;
   left: 50%;
-  width: calc(100% - 40px);
+  width: 100%;
   max-width: 1720px;
   margin-top: -16px;
   padding: 16px 0;
@@ -189,7 +192,6 @@
   pointer-events: none;
   position-anchor: --header;
 }
-
 
 .menu-open {
   opacity: 1;

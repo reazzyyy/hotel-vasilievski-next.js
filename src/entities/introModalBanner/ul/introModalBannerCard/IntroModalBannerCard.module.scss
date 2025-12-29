@@ -1,0 +1,156 @@
+@use "../../../../shared/styles/mixins.scss" as *;
+
+.backupCard {
+  position: relative;
+  display: flex;
+  padding: 12px;
+  border-radius: 12px;
+  gap: 44px;
+  background-color: var(--color-text-white);
+
+  @include bp(xxlCustom) {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__image {
+    border-radius: 4px;
+    object-fit: cover;
+
+    @include bp(xxlCustom) {
+      width: auto;
+      max-height: 300px;
+    }
+
+    @include bp(md) {
+      max-height: 200px;
+    }
+  }
+
+  &__info {
+    max-width: 828px;
+
+    @include bp(xxlCustom) {
+      max-width: unset;
+    }
+
+    @include bp(lg) {
+      padding: 0 20px 20px;
+    }
+  }
+}
+
+.title {
+  max-width: 787px;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-family: var(--font-alice);
+  line-height: 90%;
+
+  @include bp(xxlCustom) {
+    max-width: unset;
+  }
+
+  @include bp(lg) {
+    margin-top: unset;
+    margin-bottom: 8px;
+    font-size: 28px;
+  }
+}
+
+.date {
+  display: flex;
+  margin-bottom: 16px;
+  align-items: flex-end;
+  gap: 8px;
+
+  @include bp(lg) {
+    font-size: 16px;
+  }
+}
+
+.subtitle {
+  margin-bottom: 20px;
+  font-size: 32px;
+  line-height: 90%;
+
+  @include bp(lg) {
+    margin-bottom: 16px;
+    font-family: var(--font-manrope);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 100%;
+    color: #595f61;
+  }
+
+  @include bp(smMobile) {
+    display: none;
+  }
+}
+
+.advantages {
+  display: flex;
+  max-width: 658px;
+  margin-bottom: 67px;
+  flex-direction: column;
+  gap: 12px;
+
+  @include bp(xxlCustom) {
+    max-width: unset;
+    margin-bottom: 12px;
+  }
+
+  @include bp(lg) {
+    display: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &_text {
+      color: var(--color-text-neutral-600);
+    }
+  }
+}
+
+.price {
+  display: flex;
+  padding: 16px;
+  border-radius: 4px;
+  flex-direction: column;
+  background-color: #f5f6f6;
+
+  @include bp(lg) {
+    padding: 12px;
+  }
+
+  @include bp(md) {
+    & a {
+      min-width: 100%;
+    }
+  }
+
+  &__title {
+    margin-bottom: 8px;
+    color: #64282f;
+
+    @include bp(lg) {
+      font-size: 28px;
+    }
+  }
+
+  &__text {
+    margin-bottom: 32px;
+    font-family: var(--font-manrope);
+    font-size: 14px;
+    font-weight: 500;
+    color: #838a8d;
+
+    @include bp(lg) {
+      margin-bottom: 24px;
+      font-size: 12px;
+    }
+  }
+}

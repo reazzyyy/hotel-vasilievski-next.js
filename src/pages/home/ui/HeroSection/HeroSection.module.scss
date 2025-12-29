@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding: 0 20px;
+  padding-top: 0;
 
   &__slide {
     display: flex;
@@ -173,7 +173,7 @@
 .slider {
   position: absolute;
   top: 20px;
-  right: -87px;
+  right: -20px;
   display: flex;
   width: 310px;
   height: 310px;
@@ -237,5 +237,11 @@
     width: 100%;
     max-width: 300px;
     flex-direction: column;
+  }
+}
+
+@media (width <= 768px) {
+  .hero {
+    margin-top: 40px;
   }
 }

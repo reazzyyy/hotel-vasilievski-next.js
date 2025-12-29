@@ -1,0 +1,62 @@
+@use "../../../../shared/styles/mixins.scss" as *;
+
+.controls {
+  @include bp(lg) {
+    margin-bottom: 12px;
+  }
+
+  button {
+    padding: 10px 12px;
+    font-size: 24px;
+    background-color: #cfd2d2;
+  }
+
+  & button:first-of-type {
+    position: absolute;
+    top: 50%;
+    left: -3%;
+
+    @include bp(xxl) {
+      left: -5%;
+    }
+
+    @include bp(lg) {
+      top: unset;
+      bottom: 0;
+      left: 0;
+    }
+  }
+
+  & button:last-of-type {
+    position: absolute;
+    top: 50%;
+    right: -3%;
+
+    @include bp(xxl) {
+      right: -5%;
+    }
+
+    @include bp(lg) {
+      top: unset;
+      right: 0;
+      bottom: 0;
+    }
+  }
+}
+
+.backupSlider__pagination {
+  --swiper-pagination-bullet-width: 80px;
+  --swiper-pagination-bullet-height: 4px;
+  --swiper-pagination-color: #fff;
+  --swiper-pagination-bullet-horizontal-gap: 2px;
+  --swiper-pagination-bullet-border-radius: 4px;
+  --swiper-pagination-bottom: 0;
+
+  display: flex;
+  margin-top: 20px;
+  justify-content: center;
+
+  @include bp(lg) {
+    display: none;
+  }
+}

@@ -1,226 +1,226 @@
-@import "../../../../shared/styles/mixins.scss";
-
+@use "../../../../shared/styles/mixins" as *;
 
 .logo-wrapper-tablet {
   margin-right: 10px;
 }
 
 .header {
-    position: relative;
-    z-index: 10000;
+  position: relative;
+  z-index: 10000;
 }
 
 .header-wrapper {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    width: 100%;
-    padding: 12px 0;
-    border: solid 2px var(--color-primary-border);
-    border-radius: 12px;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-text-white);
-    anchor-name: --header;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  padding: 12px 0;
+  border: solid 2px var(--color-primary-border);
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-text-white);
+  anchor-name: --header;
 }
 
 .button-menu {
-    margin-right: 8px;
-  }
+  margin-right: 8px;
+}
 
 .nav {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .menu-wrapper {
-    position: absolute;
-    z-index: 1;
-    top: 100%;
-    width: 100%;
-    max-width: 1720px;
-    margin-top: -16px;
-    padding: 16px 0;
-    border-radius: 12px;
-    opacity: 0;
-    background: var(--color-secondary-light);
-    transform: translate(-50%, -10px);
-    transition:
-        opacity 250ms ease,
-        transform 250ms ease,
-        padding-bottom 250ms ease;
-    pointer-events: none;
-    position-anchor: --header;
-    left: 50%;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  width: 100%;
+  max-width: 1720px;
+  margin-top: -16px;
+  padding: 16px 0;
+  border-radius: 12px;
+  opacity: 0;
+  background: var(--color-secondary-light);
+  transform: translate(-50%, -10px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease,
+    padding-bottom 250ms ease;
+  pointer-events: none;
+  position-anchor: --header;
 }
 
 .menu-open {
-    opacity: 1;
-    transform: translate(-50%, 0);
-    pointer-events: auto;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
 }
 
 .menu-content {
-    position: relative;
+  position: relative;
 }
 
 .menu {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
 
-    li {
-        padding: 10px 12px;
-        transition: color 0.2s ease;
-        list-style: none;
+  li {
+    padding: 10px 12px;
+    transition: color 0.2s ease;
+    list-style: none;
 
-        @include fluid-size(font-size, 16px, 16px);
+    @include fluid-size(font-size, 16px, 16px);
+  }
+
+  li:hover {
+    color: var(--color-primary);
+    transition: color 0.2s ease;
+
+    .icon-wrapper {
+      color: var(--color-primary);
     }
-
-    li:hover {
-        color: var(--color-primary);
-        transition: color 0.2s ease;
-
-        .icon-wrapper {
-            color: var(--color-primary);
-        }
-    }
+  }
 }
 
 .phone-container {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
+  display: flex;
+  margin-left: auto;
+  align-items: center;
 }
 
 .phone-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
 
-    span {
-        color: var(--color-text-neutral-400);
-        @include fluid-size(font-size, 12px, 12px);
-    }
+  span {
+    color: var(--color-text-neutral-400);
+
+    @include fluid-size(font-size, 12px, 12px);
+  }
 }
 
 .phone {
-    font-weight: 600;
-    @include fluid-size(font-size, 17px, 18px);
-    text-decoration: none;
-    color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
 
-    &:hover {
-        color: var(--color-primary);
-    }
+  @include fluid-size(font-size, 17px, 18px);
+
+  &:hover {
+    color: var(--color-primary);
+  }
 }
 
 .button {
-    display: inline-flex;
-    padding: 8px 12px;
-    border-radius: 8px;
-    align-items: center;
-    text-decoration: none;
-    color: #fff;
-    background: #64282f;
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: #fff;
+  background: #64282f;
 }
 
 .header-input {
-    max-width: 172px;
-    width: 100%;
+  width: 100%;
+  max-width: 172px;
 }
 
 .right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .right-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
 
-    span {
-        color: var(--color-text-neutral-400);
-        @include fluid-size(font-size, 12px, 12px);
-    }
+  span {
+    color: var(--color-text-neutral-400);
+
+    @include fluid-size(font-size, 12px, 12px);
+  }
 }
 
 .dropdown-panel {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    opacity: 0;
-    background: var(--color-secondary-light);
-    transition:
-        opacity 250ms ease,
-        transform 250ms ease;
-    pointer-events: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  background: var(--color-secondary-light);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+  pointer-events: none;
 }
 
 .panel-open {
-    opacity: 1;
-    pointer-events: auto;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .dropdown-content {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    & .link {
-        padding: 10px 12px;
-    }
+  & .link {
+    padding: 10px 12px;
+  }
 }
 
 .dropdown-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
 }
 
 .icon-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 200ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease;
 }
 
 .icon-wrapper img {
-    display: block;
-    transform-origin: 50% 60%;
-    transition: transform 200ms;
+  display: block;
+  transform-origin: 50% 60%;
+  transition: transform 200ms;
 }
 
 .icon-open {
-    transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
-
 .menu-tablet {
-  justify-content: start;
   margin: 0 20px;
-  flex-wrap: wrap;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--Neutral-200, #CFD2D2);
-
+  border-bottom: 1px solid var(--Neutral-200, #cfd2d2);
+  flex-wrap: wrap;
+  justify-content: start;
 }
 
 .menu-wrapper-tablet {
-  max-width: calc(100% - 40px)
+  max-width: calc(100% - 40px);
 }
 
 .right-item-tablet {
   width: fit-content;
-  margin:  0 auto;
+  margin: 0 auto;
   padding: 18px 0 13px;
 }
 
