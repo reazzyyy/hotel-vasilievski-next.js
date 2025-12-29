@@ -5,9 +5,9 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
-import { NavItem } from '../../../../shared/ui/navItem/NavItem';
-import { Button } from '../../../../shared/ui/button/Button';
-import { Input } from '../../../../shared/ui/input/Input';
+import { NavItem } from '@/shared/ui/navItem/NavItem';
+import { Button } from '@/shared/ui/button/Button';
+import { Input } from '@/shared/ui/input/Input';
 
 import Logo from '/public/logo.svg';
 import LogoWhite from '/public/logo-white.svg';
@@ -15,9 +15,13 @@ import BurgerIcon from '/public/burger.svg';
 import CloseIcon from '/public/close-white.svg';
 import ArrowIcon from '/public/chevron-down-white.svg';
 import PhoneIcon from '/public/phone-icon.svg';
-import { MENU, type MenuItem } from '../../../../shared/data/menu';
+import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 
-export function HeaderMobile() {
+type HeaderMobileProps = {
+  menu: MenuItem[] | null;
+};
+
+export function HeaderMobile({ menu }: HeaderMobileProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
@@ -60,9 +64,11 @@ export function HeaderMobile() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [menuOpen]);
 
-  const toggleDropdown = (label: string) => {
-    setActiveDropdown((prev) => (prev === label ? null : label));
+  const toggleDropdown = (text: string) => {
+    setActiveDropdown((prev) => (prev === text ? null : text));
   };
+
+  if (!menu) return null;
 
   return (
     <>
@@ -90,23 +96,21 @@ export function HeaderMobile() {
         </div>
       </header>
 
-      <aside
-        className={clsx(styles.panel, styles['panel-container'], menuOpen && styles.open)}
-        style={{ paddingTop: (headerHeight || 60) + 45 }}
-      >
+      <aside className={clsx(styles.panel, menuOpen && styles.open)} style={{ paddingTop: (headerHeight || 60) + 45 }}>
         <div className="container">
           <Input placeholder="поиск" />
           <nav className={styles.menu}>
             <ul>
-              {MENU.map((item) => {
-                const isOpen = activeDropdown === item.label;
+              {menu.map((item) => {
+                const hasChildren = item.children.length > 0;
+                const isOpen = activeDropdown === item.text;
 
                 return (
-                  <li key={item.label} className={clsx(styles['menu-item'], isOpen && styles.open)}>
-                    {item.type === 'dropdown' ? (
+                  <li key={item.link} className={clsx(styles['menu-item'], isOpen && styles.open)}>
+                    {hasChildren ? (
                       <>
-                        <div className={styles['item-header']} onClick={() => toggleDropdown(item.label)}>
-                          <span>{item.label}</span>
+                        <div className={styles['item-header']} onClick={() => toggleDropdown(item.text)}>
+                          <span>{item.text}</span>
                           <Image
                             src={ArrowIcon}
                             alt=""
@@ -116,15 +120,15 @@ export function HeaderMobile() {
                           />
                         </div>
                         <ul className={clsx(styles.dropdown, isOpen && styles.open)}>
-                          {item.items.map((sub) => (
-                            <li key={sub.href}>
-                              <NavItem label={sub.label} href={sub.href} />
+                          {item.children.map((child) => (
+                            <li key={child.link}>
+                              <NavItem label={child.text} href={child.link} />
                             </li>
                           ))}
                         </ul>
                       </>
                     ) : (
-                      <NavItem label={item.label} href={item.href} className={styles['item-header']} />
+                      <NavItem label={item.text} href={item.link} className={styles['item-header']} />
                     )}
                   </li>
                 );
