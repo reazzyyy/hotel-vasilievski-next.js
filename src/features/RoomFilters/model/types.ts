@@ -10,7 +10,7 @@ export const ROOM_TABS: RoomTab[] = [
   {
     id: uuidv4(),
     title: 'all',
-    description: 'Популярные',
+    description: 'Все номера',
   },
   {
     id: uuidv4(),
@@ -26,6 +26,11 @@ export const ROOM_TABS: RoomTab[] = [
     id: uuidv4(),
     title: 'luxury',
     description: 'Люкс',
+  },
+  {
+    id: uuidv4(),
+    title: 'apartments',
+    description: 'Апартаменты',
   },
 ];
 

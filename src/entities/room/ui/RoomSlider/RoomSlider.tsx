@@ -20,18 +20,19 @@ export function RoomSlider({
   isTouchDevice?: boolean;
 }) {
   const swiperRef = useRef<SwiperType | null>(null);
+  const limitedImages = images.slice(0, 4);
 
   const onHover = (index: number) => {
     swiperRef.current?.slideTo(index);
   };
 
-  const sectorWidth = 100 / images.length;
+  const sectorWidth = 100 / limitedImages.length;
 
   return (
     <Link href={`/rent/${id}`}>
       <div className={styles['room-slider']}>
         {!isTouchDevice &&
-          images.map((image, index) => (
+          limitedImages.map((image, index) => (
             <div
               key={index}
               onMouseEnter={() => {
@@ -50,7 +51,7 @@ export function RoomSlider({
               onSwiper={(swiper) => (swiperRef.current = swiper)}
               allowTouchMove={!isTouchDevice}
             >
-              {images.map((image, index) => (
+              {limitedImages.map((image, index) => (
                 <SwiperSlide key={index}>
                   <Image
                     src={image}

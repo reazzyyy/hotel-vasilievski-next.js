@@ -1,42 +1,35 @@
 import { z } from 'zod';
 
-// Базовая схема пункта меню (без children для рекурсии)
-const menuItemBaseSchema = z.object({
+// Тип для пункта меню
+export type BitrixMenuItem = {
+  TEXT: string;
+  LINK: string;
+  SELECTED?: boolean;
+  CHILDREN: BitrixMenuItem[] | Record<string, BitrixMenuItem>;
+};
+
+// Схема для пункта меню с children (рекурсивная)
+// CHILDREN может быть [] (пустой массив) или объект { "2": {...}, "3": {...} }
+// SELECTED опционален (может отсутствовать в API)
+export const bitrixMenuItemSchema: z.ZodType<BitrixMenuItem> = z.object({
   TEXT: z.string(),
   LINK: z.string(),
-  SELECTED: z.boolean(),
-});
-
-// Схема для пункта меню с children
-// CHILDREN может быть [] (пустой массив) или объект { "2": {...}, "3": {...} }
-export const bitrixMenuItemSchema: z.ZodType<BitrixMenuItem> = menuItemBaseSchema.extend({
+  SELECTED: z.boolean().optional(),
   CHILDREN: z.union([
-    z.array(z.never()).length(0), // пустой массив []
-    z.record(z.string(), z.lazy(() => bitrixMenuItemSchema)), // объект с children
+    z.array(z.lazy(() => bitrixMenuItemSchema)),
+    z.record(z.string(), z.lazy(() => bitrixMenuItemSchema)),
   ]),
-});
+}).passthrough();
 
 // Схема ответа от Bitrix API
 export const bitrixMenuResponseSchema = z.object({
   result: z.array(bitrixMenuItemSchema),
-  time: z.object({
-    start: z.number(),
-    finish: z.number(),
-    duration: z.number(),
-    processing: z.number(),
-    date_start: z.string(),
-    date_finish: z.string(),
-  }),
-});
+}).passthrough();
 
-// Схема только для массива меню (без метаданных time)
+// Алиас для совместимости
 export const bitrixMenuSchema = bitrixMenuResponseSchema;
 
 // Типы
-export type BitrixMenuItem = z.infer<typeof menuItemBaseSchema> & {
-  CHILDREN: [] | Record<string, BitrixMenuItem>;
-};
-
 export type BitrixMenuResponse = z.infer<typeof bitrixMenuResponseSchema>;
 
 // Нормализованный тип для использования в компонентах
@@ -50,13 +43,13 @@ export type MenuItem = {
 // Функция для преобразования Bitrix формата в удобный
 export function normalizeMenuItem(item: BitrixMenuItem): MenuItem {
   const children = Array.isArray(item.CHILDREN)
-    ? []
+    ? item.CHILDREN.map(normalizeMenuItem)
     : Object.values(item.CHILDREN).map(normalizeMenuItem);
 
   return {
     text: item.TEXT,
     link: item.LINK,
-    selected: item.SELECTED,
+    selected: item.SELECTED ?? false, // дефолт false если отсутствует
     children,
   };
 }
@@ -64,5 +57,3 @@ export function normalizeMenuItem(item: BitrixMenuItem): MenuItem {
 export function normalizeMenu(items: BitrixMenuItem[]): MenuItem[] {
   return items.map(normalizeMenuItem);
 }
-
-

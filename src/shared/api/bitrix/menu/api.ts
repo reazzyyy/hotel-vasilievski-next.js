@@ -18,14 +18,17 @@ export async function getMenu(): Promise<MenuItem[] | null> {
   });
 
   if (data === null) {
-    console.error('Menu API error: BITRIX_API_URL not set or request failed');
+    console.error('[getMenu] API error: BITRIX_BASE_URL not set or request failed');
     return null;
   }
+
+  // Логируем сырые данные для отладки
+  console.log('[getMenu] Сырые данные:', JSON.stringify(data, null, 2));
 
   const parsed = bitrixMenuSchema.safeParse(data);
 
   if (!parsed.success) {
-    console.error('Menu parse error:', parsed.error.flatten());
+    console.error('[getMenu] Ошибка валидации:', JSON.stringify(parsed.error.issues, null, 2));
     return null;
   }
 
@@ -43,14 +46,14 @@ export async function getMenuRaw(): Promise<BitrixMenuResponse | null> {
   });
 
   if (data === null) {
-    console.error('Menu API error: BITRIX_API_URL not set or request failed');
+    console.error('[getMenuRaw] API error: BITRIX_BASE_URL not set or request failed');
     return null;
   }
 
   const parsed = bitrixMenuSchema.safeParse(data);
 
   if (!parsed.success) {
-    console.error('Menu parse error:', parsed.error.flatten());
+    console.error('[getMenuRaw] Ошибка валидации:', parsed.error.issues);
     return null;
   }
 
