@@ -1,11 +1,13 @@
 import type { BitrixRoom } from '@/shared/api/bitrix';
-import type { RoomCardProps } from '../model';
+import type { RoomCardData } from '../model';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
+// Используем ту же переменную что и в bitrixRequest
+const BASE_URL = 'https://main.hotel-vasilevsky.ru';
 
 // Маппинг CODE из Bitrix → category для фильтров
+// Должны совпадать с ROOM_TABS в features/RoomFilters
 const CODE_TO_CATEGORY: Record<string, string> = {
-  standart: 'standard',
+  standart: 'standart',
   komfort: 'comfort',
   lyuks: 'luxury',
   apartamenty: 'apartments',
@@ -37,7 +39,7 @@ function getDefaultCharacteristics(): { icon: string; title: string }[] {
 /**
  * Преобразует данные номера из Bitrix в формат для RoomCard
  */
-export function mapBitrixRoomToCard(room: BitrixRoom): Omit<RoomCardProps, 'isTouchDevice' | 'isMobile'> {
+export function mapBitrixRoomToCard(room: BitrixRoom): RoomCardData {
   return {
     id: room.id,
     category: CODE_TO_CATEGORY[room.code] || room.code,
@@ -52,9 +54,7 @@ export function mapBitrixRoomToCard(room: BitrixRoom): Omit<RoomCardProps, 'isTo
 /**
  * Преобразует массив номеров из Bitrix
  */
-export function mapBitrixRoomsToCards(
-  rooms: BitrixRoom[]
-): Omit<RoomCardProps, 'isTouchDevice' | 'isMobile'>[] {
+export function mapBitrixRoomsToCards(rooms: BitrixRoom[]): RoomCardData[] {
   return rooms.filter((room) => room.isActive).map(mapBitrixRoomToCard);
 }
 

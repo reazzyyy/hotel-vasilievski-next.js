@@ -1,4 +1,5 @@
-export type RoomCardProps = {
+// Данные номера (приходят с сервера)
+export type RoomCardData = {
   id: string;
   category: string;
   title: string;
@@ -6,6 +7,10 @@ export type RoomCardProps = {
   characteristics: { icon: string; title: string }[];
   images: string[];
   price: string;
+};
+
+// Props для компонента RoomCard (данные + UI флаги)
+export type RoomCardProps = RoomCardData & {
   isTouchDevice?: boolean;
   isMobile?: boolean;
 };
@@ -13,7 +18,7 @@ export type RoomCardProps = {
 export const ROOM_CARDS_SM: RoomCardProps[] = [
   {
     id: '1',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -25,7 +30,7 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
   },
   {
     id: '2',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт2',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -63,7 +68,7 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
 export const ROOM_CARDS_ALL: RoomCardProps[] = [
   {
     id: '1',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -75,7 +80,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '2',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт2',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -87,7 +92,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '3',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт3',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -99,7 +104,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '4',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт4',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
@@ -111,7 +116,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '5',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт5',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [

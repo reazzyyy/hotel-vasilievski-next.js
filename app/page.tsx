@@ -1,4 +1,4 @@
-import { RoomsSection } from '@widgets/RoomsSection/ui/RoomsSection';
+import { RoomsSectionServer } from '@widgets/RoomsSection';
 
 import { IntroModalBanner } from '@widgets/IntroModalBanner/ui/IntroModalBanner';
 
@@ -21,7 +21,7 @@ export default function Home() {
 
       <IntroModalBanner />
 
-      <RoomsSection />
+      <RoomsSectionServer />
 
       <ByTimeSection />
 
