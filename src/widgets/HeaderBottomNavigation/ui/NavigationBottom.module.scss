@@ -1,0 +1,58 @@
+@use "../../../shared/styles/mixins" as *;
+
+
+.NavigationBottom {
+  display: none;
+
+  @include bp(md) {
+    position: fixed;
+    z-index: 2000; 
+    bottom: 0;
+    left: 0;
+    display: block;
+    display: flex;
+    min-width: 100%;
+    padding: 16px 20px;
+    justify-content: space-between;
+    background-color: #fff;
+  }
+}
+
+.NavigationBottom__link {
+  display: flex;
+  min-width: 106px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #838a8d;
+  transition: color 0.3s ease;
+
+  & svg path {
+    transition: fill 0.3s ease, stroke 0.3s ease;
+    fill: #fff; 
+    stroke: #838a8d;
+  }
+}
+
+.NavigationBottom__link_active {
+  color: #813038;
+
+  & svg path {
+    fill: #813038;
+    stroke: #fff;
+  }
+}
+
+.fill-rect {
+  transition: width 0.35s ease;
+}
+
+.icon.active .fill-rect {
+  width: 24px; /* Заполняем маску полностью */
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}

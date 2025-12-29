@@ -3,6 +3,7 @@ import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.scss';
 import { Header } from '@widgets/Header/ui/Header';
+import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom'
 
 import { Footer } from '@widgets/footer/Footer';
 import { Callback } from '@features/callback/Callback';
@@ -35,6 +36,8 @@ export default function RootLayout({
         />
         <main>
           {children}
+
+          <NavigationBottom />
 
           <Map />
         </main>
