@@ -112,16 +112,8 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
       {/* Код для добавления стартового виджета */}
       <div 
         id="start-widget"
-        style={{
-          position: 'absolute',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '995px',
-          borderRadius: '16px',
-          overflow: 'hidden',
-          bottom: 0,
-          zIndex: 9999
-        }}
+        className={styles['start-widget']}
+      
       ></div>
     </section>
       <Script

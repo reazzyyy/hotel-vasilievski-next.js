@@ -185,6 +185,17 @@
   background-size: cover;
 }
 
+.start-widget {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  max-width: 995px;
+  z-index: 9;
+  bottom: -140px;
+
+}
+
 @media (width <= 1760px) {
   .slider {
     top: 0;
