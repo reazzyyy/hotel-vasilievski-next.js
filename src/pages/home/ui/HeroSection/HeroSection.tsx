@@ -10,11 +10,11 @@ import { EffectFade, Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { TAGS } from '../../model';
 import type { Tag } from '../../model';
 
 
-export function HeroSection() {
+
+export function HeroSection({ tags }: { tags: Tag[] }) {
   return (
     <section className={styles.hero}>
       <div className={clsx(styles.container, 'container')}>
@@ -46,7 +46,7 @@ export function HeroSection() {
 
           <div className={styles.actions}>
             <ul className={styles.tags}>
-              {TAGS.map((tag: Tag, index: number) => (
+              {tags.map((tag: Tag, index: number) => (
                 <li className={styles.tag} key={index}>
                   <Image src={tag.icon} alt={tag.text} width={24} height={24} />
                   <span className={styles.tagText}>{tag.text}</span>
