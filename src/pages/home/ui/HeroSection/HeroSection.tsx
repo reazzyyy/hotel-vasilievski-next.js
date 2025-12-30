@@ -109,10 +109,21 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
         </div>
       </div>
 
-     
+      {/* Код для добавления стартового виджета */}
+      <div 
+        id="start-widget"
+        style={{
+          position: 'absolute',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '995px',
+          borderRadius: '16px',
+          overflow: 'hidden',
+          bottom: 0,
+          zIndex: 9999
+        }}
+      ></div>
     </section>
-     {/* Код для добавления стартового виджета */}
-     <div id="start-widget"></div>
       <Script
         src="https://pms.frontdesk24.ru/onlineWidget/startWidget.js"
         strategy="lazyOnload"
