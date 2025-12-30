@@ -10,38 +10,9 @@ import { EffectFade, Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { TAGS } from '../../model';
+import type { Tag } from '../../model';
 
-type Tag = {
-  icon: string;
-  text: string;
-};
-
-const tags: Tag[] = [
-  {
-    icon: '/bed.svg',
-    text: 'Отель',
-  },
-  {
-    icon: '/food.svg',
-    text: 'Кафе',
-  },
-  {
-    icon: '/kid.svg',
-    text: 'Детям',
-  },
-  {
-    icon: '/ball.svg',
-    text: 'Спорт',
-  },
-  {
-    icon: '/squirrel.svg',
-    text: 'Зоопарк',
-  },
-  {
-    icon: '/palm.svg',
-    text: 'Летний пляж',
-  },
-];
 
 export function HeroSection() {
   return (
@@ -75,7 +46,7 @@ export function HeroSection() {
 
           <div className={styles.actions}>
             <ul className={styles.tags}>
-              {tags.map((tag, index) => (
+              {TAGS.map((tag: Tag, index: number) => (
                 <li className={styles.tag} key={index}>
                   <Image src={tag.icon} alt={tag.text} width={24} height={24} />
                   <span className={styles.tagText}>{tag.text}</span>
