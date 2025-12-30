@@ -87,11 +87,9 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                 height={24}
               />
             </Button>
-            <div className={menuOpen ? styles.logoOpen : styles.logo}>
-              <Link href="/">
+            <Link href="/" className={menuOpen ? styles.logoOpen : styles.logo}>
                 <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
               </Link>
-            </div>
             <Button variant="icon" className={styles['phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
             </Button>
