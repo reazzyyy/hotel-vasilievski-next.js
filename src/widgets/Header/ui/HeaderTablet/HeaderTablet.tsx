@@ -44,7 +44,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
             </Button>
             <Input placeholder="Поиск" className={styles['header-input']} />
 
-            <Link href="/"v className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
+            <Link href="/" className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
                 <Image
                 src={vasilievskyLogo}
                 className={styles.logo}
