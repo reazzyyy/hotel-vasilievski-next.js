@@ -2,6 +2,7 @@
 
 import { Button } from '@shared/ui/button/Button';
 import Image from 'next/image';
+import Script from 'next/script';
 
 import styles from './HeroSection.module.scss';
 import clsx from 'clsx';
@@ -16,6 +17,7 @@ console.log('🏨 HeroSection build version: 30.12.2024 19:02');
 
 export function HeroSection({ tags }: { tags: Tag[] }) {
   return (
+    <>
     <section className={styles.hero}>
       <div className={clsx(styles.container, 'container')}>
         <video src="/_static/hero-bg.mp4" autoPlay muted loop className={styles.video} poster="/_static/hero-bg.webp" />
@@ -106,6 +108,28 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
           </Swiper>
         </div>
       </div>
+
+     
     </section>
+     {/* Код для добавления стартового виджета */}
+     <div id="start-widget"></div>
+      <Script
+        src="https://pms.frontdesk24.ru/onlineWidget/startWidget.js"
+        strategy="lazyOnload"
+        onLoad={() => {
+          if (typeof window !== 'undefined' && (window as any).FD24StartWidget) {
+            // Формируем полный URL для страницы с результатами поиска
+            const searchResultsUrl = `${window.location.origin}/booking`;
+            
+            (window as any).FD24StartWidget.createWidget(
+              "start-widget",
+              "772F0121-1678-4D12-8844-1AE6393E6F0C",
+              undefined,
+              searchResultsUrl // URL страницы с результатами поиска
+            );
+          }
+        }}
+      />
+     </>
   );
 }

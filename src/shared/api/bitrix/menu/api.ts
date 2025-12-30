@@ -23,7 +23,6 @@ export async function getMenu(): Promise<MenuItem[] | null> {
   }
 
   // Логируем сырые данные для отладки
-  console.log('[getMenu] Сырые данные:', JSON.stringify(data, null, 2));
 
   const parsed = bitrixMenuSchema.safeParse(data);
 
