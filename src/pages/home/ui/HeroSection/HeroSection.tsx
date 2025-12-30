@@ -48,7 +48,7 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
             <ul className={styles.tags}>
               {tags.map((tag: Tag, index: number) => (
                 <li className={styles.tag} key={index}>
-                  <Image src={tag.icon} alt={tag.text} width={24} height={24} />
+                  <Image src={tag.icon} alt={tag.text} width={24} height={24} unoptimized={false}/>
                   <span className={styles.tagText}>{tag.text}</span>
                 </li>
               ))}
