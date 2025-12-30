@@ -12,7 +12,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import type { Tag } from '../../model';
 
-
+console.log('🏨 HeroSection build version: 30.12.2024 17:10');
 
 export function HeroSection({ tags }: { tags: Tag[] }) {
   return (
