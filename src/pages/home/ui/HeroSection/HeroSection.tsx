@@ -12,17 +12,17 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import type { Tag } from '../../model';
 
-console.log('🏨 HeroSection build version: 30.12.2024 18:22');
+console.log('🏨 HeroSection build version: 30.12.2024 19:02');
 
 export function HeroSection({ tags }: { tags: Tag[] }) {
   return (
     <section className={styles.hero}>
       <div className={clsx(styles.container, 'container')}>
-        <video src="hero-bg.mp4" autoPlay muted loop className={styles.video} poster="hero-bg.webp" />
+        <video src="/_static/hero-bg.mp4" autoPlay muted loop className={styles.video} poster="/_static/hero-bg.webp" />
 
         <div className={styles.rating}>
           <div className={styles['rating-title']}>
-            <Image src="yandex-marker.svg" alt="Рейтинг" width={20} height={25} />
+            <Image src="/yandex-marker.svg" alt="Рейтинг" width={20} height={25} />
             <span className={styles['rating-title-text']}>Яндекс Карты</span>
           </div>
           <div className={styles['rating-wrapper']}>
