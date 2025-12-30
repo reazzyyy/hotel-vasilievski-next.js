@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/button/Button';
 import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Link from 'next/link';
 
 type HeaderTabletProps = {
   menu: MenuItem[] | null;
@@ -44,13 +45,15 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
             <Input placeholder="Поиск" className={styles['header-input']} />
 
             <div className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
-              <Image
+              <Link href="/">
+                <Image
                 src={vasilievskyLogo}
                 className={styles.logo}
                 alt="Васильевский парк отель"
                 width={172}
                 height={83}
               />
+              </Link>
             </div>
 
             <div className={styles.right}>
