@@ -5,27 +5,27 @@ export type Tag = {
   
 export const TAGS: Tag[] = [
   {
-    icon: '/icons/bed.svg',
+    icon: '/bed.png',
     text: 'Отель',
   },
   {
-    icon: '/icons/food.svg',
+    icon: '/food.png',
     text: 'Кафе',
   },
   {
-    icon: '/icons/kid.svg',
+    icon: '/kid.png',
     text: 'Детям',
   },
   {
-    icon: '/icons/ball.svg',
+    icon: '/ball.png',
     text: 'Спорт',
   },
   {
-    icon: '/icons/squirrel.svg',
+    icon: '/squirrel.png',
     text: 'Зоопарк',
   },
   {
-    icon: '/icons/palm.svg',
+    icon: '/palm.png',
     text: 'Летний пляж',
   },
 ];
