@@ -45,8 +45,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
             </Button>
 
             <Input className={style.input} />
-            <div className={style['logo-wrapper']}>
-              <Link href="/">
+            <Link href="/" className={style['logo-wrapper']}>
                 <Image
                 src={vasilievskyLogo}
                 className={style.logo}
@@ -54,8 +53,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                   width={172}
                   height={83}
                 />
-              </Link>
-            </div>
+            </Link>
             <div className={styles.right}>
               <div className={clsx(styles['right-item'], style['right-item-phone'])}>
                 <a className={styles.phone} href="tel:+78469226737">

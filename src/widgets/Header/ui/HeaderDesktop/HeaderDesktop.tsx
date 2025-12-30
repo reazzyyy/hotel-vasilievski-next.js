@@ -66,8 +66,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
               />
             </ul>
 
-            <div className={styles['logo-wrapper']}>
-              <Link href="/">
+            <Link href="/" className={styles['logo-wrapper']}>
                 <Image
                   src={vasilievskyLogo}
                   className={styles.logo}
@@ -75,8 +74,8 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                   width={172}
                   height={83}
                 />
-              </Link>
-            </div>
+              
+            </Link>
 
             <ul className={styles.menu}>
               <MenuItems
