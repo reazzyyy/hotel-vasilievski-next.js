@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/button/Button';
 import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Link from 'next/link';
 
 type HeaderLaptopProps = {
   menu: MenuItem[] | null;
@@ -45,13 +46,15 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
 
             <Input className={style.input} />
             <div className={style['logo-wrapper']}>
-              <Image
+              <Link href="/">
+                <Image
                 src={vasilievskyLogo}
                 className={style.logo}
                 alt="Васильевский парк отель"
-                width={172}
-                height={83}
-              />
+                  width={172}
+                  height={83}
+                />
+              </Link>
             </div>
             <div className={styles.right}>
               <div className={clsx(styles['right-item'], style['right-item-phone'])}>

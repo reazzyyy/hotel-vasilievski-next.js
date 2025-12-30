@@ -10,6 +10,7 @@ import clsx from 'clsx';
 import { Input } from '@/shared/ui/input/Input';
 import { Button } from '@/shared/ui/button/Button';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Link from 'next/link';
 
 type HeaderDesktopProps = {
   menu: MenuItem[] | null;
@@ -66,13 +67,15 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
             </ul>
 
             <div className={styles['logo-wrapper']}>
-              <Image
-                src={vasilievskyLogo}
-                className={styles.logo}
-                alt="Васильевский парк отель"
-                width={172}
-                height={83}
-              />
+              <Link href="/">
+                <Image
+                  src={vasilievskyLogo}
+                  className={styles.logo}
+                  alt="Васильевский парк отель"
+                  width={172}
+                  height={83}
+                />
+              </Link>
             </div>
 
             <ul className={styles.menu}>

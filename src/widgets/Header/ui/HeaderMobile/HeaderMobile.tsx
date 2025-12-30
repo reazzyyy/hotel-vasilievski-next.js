@@ -16,6 +16,7 @@ import CloseIcon from '/public/close-white.svg';
 import ArrowIcon from '/public/chevron-down-white.svg';
 import PhoneIcon from '/public/phone-icon.svg';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Link from 'next/link';
 
 type HeaderMobileProps = {
   menu: MenuItem[] | null;
@@ -87,7 +88,9 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
               />
             </Button>
             <div className={menuOpen ? styles.logoOpen : styles.logo}>
-              <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
+              <Link href="/">
+                <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
+              </Link>
             </div>
             <Button variant="icon" className={styles['phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
