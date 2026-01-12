@@ -1,3 +1,5 @@
+@use "@shared/styles/mixins" as *;
+
 .aboutHotel {
   &__swiper {
     --swiper-pagination-bullet-width: 15%;
@@ -7,5 +9,47 @@
     --swiper-pagination-bullet-border-radius: 4px;
     --swiper-pagination-top: 28px;
     --swiper-pagination-bottom: none;
+  }
+}
+
+.controls {
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 8px;
+    font-weight: 200;
+    color: var(--color-text-white);
+    background: #ffffff1a;
+    backdrop-filter: blur(56px);
+    cursor: pointer;
+
+    &[disabled] {
+      opacity: 0.5;
+      backdrop-filter: none;
+    }
+  }
+
+  button:first-of-type {
+    position: absolute;
+    z-index: 2;
+    top: 45%;
+    left: 24px;
+
+    @include bp(md) {
+      left: 10px;
+    }
+  }
+
+  button:last-of-type {
+    position: absolute;
+    z-index: 2;
+    top: 45%;
+    right: 24px;
+
+    @include bp(md) {
+      right: 10px;
+    }
   }
 }
