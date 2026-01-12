@@ -1,6 +1,6 @@
 @use "@shared/styles/mixins" as *;
 
-.promotionSlider__wrapper {
+.promotion-sliders {
   position: relative;
 }
 
@@ -20,6 +20,7 @@
     height: 44px;
     border: none;
     border-radius: var(--radius-md);
+    font-size: 24px;
     color: var(--color-text-primary);
     background-color: var(--color-secondary);
     cursor: pointer;

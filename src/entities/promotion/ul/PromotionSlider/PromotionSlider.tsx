@@ -20,13 +20,13 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
   };
 
   return (
-    <div className={styles.promotionSlider__wrapper}>
+    <div className={styles['promotion-sliders']}>
       <div className={styles.controls}>
         <button onClick={slidePrev} className={styles.button} aria-label="Предыдущий слайд">
-          ←
+          {'<'}
         </button>
         <button onClick={slideNext} className={styles.button} aria-label="Следующий слайд">
-          →
+          {'>'}
         </button>
       </div>
       <Swiper
