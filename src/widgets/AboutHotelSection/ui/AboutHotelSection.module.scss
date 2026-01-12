@@ -1,7 +1,7 @@
 @use "../../../shared/styles/mixins.scss" as *;
 
-.about-hotel {
-  &--flex {
+.about {
+  &-container {
     display: flex;
     align-items: center;
 
@@ -34,15 +34,25 @@
     }
   }
 
-  & .title {
-    margin-bottom: 40px;
+  & .title__mobile {
+    display: none;
+    margin-bottom: 28px;
 
     @include bp(lg) {
-      margin-bottom: 28px;
+      display: block;
     }
   }
 
-  & .header {
+  & .title__desktop {
+    display: block;
+    margin-bottom: 40px;
+
+    @include bp(lg) {
+      display: none;
+    }
+  }
+
+  & .wrapper {
     max-width: 810px;
     margin-left: 60px;
 

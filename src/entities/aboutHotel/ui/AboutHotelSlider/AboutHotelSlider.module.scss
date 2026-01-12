@@ -1,6 +1,6 @@
 @use "@shared/styles/mixins" as *;
 
-.aboutHotel {
+.about {
   &__swiper {
     --swiper-pagination-bullet-width: 15%;
     --swiper-pagination-bullet-height: 2px;
@@ -12,61 +12,39 @@
     --swiper-navigation-color: #fff;
 
     :global(.swiper-button-prev) {
+      margin-left: 24px;
       padding: 10px;
       border: 1px solid rgb(255 255 255 / 15%);
       border-radius: 8px;
       background: #ffffff1a;
       backdrop-filter: blur(56px);
+
+      @include bp(md) {
+        margin-left: 12px;
+      }
+
+      svg {
+        width: 6px;
+        height: 12px;
+      }
     }
 
     :global(.swiper-button-next) {
+      margin-right: 24px;
       padding: 10px;
       border: 1px solid rgb(255 255 255 / 15%);
       border-radius: 8px;
       background: #ffffff1a;
       backdrop-filter: blur(56px);
-    }
-  }
-}
 
-.controls {
-  button {
-    width: 44px;
-    height: 44px;
-    border: none;
-    border: 1px solid rgb(255 255 255 / 15%);
-    border-radius: 8px;
-    font-weight: 200;
-    color: var(--color-text-white);
-    background: #ffffff1a;
-    backdrop-filter: blur(56px);
-    cursor: pointer;
+      svg {
+        width: 6px;
+        height: 12px;
+      }
 
-    &[disabled] {
-      opacity: 0.5;
-      backdrop-filter: none;
-    }
-  }
-
-  button:first-of-type {
-    position: absolute;
-    z-index: 2;
-    top: 45%;
-    left: 24px;
-
-    @include bp(md) {
-      left: 10px;
-    }
-  }
-
-  button:last-of-type {
-    position: absolute;
-    z-index: 2;
-    top: 45%;
-    right: 24px;
-
-    @include bp(md) {
-      right: 10px;
+      @include bp(md) {
+        margin-right: 12px;
+      }
     }
   }
 }

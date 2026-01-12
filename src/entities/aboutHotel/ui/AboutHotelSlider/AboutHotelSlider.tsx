@@ -1,10 +1,7 @@
 'use client';
 import styles from './AboutHotelSlider.module.scss';
-import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperType } from 'swiper';
 import { AboutHotelProps } from '../AboutHotelCard/type';
-import { AboutHotelCard } from '../AboutHotelCard/AboutHotelCard';
 import { Pagination, Navigation } from 'swiper/modules';
 import Image from 'next/image';
 
@@ -14,7 +11,7 @@ interface AboutHotelSliderProps {
 
 export const AboutHotelSlider = ({ cards }: AboutHotelSliderProps) => {
   return (
-    <div className={styles.aboutHotel__swiper}>
+    <div className={styles.about__swiper}>
       <Swiper slidesPerView={1} modules={[Pagination, Navigation]} navigation={true} pagination={{ clickable: true }}>
         {cards.map((card) => (
           <SwiperSlide key={card.id}>
