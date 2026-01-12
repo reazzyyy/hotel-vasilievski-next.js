@@ -1,0 +1,27 @@
+@use "@shared/styles/mixins" as *;
+
+.promotionSlider__wrapper {
+  position: relative;
+}
+
+.controls {
+  position: absolute;
+  top: -95px;
+  right: 0;
+  display: flex;
+  gap: 12px;
+
+  @include bp(md) {
+    display: none;
+  }
+
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    background-color: var(--color-secondary);
+    cursor: pointer;
+  }
+}

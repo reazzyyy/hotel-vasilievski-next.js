@@ -1,23 +1,34 @@
 'use client';
 
-import { forwardRef, useImperativeHandle, useRef } from 'react';
+import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { PromotionCard } from '../PromotionCard/PromotionCard';
-import type { PromotionCardProps, PromotionSliderRef, PromotionSliderProps } from '../../model';
+import type { PromotionSliderProps } from '../../model';
 
 import styles from './PromotionSlider.module.scss';
 
-export const PromotionSlider = forwardRef<PromotionSliderRef, PromotionSliderProps>(({ cards }, ref) => {
+export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
   const swiperRef = useRef<SwiperType | null>(null);
 
-  useImperativeHandle(ref, () => ({
-    slideNext: () => swiperRef.current?.slideNext(),
-    slidePrev: () => swiperRef.current?.slidePrev(),
-  }));
+  const slidePrev = () => {
+    swiperRef.current?.slidePrev();
+  };
+
+  const slideNext = () => {
+    swiperRef.current?.slideNext();
+  };
 
   return (
-    <div>
+    <div className={styles.promotionSlider__wrapper}>
+      <div className={styles.controls}>
+        <button onClick={slidePrev} className={styles.button} aria-label="Предыдущий слайд">
+          ←
+        </button>
+        <button onClick={slideNext} className={styles.button} aria-label="Следующий слайд">
+          →
+        </button>
+      </div>
       <Swiper
         slidesPerView={1.2} // <- показываем 1.5 слайда на малых экранах (<768)
         spaceBetween={20}
@@ -42,4 +53,4 @@ export const PromotionSlider = forwardRef<PromotionSliderRef, PromotionSliderPro
       </Swiper>
     </div>
   );
-});
+};
