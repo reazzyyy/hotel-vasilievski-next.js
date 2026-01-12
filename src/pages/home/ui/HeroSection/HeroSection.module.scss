@@ -187,12 +187,12 @@
 
 .start-widget {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90vw;
-  max-width: 995px;
   z-index: 9;
   bottom: -140px;
+  left: 50%;
+  width: 90vw;
+  max-width: 995px;
+  transform: translateX(-50%);
 
 }
 
