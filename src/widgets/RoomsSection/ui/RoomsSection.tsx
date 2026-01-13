@@ -45,8 +45,16 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
               slidesPerView={1.2}
               spaceBetween={8}
               breakpoints={{
-                768: {
+                320: {
+                  slidesPerView: 1.2,
+                  spaceBetween: 8,
+                },
+                576: {
                   slidesPerView: 1.6,
+                  spaceBetween: 8,
+                },
+                768: {
+                  slidesPerView: 2.1,
                   spaceBetween: 8,
                 },
               }}
