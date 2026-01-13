@@ -1,4 +1,22 @@
 .rooms {
+  &-slider {
+    margin-bottom: 40px;
+
+  }
+
+  &-swiper {
+    padding-bottom: 20px;
+
+    & :global(.swiper-wrapper) {
+      align-items: stretch;
+    }
+
+    & :global(.swiper-slide) {
+      display: flex;
+      height: auto;
+    }
+  }
+
   &-container {
     display: flex;
     margin-bottom: 40px;

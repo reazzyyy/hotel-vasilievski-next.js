@@ -43,26 +43,30 @@
     }
 
     &__trigger {
+      position: relative;
+      z-index: 11;
       display: flex;
       width: 100%;
       padding: 12px 16px;
-      border: none;
+      border: 1px solid rgba(34, 34, 34, 0.40);
       border-radius: 8px;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: var(--font-size-base);
       color: var(--color-text-primary);
-      background-color: #e5e7e8;
+      background-color: var(--color-text-white);
       transition: background-color 0.3s ease;
       cursor: pointer;
 
-      &:hover {
-        background-color: #cfd2d2;
+      @media (hover: hover) {
+        &:hover {
+          background-color: #cfd2d2;
+        }
       }
 
       &_open {
-        border-radius: 8px 8px 0 0;
+        border-radius: 8px;
       }
     }
 
@@ -78,30 +82,29 @@
     &__list {
       position: absolute;
       z-index: 10;
-      top: 100%;
+      top:80%;
       left: 0;
       width: 100%;
       margin: 0;
-      padding: 4px;
+      padding: 14px 4px;
+      border: 1px solid rgba(34, 34, 34, 0.40);
       border-radius: 0 0 8px 8px;
-      background-color: #e5e7e8;
-      box-shadow: var(--shadow-md);
+      background-color: var(--color-text-white);
       list-style: none;
     }
 
     &__item {
-      padding: 12px 16px;
-      border-radius: 4px;
-      transition: background-color 0.3s ease;
+      padding: 10px;
+      border-radius: 8px;
       cursor: pointer;
 
       &:hover {
-        background-color: #cfd2d2;
+        background-color: #e5e7e8;
       }
 
       &_active {
         color: var(--color-text-primary);
-        background-color: #cfd2d2;
+        background-color: #e5e7e8;
       }
     }
   }
