@@ -83,13 +83,19 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               {menu.map((item) => {
                 const hasChildren = item.children.length > 0;
                 const isOpen = activeDropdown === item.text;
+
+                const handleDropdownClick = () => {
+                  if (!hasChildren) return;
+                  setActiveDropdown((prev) => (prev === item.text ? null : item.text));
+                };
+
                 return (
-                  <li
-                    key={item.link}
-                    onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}
-                  >
+                  <li key={item.link}>
                     {hasChildren ? (
-                      <div className={styles['dropdown-trigger']}>
+                      <div
+                        className={styles['dropdown-trigger']}
+                        onClick={handleDropdownClick}
+                      >
                         {item.text}
                         <div className={clsx(styles['icon-wrapper'], isOpen && styles['icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
