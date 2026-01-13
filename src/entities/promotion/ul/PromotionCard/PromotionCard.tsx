@@ -1,6 +1,7 @@
 import styles from './PromotionCard.module.scss';
 import type { PromotionCardProps } from '../../model';
 import Image from 'next/image';
+
 export function PromotionCard(props: PromotionCardProps) {
   return (
     <div className={styles['promotion-card']}>
