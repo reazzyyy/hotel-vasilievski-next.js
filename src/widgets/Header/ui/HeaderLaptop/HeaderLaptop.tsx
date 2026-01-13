@@ -8,7 +8,7 @@ import style from './HeaderLaptop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import { Button } from '@/shared/ui/button/Button';
-import { Input } from '@/shared/ui/input/Input';
+// import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
@@ -44,7 +44,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               Меню
             </Button>
 
-            <Input className={style.input} />
+            {/* <Input className={style.input} /> */}
             <Link href="/" className={style['logo-wrapper']}>
                 <Image
                 src={vasilievskyLogo}
@@ -83,13 +83,19 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               {menu.map((item) => {
                 const hasChildren = item.children.length > 0;
                 const isOpen = activeDropdown === item.text;
+
+                const handleDropdownClick = () => {
+                  if (!hasChildren) return;
+                  setActiveDropdown((prev) => (prev === item.text ? null : item.text));
+                };
+
                 return (
-                  <li
-                    key={item.link}
-                    onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}
-                  >
+                  <li key={item.link}>
                     {hasChildren ? (
-                      <div className={styles['dropdown-trigger']}>
+                      <div
+                        className={styles['dropdown-trigger']}
+                        onClick={handleDropdownClick}
+                      >
                         {item.text}
                         <div className={clsx(styles['icon-wrapper'], isOpen && styles['icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />

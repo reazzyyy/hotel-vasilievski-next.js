@@ -27,6 +27,7 @@
 
 .mobile {
   display: none;
+  margin-top: 22px;
 
   @media (width <= 743px) {
     display: block;
