@@ -1,10 +1,18 @@
+@use "../../../../shared/styles/mixins.scss" as *;
+
 .room {
   display: flex;
-  width: 415px;
+  width: calc((100% - 60px) / 4);
+  min-width: 415px;
   border-radius: 16px;
   flex-direction: column;
   gap: 20px;
   background-color: #fff;
+
+  @include bp(md) {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .description-container {
@@ -45,12 +53,27 @@
 
 .price-container {
   display: flex;
+  margin-top: auto;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .price {
   font-size: 24px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--color-text-primary);
+
+  @include bp(md) {
+    font-size: 16px;
+  }
+}
+
+a.price-button {
+  @include bp(md) {
+    width: 100%;
+    padding: 12px 18px;
+    flex-direction: column;
+  }
 }

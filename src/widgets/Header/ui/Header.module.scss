@@ -1,0 +1,37 @@
+// Responsive visibility через CSS media queries
+// Показываем только один вариант шапки в зависимости от ширины экрана
+
+.desktop {
+  display: none;
+
+  @media (width >= 1700px) {
+    display: block;
+  }
+}
+
+.laptop {
+  display: none;
+
+  @media (width >= 1130px) and (width <= 1699px) {
+    display: block;
+  }
+}
+
+.tablet {
+  display: none;
+
+  @media (width >= 744px) and (width <= 1129px) {
+    display: block;
+  }
+}
+
+.mobile {
+  display: none;
+  margin-top: 22px;
+
+  @media (width <= 743px) {
+    display: block;
+  }
+}
+
+

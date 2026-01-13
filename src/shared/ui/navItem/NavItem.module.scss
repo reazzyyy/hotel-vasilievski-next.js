@@ -1,0 +1,15 @@
+@use "../../../shared/styles/mixins" as *;
+
+.link {
+    // padding: 10px 12px;
+    width: fit-content;
+
+    @include fluid-size(font-size, 16px, 16px);
+
+}
+
+.link:hover {
+    color: var(--color-primary);
+    transition: color 0.2s ease;
+
+}

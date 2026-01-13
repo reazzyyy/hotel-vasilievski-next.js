@@ -1,14 +1,39 @@
-import { RoomsSection } from '@widgets/RoomsSection/ui/RoomsSection';
-import { Callback } from '@features/Сallback/ui/Callback';
+import { RoomsSectionServer } from '@widgets/RoomsSection';
+
+import { IntroModalBanner } from '@widgets/IntroModalBanner/ui/IntroModalBanner';
+
+import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
+import { ReviewsSection } from '@widgets/ReviewsSection/ui/ReviewsSection';
+import { PromotionSection } from '@widgets/PromotionSection/ui/PromotionSection';
+
+import { FaqSection } from '@widgets/faqSection/ui/FaqSection';
+
+import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSection';
+
+import { HeroSection } from '@pages/home/ui/HeroSection';
+
+import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
 
 export default function Home() {
   return (
     <>
-      <RoomsSection />
-      <Callback
-        title="И еще >20 видов развлечений!"
-        description="Оставьте ваш номер телефона, и мы расскажем вам, как классно провести время в нашем отеле!!"
-      />
+      <HeroSection />
+
+      <IntroModalBanner />
+
+      <RoomsSectionServer />
+
+      <ByTimeSection />
+
+      <PromotionSection />
+
+      <AboutHotelSection />
+
+      <ReviewsSection />
+
+      <FaqSection />
+
+      <NewsSection />
     </>
   );
 }

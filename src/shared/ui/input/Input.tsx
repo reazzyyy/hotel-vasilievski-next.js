@@ -1,13 +1,9 @@
 import clsx from 'clsx';
 import { useId } from 'react';
-import type { InputHTMLAttributes } from 'react';
-import styles from './Input.module.scss';
 
-type InputProps = InputHTMLAttributes<HTMLInputElement> & {
-  label?: string | null;
-  variant?: null | 'transparent';
-  error?: string[];
-};
+import type { InputProps } from './model';
+
+import styles from './Input.module.scss';
 
 export default function Input({ className, variant = null, label = null, error, id, ...rest }: InputProps) {
   const generatedId = useId();

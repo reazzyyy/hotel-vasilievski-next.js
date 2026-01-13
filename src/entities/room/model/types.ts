@@ -1,4 +1,5 @@
-export type RoomCardProps = {
+// Данные номера (приходят с сервера)
+export type RoomCardData = {
   id: string;
   category: string;
   title: string;
@@ -8,24 +9,30 @@ export type RoomCardProps = {
   price: string;
 };
 
+// Props для компонента RoomCard (данные + UI флаги)
+export type RoomCardProps = RoomCardData & {
+  isTouchDevice?: boolean;
+  isMobile?: boolean;
+};
+
 export const ROOM_CARDS_SM: RoomCardProps[] = [
   {
     id: '1',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
     ],
     images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
-    price: 'от 100₽',
+    price: 'от 10 000₽',
   },
   {
     id: '2',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт2',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -37,7 +44,7 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     id: '3',
     category: 'comfort',
     title: 'Стандарт3',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -49,7 +56,7 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     id: '4',
     category: 'comfort',
     title: 'Стандарт4',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -61,9 +68,9 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
 export const ROOM_CARDS_ALL: RoomCardProps[] = [
   {
     id: '1',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -73,9 +80,9 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '2',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт2',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -85,9 +92,9 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '3',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт3',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -97,9 +104,9 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '4',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт4',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -109,9 +116,9 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
   },
   {
     id: '5',
-    category: 'standard',
+    category: 'standart',
     title: 'Стандарт5',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -124,7 +131,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     id: '7',
     category: 'comfort',
     title: 'Стандарт7',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -136,7 +143,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     id: '8',
     category: 'comfort',
     title: 'Стандарт8',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -148,7 +155,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     id: '9',
     category: 'luxury',
     title: 'Стандарт9',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -160,7 +167,7 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     id: '10',
     category: 'luxury',
     title: 'Стандарт10',
-    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
+    description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
       { icon: '/square.svg', title: '100 м²' },
       { icon: '/persons.svg', title: '2 спальни' },
@@ -169,3 +176,4 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     price: 'от 100₽',
   },
 ];
+

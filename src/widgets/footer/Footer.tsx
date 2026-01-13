@@ -224,7 +224,7 @@ export function Footer() {
                 <Image src={arrowRightIcon} alt="vk image" className={styles.items_text__mr12} width={20} height={20} />
               </li>
             </ul>
-            <Button className={`${styles.button} ${styles['footer-button-w']}`} variant="white">
+            <Button className={`${styles.button} ${styles['footer-button-w']}`} variant="tertiary">
               Забронировать проживание
             </Button>
           </div>
