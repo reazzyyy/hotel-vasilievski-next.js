@@ -5,7 +5,7 @@ export const callbackSchema = z.object({
   phone: z.string().regex(/^\+?[0-9]{10,15}$/, 'Неверный формат телефона'),
   message: z.string().nullable().optional(),
   privacyPolicy: z.literal(true, {
-    errorMap: () => ({ message: 'Необходимо согласие' }),
+    message: 'Необходимо согласие с политикой конфиденциальности',
   }),
 });
 
