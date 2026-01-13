@@ -7,7 +7,7 @@ import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import clsx from 'clsx';
-import { Input } from '@/shared/ui/input/Input';
+// import { Input } from '@/shared/ui/input/Input';
 import { Button } from '@/shared/ui/button/Button';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
@@ -86,9 +86,9 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
             </ul>
 
             <div className={styles.right}>
-              <div className={styles['right-item']}>
+              {/* <div className={styles['right-item']}>
                 <Input placeholder="Поиск" className={styles['header-input']} />
-              </div>
+              </div> */}
               <div className={styles['right-item']}>
                 <a className={styles.phone} href="tel:+78469226737">
                   +7 (846) 922-67-37

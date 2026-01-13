@@ -7,7 +7,7 @@ import clsx from 'clsx';
 import styles from './HeaderMobile.module.scss';
 import { NavItem } from '@/shared/ui/navItem/NavItem';
 import { Button } from '@/shared/ui/button/Button';
-import { Input } from '@/shared/ui/input/Input';
+// import { Input } from '@/shared/ui/input/Input';
 
 import Logo from '/public/logo.svg';
 import LogoWhite from '/public/logo-white.svg';
@@ -77,7 +77,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
 
       <aside className={clsx(styles.panel, menuOpen && styles.open)} style={{ paddingTop: (headerHeight || 60) + 45 }}>
         <div className="container">
-          <Input placeholder="поиск" />
+          {/* <Input placeholder="поиск" /> */}
           <nav className={styles.menu}>
             <ul>
               {menu.map((item) => {

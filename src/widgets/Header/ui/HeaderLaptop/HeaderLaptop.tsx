@@ -8,7 +8,7 @@ import style from './HeaderLaptop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import { Button } from '@/shared/ui/button/Button';
-import { Input } from '@/shared/ui/input/Input';
+// import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
@@ -44,7 +44,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               Меню
             </Button>
 
-            <Input className={style.input} />
+            {/* <Input className={style.input} /> */}
             <Link href="/" className={style['logo-wrapper']}>
                 <Image
                 src={vasilievskyLogo}

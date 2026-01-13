@@ -8,7 +8,7 @@ import style from './HeaderTablet.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import { Button } from '@/shared/ui/button/Button';
-import { Input } from '@/shared/ui/input/Input';
+// import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
@@ -42,7 +42,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
                 height={16}
               />
             </Button>
-            <Input placeholder="Поиск" className={styles['header-input']} />
+            {/* <Input placeholder="Поиск" className={styles['header-input']} /> */}
 
             <Link href="/" className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
                 <Image
