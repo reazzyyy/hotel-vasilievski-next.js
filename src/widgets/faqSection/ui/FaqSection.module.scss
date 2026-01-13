@@ -3,6 +3,10 @@
 .faq-section {
   &__button {
     margin: 0 auto;
+
+    @include bp(md) {
+      min-width: 100%;
+    }
   }
 }
 

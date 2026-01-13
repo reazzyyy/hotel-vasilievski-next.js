@@ -1,4 +1,3 @@
-// Accordion.module.scss
 @use "../../../shared/styles/mixins.scss" as *;
 
 .accordion {
@@ -9,13 +8,12 @@
 }
 
 .item {
-  border-bottom: 1px solid #e5e7eb;
+  display: grid;
+  border: 1px solid transparent;
+  border-color: transparent transparent #e5e7eb;
   border-radius: 12px;
   background-color: var(--color-text-white);
-
-  &:last-child {
-    border-bottom: none;
-  }
+  transition: border-color 0.3s ease;
 
   span:nth-of-type(2) {
     display: flex;
@@ -29,6 +27,14 @@
       justify-content: center;
     }
   }
+}
+
+.item:has(.input:checked) {
+  border-color: #64282f;
+}
+
+.input {
+  display: none;
 }
 
 .header {
@@ -56,46 +62,87 @@
   color: var(--color-text-primary);
 }
 
-.iconSvg {
-  .horizontalLine {
-    transition: transform 0.3s ease;
-  }
+.icon {
+  display: inline-flex;
+  margin-left: 12px;
+  align-items: center;
+  justify-content: center;
 
-  .verticalLine {
-    transform-origin: center;
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease;
-  }
-
-  &.open {
-    .verticalLine {
-      opacity: 0;
-      transform: rotate(90deg);
-    }
+  @include bp(md) {
+    margin-left: 0;
   }
 }
 
-.contentWrapper {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
+.iconSvg {
+  width: 24px;
+  height: 24px;
 
-  .open & {
-    max-height: 500px;
+  .verticalLine {
+    transition: opacity 0.3s ease;
   }
+}
+
+.item:has(.input:checked) .iconSvg .verticalLine {
+  opacity: 0;
+}
+
+.contentWrapper {
+  display: grid;
+  max-height: 0;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.3s ease,
+    max-height 0.3s ease;
+}
+
+.item:has(.input:checked) .contentWrapper {
+  max-height: 1000px;
+  grid-template-rows: 1fr;
 }
 
 .content {
   max-width: 720px;
-  padding: 0 24px 24px;
+  min-height: 0;
+  padding: 0 24px;
   font-family: var(--font-manrope);
   font-size: 18px;
   font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
   color: var(--color-text-neutral-600);
-  text-wrap: wrap;
+  transition: opacity 0.9s ease 0.35s;
+}
+
+.item:has(.input:checked) .content {
+  padding-bottom: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.9s ease;
 
   @include bp(md) {
     padding: 0;
+  }
+}
+
+.content__mobile {
+  display: none;
+
+  @include bp(md) {
+    display: block;
+  }
+}
+
+.content__desktop {
+  display: block;
+
+  @include bp(md) {
+    display: none;
+  }
+}
+
+@include bp(md) {
+  .title {
+    font-size: 28px;
   }
 }

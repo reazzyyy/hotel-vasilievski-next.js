@@ -5,6 +5,7 @@ import Image from 'next/image';
 export function ContactInfo() {
   return (
     <div className={styles.contactInfo}>
+      <h3 className={styles.title}>Контакты</h3>
       <div className={styles.item}>
         <div className={styles.icon}>
           <Image src={'/location.svg'} alt="location" width={24} height={24} />

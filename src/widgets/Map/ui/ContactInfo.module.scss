@@ -6,16 +6,20 @@
   display: flex;
   width: 100%;
   max-width: 560px;
-  padding: 32px;
+  padding: 32px 24px;
   border-radius: 8px;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   background: #fff;
   box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
 
   // Выравнивание по контейнеру на больших экранах
   @media (width >= 1800px) {
     left: calc((100% - 1760px) / 2 + 20px);
+  }
+
+  @media (width >= 768px) {
+    top: 20%;
   }
 }
 
@@ -26,10 +30,16 @@
 }
 
 .icon {
-  width: 20px;
-  height: 20px;
   flex-shrink: 0;
   color: #333;
+}
+
+.item:first-child {
+  align-items: unset;
+
+  & .icon {
+    margin-top: 5px;
+  }
 }
 
 .text {
@@ -39,8 +49,12 @@
   font-size: 16px;
   line-height: 1.5;
   text-decoration: none;
-  color: #333;
+  color: var(--color-text-neutral-600);
   transition: color 0.2s ease;
+}
+
+.title {
+  margin-bottom: 8px;
 }
 
 .vk {
