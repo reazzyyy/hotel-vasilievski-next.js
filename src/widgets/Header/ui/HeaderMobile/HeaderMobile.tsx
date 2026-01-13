@@ -26,7 +26,6 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const [hideHeader, setHideHeader] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
 
@@ -44,27 +43,6 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
     }
   }, [menuOpen]);
 
-  useEffect(() => {
-    let lastScroll = window.scrollY;
-
-    const onScroll = () => {
-      if (menuOpen) return;
-
-      const current = window.scrollY;
-
-      if (current > lastScroll && current > 80) {
-        setHideHeader(true);
-      } else {
-        setHideHeader(false);
-      }
-
-      lastScroll = current;
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
-
   const toggleDropdown = (text: string) => {
     setActiveDropdown((prev) => (prev === text ? null : text));
   };
@@ -75,7 +53,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
     <>
       <header
         ref={headerRef}
-        className={clsx(styles.header, menuOpen && styles['header-open'], hideHeader && styles.hidden)}
+        className={clsx(styles.header, menuOpen && styles['header-open'])}
       >
         <div className="container">
           <div className={styles.bar}>
