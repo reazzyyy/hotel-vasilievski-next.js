@@ -14,7 +14,6 @@ import { HeroSection } from '@pages/home/ui/HeroSection';
 
 import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
 
-
 export default function Home() {
   return (
     <>
@@ -28,13 +27,13 @@ export default function Home() {
 
       <PromotionSection />
 
+      <AboutHotelSection />
+
       <ReviewsSection />
 
       <FaqSection />
 
       <NewsSection />
-
-      <AboutHotelSection />
     </>
   );
 }
