@@ -8,7 +8,7 @@ import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
 import clsx from 'clsx';
 // import { Input } from '@/shared/ui/input/Input';
-import { Button } from '@/shared/ui/button/Button';
+import Button from '@/shared/ui/button/Button';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 

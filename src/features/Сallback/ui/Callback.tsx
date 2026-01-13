@@ -25,6 +25,13 @@ type FormState = {
   error?: string;
 };
 
+type ValidationErrors = {
+  name?: string[];
+  phone?: string[];
+  message?: string[];
+  privacyPolicy?: string[];
+};
+
 export function Callback(props: CallbackProps) {
   const formId = useId();
   const [isPending, setIsPending] = useState(false);
@@ -35,12 +42,80 @@ export function Callback(props: CallbackProps) {
     message: '',
     privacyPolicy: false,
   });
+  const [touched, setTouched] = useState({
+    name: false,
+    phone: false,
+    message: false,
+    privacyPolicy: false,
+  });
+  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
+
+  // Функция валидации полей
+  const validateField = (name: string, value: string | boolean): string[] => {
+    const errors: string[] = [];
+
+    switch (name) {
+      case 'name':
+        if (typeof value === 'string') {
+          if (!value.trim()) {
+            errors.push('Имя обязательно для заполнения');
+          } else if (value.trim().length < 2) {
+            errors.push('Имя должно содержать минимум 2 символа');
+          }
+        }
+        break;
+      case 'phone':
+        if (typeof value === 'string') {
+          if (!value.trim()) {
+            errors.push('Телефон обязателен для заполнения');
+          } else {
+            const phoneRegex = /^[\d\s\+\-\(\)]+$/;
+            if (!phoneRegex.test(value)) {
+              errors.push('Некорректный формат телефона');
+            } else if (value.replace(/\D/g, '').length < 10) {
+              errors.push('Телефон должен содержать минимум 10 цифр');
+            }
+          }
+        }
+        break;
+      case 'privacyPolicy':
+        if (typeof value === 'boolean' && !value) {
+          errors.push('Необходимо согласиться с политикой конфиденциальности');
+        }
+        break;
+    }
+
+    return errors;
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
+    const newValue = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
+
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
+      [name]: newValue,
+    }));
+
+    // Валидация при изменении, если поле уже было "затронуто"
+    if (touched[name as keyof typeof touched]) {
+      const errors = validateField(name, newValue);
+      setValidationErrors((prev) => ({
+        ...prev,
+        [name]: errors.length > 0 ? errors : undefined,
+      }));
+    }
+  };
+
+  const handleBlur = (name: string) => {
+    setTouched((prev) => ({ ...prev, [name]: true }));
+
+    // Валидация при потере фокуса
+    const value = formData[name as keyof typeof formData];
+    const errors = validateField(name, value);
+    setValidationErrors((prev) => ({
+      ...prev,
+      [name]: errors.length > 0 ? errors : undefined,
     }));
   };
 
@@ -52,16 +127,45 @@ export function Callback(props: CallbackProps) {
         message: '',
         privacyPolicy: false,
       });
+      setTouched({
+        name: false,
+        phone: false,
+        message: false,
+        privacyPolicy: false,
+      });
+      setValidationErrors({});
     }
   }, [state.success]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    // Проверяем валидность всех полей
+    const nameErrors = validateField('name', formData.name);
+    const phoneErrors = validateField('phone', formData.phone);
+    const privacyErrors = validateField('privacyPolicy', formData.privacyPolicy);
+
+    // Если есть ошибки, отмечаем все поля как touched и показываем ошибки
+    if (nameErrors.length > 0 || phoneErrors.length > 0 || privacyErrors.length > 0) {
+      setTouched({
+        name: true,
+        phone: true,
+        message: true,
+        privacyPolicy: true,
+      });
+      setValidationErrors({
+        name: nameErrors.length > 0 ? nameErrors : undefined,
+        phone: phoneErrors.length > 0 ? phoneErrors : undefined,
+        privacyPolicy: privacyErrors.length > 0 ? privacyErrors : undefined,
+      });
+      return; // Не отправляем форму
+    }
+
     setIsPending(true);
     setState({});
 
     try {
-      const response = await fetch('/api/callback', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BITRIX_BASE_URL}local/ajax/add_form.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
@@ -108,20 +212,20 @@ export function Callback(props: CallbackProps) {
                 className={styles['callback__input']}
                 type="text"
                 placeholder="Имя*"
-                required
                 value={formData.name}
                 onChange={handleInputChange}
-                error={state.errors?.name}
+                onBlur={() => handleBlur('name')}
+                error={validationErrors.name || state.errors?.name}
               />
               <Input
                 name="phone"
                 className={styles['callback__input']}
                 type="tel"
                 placeholder="Телефон*"
-                required
                 value={formData.phone}
                 onChange={handleInputChange}
-                error={state.errors?.phone}
+                onBlur={() => handleBlur('phone')}
+                error={validationErrors.phone || state.errors?.phone}
               />
             </fieldset>
             {props.variant === 'textarea' && (
@@ -130,7 +234,8 @@ export function Callback(props: CallbackProps) {
                 placeholder="Сообщение"
                 value={formData.message}
                 onChange={handleInputChange}
-                error={state.errors?.message}
+                onBlur={() => handleBlur('message')}
+                error={validationErrors.message || state.errors?.message}
               />
             )}
             <fieldset className={styles['callback__checkbox']}>
@@ -139,21 +244,28 @@ export function Callback(props: CallbackProps) {
                 name="privacyPolicy"
                 label="Отправляя форму, Вы соглашаетесь с "
                 checked={formData.privacyPolicy}
-                onChangeAction={(checked) => setFormData((prev) => ({ ...prev, privacyPolicy: checked }))}
-                error={state.errors?.privacyPolicy}
+                onChangeAction={(checked) => {
+                  const newValue = checked;
+                  setFormData((prev) => ({ ...prev, privacyPolicy: newValue }));
+                  setTouched((prev) => ({ ...prev, privacyPolicy: true }));
+
+                  const errors = validateField('privacyPolicy', newValue);
+                  setValidationErrors((prev) => ({
+                    ...prev,
+                    privacyPolicy: errors.length > 0 ? errors : undefined,
+                  }));
+                }}
               />
               <Link className={styles['callback__link']} href="/privacy-policy">
                 {' '}
                 Политикой конфиденциальности
               </Link>
+              {validationErrors.privacyPolicy && (
+                <span className={styles['callback-policy__error']}>{validationErrors.privacyPolicy}</span>
+              )}
             </fieldset>
 
-            <Button
-              className={styles['callback__button']}
-              variant="tertiary"
-              type="submit"
-              disabled={isPending}
-            >
+            <Button className={styles['callback__button']} variant="tertiary" type="submit" disabled={isPending}>
               {isPending ? 'Отправка...' : 'Отправить'}
             </Button>
           </form>

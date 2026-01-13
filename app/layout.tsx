@@ -6,7 +6,7 @@ import { Header } from '@widgets/Header/ui/Header';
 import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom';
 
 import { Footer } from '@widgets/footer/Footer';
-import { Callback } from '@features/callback/Callback';
+import { Callback } from '@features/Сallback/ui/Callback';
 import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
@@ -38,10 +38,11 @@ export default function RootLayout({
           {children}
 
           <Callback
-            title="Заказать обратный звонок"
-            description="Оставьте ваш номер телефона, и мы расскажем вам, как классно провести время в нашем отеле!"
+            title="Всё готово!"
+            description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
             variant="textarea"
           />
+
           <NavigationBottom />
 
           <Map />

@@ -110,3 +110,15 @@
     background-color: #e53935;
   }
 }
+
+span {
+  &.callback {
+    &-policy__error {
+      width: 100%;
+      margin: 8px 0;
+      font-size: 12px;
+      text-align: left;
+      color: #e53935;
+    }
+  }
+}

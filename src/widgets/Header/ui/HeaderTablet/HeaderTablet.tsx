@@ -7,7 +7,7 @@ import styles from '../HeaderDesktop/HeaderDesktop.module.scss';
 import style from './HeaderTablet.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
-import { Button } from '@/shared/ui/button/Button';
+import Button from '@/shared/ui/button/Button';
 // import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
@@ -45,14 +45,14 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
             {/* <Input placeholder="Поиск" className={styles['header-input']} /> */}
 
             <Link href="/" className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
-                <Image
+              <Image
                 src={vasilievskyLogo}
                 className={styles.logo}
                 alt="Васильевский парк отель"
                 width={172}
                 height={83}
               />
-              </Link>
+            </Link>
 
             <div className={styles.right}>
               <div className={styles['right-item']}>
@@ -97,7 +97,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
               className={clsx(
                 styles['dropdown-panel'],
                 activeDropdown && styles['panel-open'],
-                style['dropdown-panel-tablet']
+                style['dropdown-panel-tablet'],
               )}
             >
               <div className={styles['dropdown-content']}>
