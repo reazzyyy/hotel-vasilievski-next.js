@@ -3,7 +3,7 @@
 import { RoomTabs } from '@features/RoomFilters/ui/RoomTabs/RoomTabs';
 import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
 import styles from './RoomsSection.module.scss';
-import { Button } from '@shared/ui/button/Button';
+import Button from '@shared/ui/button/Button';
 import type { RoomCardData } from '@entities/room/model';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -34,7 +34,6 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
     return null;
   }
 
-
   return (
     <section>
       <div className={'container'}>
@@ -62,10 +61,12 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
           </div>
         ) : (
           <div className={styles['rooms-container']}>
-            {filteredCards.map((roomCard) => (
-              console.log('roomCard', roomCard),
-              <RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />
-            ))}
+            {filteredCards.map(
+              (roomCard) => (
+                console.log('roomCard', roomCard),
+                (<RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />)
+              ),
+            )}
           </div>
         )}
 

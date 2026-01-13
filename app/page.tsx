@@ -13,6 +13,7 @@ import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSecti
 import { HeroSection } from '@pages/home/ui/HeroSection';
 
 import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
+import { Callback } from '@features/Сallback/ui/Callback';
 
 export default function Home() {
   return (
@@ -24,6 +25,11 @@ export default function Home() {
       <RoomsSectionServer />
 
       <ByTimeSection />
+
+      <Callback
+        title="И еще >20 видов развлечений!"
+        description="Оставьте ваш номер телефона, и мы расскажем вам, как классно провести время в нашем отеле!"
+      />
 
       <PromotionSection />
 

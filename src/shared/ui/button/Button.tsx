@@ -7,7 +7,7 @@ import type { ButtonProps } from './model';
 
 import styles from './Button.module.scss';
 
-export function Button({ children, className, variant = 'primary', icon = '', link, ...rest }: ButtonProps) {
+export default function Button({ children, className, variant = 'primary', icon = '', link, ...rest }: ButtonProps) {
   return link ? (
     <Link
       className={clsx(styles.button, styles[variant], className)}

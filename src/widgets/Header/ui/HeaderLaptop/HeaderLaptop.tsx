@@ -7,7 +7,7 @@ import styles from '../HeaderDesktop/HeaderDesktop.module.scss';
 import style from './HeaderLaptop.module.scss';
 import vasilievskyLogo from '/public/logo.svg';
 import ArrowIcon from '/public/chevron-down.svg';
-import { Button } from '@/shared/ui/button/Button';
+import Button from '@/shared/ui/button/Button';
 // import { Input } from '@/shared/ui/input/Input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
@@ -30,11 +30,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
       <div className="container">
         <div className={styles['header-wrapper']}>
           <nav className={styles.nav}>
-            <Button
-              variant="secondary"
-              className={style['button-menu']}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
+            <Button variant="secondary" className={style['button-menu']} onClick={() => setMenuOpen((prev) => !prev)}>
               <Image
                 src={menuOpen ? '/close.svg' : '/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
@@ -46,13 +42,13 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
 
             {/* <Input className={style.input} /> */}
             <Link href="/" className={style['logo-wrapper']}>
-                <Image
+              <Image
                 src={vasilievskyLogo}
                 className={style.logo}
                 alt="Васильевский парк отель"
-                  width={172}
-                  height={83}
-                />
+                width={172}
+                height={83}
+              />
             </Link>
             <div className={styles.right}>
               <div className={clsx(styles['right-item'], style['right-item-phone'])}>
@@ -92,10 +88,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                 return (
                   <li key={item.link}>
                     {hasChildren ? (
-                      <div
-                        className={styles['dropdown-trigger']}
-                        onClick={handleDropdownClick}
-                      >
+                      <div className={styles['dropdown-trigger']} onClick={handleDropdownClick}>
                         {item.text}
                         <div className={clsx(styles['icon-wrapper'], isOpen && styles['icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
@@ -113,7 +106,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               className={clsx(
                 style['dropdown-panel-laptop'],
                 styles['dropdown-panel'],
-                activeDropdown && styles['panel-open']
+                activeDropdown && styles['panel-open'],
               )}
             >
               <div className={styles['dropdown-content']}>

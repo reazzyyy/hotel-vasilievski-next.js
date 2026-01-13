@@ -6,7 +6,7 @@ import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
 import { NavItem } from '@/shared/ui/navItem/NavItem';
-import { Button } from '@/shared/ui/button/Button';
+import Button from '@/shared/ui/button/Button';
 // import { Input } from '@/shared/ui/input/Input';
 
 import Logo from '/public/logo.svg';
@@ -51,10 +51,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className={clsx(styles.header, menuOpen && styles['header-open'])}
-      >
+      <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
         <div className="container">
           <div className={styles.bar}>
             <Button variant="icon-secondary" className={styles.burger} onClick={() => setMenuOpen((prev) => !prev)}>
@@ -66,8 +63,8 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
               />
             </Button>
             <Link href="/" className={menuOpen ? styles.logoOpen : styles.logo}>
-                <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
-              </Link>
+              <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
+            </Link>
             <Button variant="icon" className={styles['phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
             </Button>

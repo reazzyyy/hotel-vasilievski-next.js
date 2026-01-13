@@ -6,7 +6,7 @@ import styles from './ReviewsSection.module.scss';
 import { REVIEWS_DATA } from '@entities/reviews/model';
 import type { ReviewCardProps } from '@entities/reviews/model';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Button } from '@shared/ui/button/Button';
+import Button from '@shared/ui/button/Button';
 
 export function ReviewsSection() {
   return (
