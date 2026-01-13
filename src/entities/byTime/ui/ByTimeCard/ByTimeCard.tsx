@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import styles from './ByTimeCard.module.scss';
-import { Button } from '@shared/ui/button/Button';
+import Button from '@shared/ui/button/Button';
 import type { ByTimeProps } from '../../model';
 
 export function ByTimeCard(props: ByTimeProps) {

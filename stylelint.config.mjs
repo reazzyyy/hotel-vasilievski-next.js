@@ -22,5 +22,11 @@ export default {
       },
     ],
     'scss/no-global-function-names': null,
+    'selector-pseudo-class-no-unknown': [
+      true,
+      {
+        ignorePseudoClasses: ['global', 'local'],
+      },
+    ],
   },
 };

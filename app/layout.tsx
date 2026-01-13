@@ -3,10 +3,10 @@ import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.scss';
 import { Header } from '@widgets/Header/ui/Header';
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom'
+import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom';
 
 import { Footer } from '@widgets/footer/Footer';
-import { Callback } from '@features/callback/Callback';
+import { Callback } from '@features/Сallback/ui/Callback';
 import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
@@ -36,6 +36,12 @@ export default function RootLayout({
         />
         <main>
           {children}
+
+          <Callback
+            title="Всё готово!"
+            description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
+            variant="textarea"
+          />
 
           <NavigationBottom />
 

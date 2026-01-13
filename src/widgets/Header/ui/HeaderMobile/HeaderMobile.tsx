@@ -6,8 +6,8 @@ import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
 import { NavItem } from '@/shared/ui/navItem/NavItem';
-import { Button } from '@/shared/ui/button/Button';
-import { Input } from '@/shared/ui/input/Input';
+import Button from '@/shared/ui/button/Button';
+// import { Input } from '@/shared/ui/input/Input';
 
 import Logo from '/public/logo.svg';
 import LogoWhite from '/public/logo-white.svg';
@@ -26,7 +26,6 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const [hideHeader, setHideHeader] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
 
@@ -44,27 +43,6 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
     }
   }, [menuOpen]);
 
-  useEffect(() => {
-    let lastScroll = window.scrollY;
-
-    const onScroll = () => {
-      if (menuOpen) return;
-
-      const current = window.scrollY;
-
-      if (current > lastScroll && current > 80) {
-        setHideHeader(true);
-      } else {
-        setHideHeader(false);
-      }
-
-      lastScroll = current;
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [menuOpen]);
-
   const toggleDropdown = (text: string) => {
     setActiveDropdown((prev) => (prev === text ? null : text));
   };
@@ -73,10 +51,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className={clsx(styles.header, menuOpen && styles['header-open'], hideHeader && styles.hidden)}
-      >
+      <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
         <div className="container">
           <div className={styles.bar}>
             <Button variant="icon-secondary" className={styles.burger} onClick={() => setMenuOpen((prev) => !prev)}>
@@ -88,8 +63,8 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
               />
             </Button>
             <Link href="/" className={menuOpen ? styles.logoOpen : styles.logo}>
-                <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
-              </Link>
+              <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
+            </Link>
             <Button variant="icon" className={styles['phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
             </Button>
@@ -99,7 +74,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
 
       <aside className={clsx(styles.panel, menuOpen && styles.open)} style={{ paddingTop: (headerHeight || 60) + 45 }}>
         <div className="container">
-          <Input placeholder="поиск" />
+          {/* <Input placeholder="поиск" /> */}
           <nav className={styles.menu}>
             <ul>
               {menu.map((item) => {

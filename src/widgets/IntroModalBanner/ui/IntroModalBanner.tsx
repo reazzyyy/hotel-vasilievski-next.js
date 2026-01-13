@@ -9,7 +9,15 @@ import Image from 'next/image';
 
 export function IntroModalBanner() {
   const [isModalOpen, setIsModalOpen] = useState(true);
-  useEffect(() => {}, []);
+
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }, [isModalOpen]);
+
   return (
     isModalOpen && (
       <>

@@ -30,7 +30,7 @@
   color: var(--color-text-primary);
   background-color: var(--color-secondary);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled):not(:focus) {
     background-color: var(--color-secondary-hover);
   }
 

@@ -1,4 +1,4 @@
-import { IntroModalBannerProps } from '@entities/introModalBanner/model';
+  import { IntroModalBannerProps } from '@entities/introModalBanner/model';
 import styles from './IntroModalBannerCard.module.scss';
 import Image from 'next/image';
 import { Button } from '@shared/ui';

@@ -52,14 +52,15 @@ export function RoomTabs({ activeTab, onTabChange }: { activeTab: string; onTabC
           <span>{activeTabData.description}</span>
           <svg
             className={clsx(styles['rooms-dropdown__icon'], isOpen && styles['rooms-dropdown__icon_open'])}
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
             fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
             <path
-              d="M4 6L8 10L12 6"
-              stroke="currentColor"
+              d="M6 9L12 15L18 9"
+              stroke="#222222"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"

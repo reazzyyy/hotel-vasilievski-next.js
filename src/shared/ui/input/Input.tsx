@@ -5,18 +5,25 @@ import type { InputProps } from './model';
 
 import styles from './Input.module.scss';
 
-export function Input({ className, variant = 'default', label = null, id, ...rest }: InputProps) {
+export default function Input({ className, variant = null, label = null, error, id, ...rest }: InputProps) {
   const generatedId = useId();
   const inputId = id || generatedId;
+  const hasError = error && error.length > 0;
 
   return (
-    <div className={styles.wrapper}>
+    <div className={styles['input__wrapper']}>
       {label && (
         <label htmlFor={inputId} className={styles.label}>
           {label}
         </label>
       )}
-      <input id={inputId} className={clsx(styles.input, variant === 'error' && styles.error, className)} {...rest} />
+      <input
+        id={inputId}
+        className={clsx(styles.input, styles.variant, hasError && styles.error, className)}
+        aria-invalid={hasError}
+        {...rest}
+      />
+      {hasError && <span className={styles['error-message']}>{error[0]}</span>}
     </div>
   );
 }
