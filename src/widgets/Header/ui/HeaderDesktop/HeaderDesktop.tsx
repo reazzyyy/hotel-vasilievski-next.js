@@ -58,15 +58,18 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
       <div className={clsx('container', styles['header-container'])}>
         <div className={styles['header-wrapper']}>
           <nav className={styles.nav}>
-            <ul className={styles.menu}>
-              <MenuItems
-                items={menu.slice(0, -1)}
-                activeDropdown={activeDropdown}
-                setActiveDropdown={setActiveDropdown}
-              />
-            </ul>
+            <div className={styles['nav-left']}>
+              <ul className={styles.menu}>
+                <MenuItems
+                  items={menu.slice(0, -1)}
+                  activeDropdown={activeDropdown}
+                  setActiveDropdown={setActiveDropdown}
+                />
+              </ul>
+            </div>
 
-            <Link href="/" className={styles['logo-wrapper']}>
+            <div className={styles['nav-center']}>
+              <Link href="/" className={styles['logo-wrapper']}>
                 <Image
                   src={vasilievskyLogo}
                   className={styles.logo}
@@ -74,34 +77,35 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                   width={172}
                   height={83}
                 />
-              
-            </Link>
+              </Link>
+            </div>
 
-            <ul className={styles.menu}>
-              <MenuItems
-                items={menu.slice(-1)}
-                activeDropdown={activeDropdown}
-                setActiveDropdown={setActiveDropdown}
-              />
-            </ul>
-
-            <div className={styles.right}>
-              {/* <div className={styles['right-item']}>
-                <Input placeholder="Поиск" className={styles['header-input']} />
-              </div> */}
-              <div className={styles['right-item']}>
-                <a className={styles.phone} href="tel:+78469226737">
-                  +7 (846) 922-67-37
-                </a>
-                <span>Бронирование круглосуточно</span>
-              </div>
-              <div className={styles['right-item']}>
-                <Button>Забронировать</Button>
-              </div>
-              <div className={styles['right-item']}>
-                <Button variant="icon">
-                  <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
-                </Button>
+            <div className={styles['nav-right']}>
+              <ul className={styles.menu}>
+                <MenuItems
+                  items={menu.slice(-1)}
+                  activeDropdown={activeDropdown}
+                  setActiveDropdown={setActiveDropdown}
+                />
+              </ul>
+              <div className={styles.right}>
+                {/* <div className={styles['right-item']}>
+                  <Input placeholder="Поиск" className={styles['header-input']} />
+                </div> */}
+                <div className={styles['right-item']}>
+                  <a className={styles.phone} href="tel:+78469226737">
+                    +7 (846) 922-67-37
+                  </a>
+                  <span>Бронирование круглосуточно</span>
+                </div>
+                <div className={styles['right-item']}>
+                  <Button>Забронировать</Button>
+                </div>
+                <div className={styles['right-item']}>
+                  <Button variant="icon">
+                    <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+                  </Button>
+                </div>
               </div>
             </div>
           </nav>
