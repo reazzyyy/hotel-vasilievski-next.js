@@ -48,7 +48,7 @@ deploy:
     - ssh $SERVER_USER@$SERVER_HOST "
         cd $SERVER_PATH &&
         npm ci --omit=dev &&
-        pm2 restart next-app
+        /usr/lib/ispnodejs/bin/pm2 restart vasilievski
       "
 
   only:
