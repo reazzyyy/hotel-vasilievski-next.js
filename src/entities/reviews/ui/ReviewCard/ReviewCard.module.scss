@@ -1,4 +1,4 @@
-@use "../../../shared/styles/mixins" as *;
+@use "../../../../shared/styles/mixins" as *;
 
 .review-card {
   display: flex;
@@ -7,8 +7,11 @@
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 16px;
   flex-direction: column;
-  gap: 12px;
   color: #fff;
+
+  @include bp(sm) {
+    height: 526px;
+  }
 
   &__images {
     display: flex;
@@ -27,6 +30,7 @@
     }
 
     &-container {
+      margin-bottom: 12px;
       border: 2px solid #6c2a32;
       border-radius: 16px;
       overflow: hidden;
@@ -42,8 +46,8 @@
         &::before {
           position: absolute;
           inset: 0;
-          background-color: rgb(255 255 255 / 22.6%);
-          backdrop-filter: blur(56px);
+          background: rgb(255 255 255 / 10%);
+          backdrop-filter: blur(28px);
           transform: translateZ(0); // Активация GPU-ускорения
           content: "";
           will-change: backdrop-filter;
@@ -53,7 +57,13 @@
   }
 
   &__title {
+    margin-bottom: 12px;
+    font-size: 32px;
     color: #fff;
+
+    @include bp(sm) {
+      font-size: 28px;
+    }
   }
 
   &__rating {
@@ -75,6 +85,7 @@
 
     &-container {
       display: flex;
+      margin-bottom: 12px;
       align-items: center;
       gap: 17px;
     }
@@ -82,31 +93,38 @@
     &-value {
       font-size: 14px;
     }
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &__date {
     font-size: 14px;
+    font-weight: 500;
   }
 
   &__description {
     display: -webkit-box;
     min-height: 0;
-    flex: 1 1 auto;
+    margin-bottom: 12px;
     overflow: hidden;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 25px;
     text-overflow: ellipsis;
     overflow-wrap: break-word;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 50;
-    line-clamp: 50;
+    -webkit-box-orient: vertical; // для теста поставь 5
+    -webkit-line-clamp: 9;
+    line-clamp: 9;
   }
 
   &__link {
     display: flex;
     max-width: 262px;
     padding: 10px 24px;
-    border-radius: 16px;
+    border-radius: 8px;
     flex: 1 1 50%;
     align-items: center;
     justify-content: center;
@@ -147,6 +165,19 @@
     flex-basis: 30%;
     align-items: center;
     gap: 12px;
+
+    p {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 140%;
+    }
+  }
+}
+
+.review-card:has(.review-card__image-container) {
+  .review-card__description {
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
   }
 }
 
