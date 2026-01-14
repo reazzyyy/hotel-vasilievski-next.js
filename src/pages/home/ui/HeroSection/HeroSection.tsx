@@ -1,21 +1,15 @@
-'use client';
-
+import FD24Widget from './FD24Widget';
 import Button from '@shared/ui/button/Button';
 import Image from 'next/image';
-import Script from 'next/script';
-
 import styles from './HeroSection.module.scss';
 import clsx from 'clsx';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectFade, Autoplay, Pagination } from 'swiper/modules';
-import 'swiper/css/effect-fade';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import type { Tag } from '../../model';
+
+import { TAGS, Tag } from '../../model';
+import HeroSlider from './HeroSlider';
 
 console.log('🏨 HeroSection build version: 13.01.2026 19:00');
 
-export function HeroSection({ tags }: { tags: Tag[] }) {
+export function HeroSection() {
   return (
     <>
       <section className={styles.hero}>
@@ -55,7 +49,7 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
 
             <div className={styles.actions}>
               <ul className={styles.tags}>
-                {tags.map((tag: Tag, index: number) => (
+              {TAGS.map((tag: Tag, index) => (
                   <li className={styles.tag} key={index}>
                     <Image src={tag.icon} alt={tag.text} width={24} height={24} unoptimized={false} />
                     <span className={styles.tagText}>{tag.text}</span>
@@ -64,78 +58,14 @@ export function HeroSection({ tags }: { tags: Tag[] }) {
               </ul>
             </div>
           </div>
-
+          
           <div className={styles.slider}>
-            {/* <Image src="/hero-slider-bg.svg" alt="Акции" width={310} height={310} /> */}
-
-            <Swiper
-              className={styles['hero__slider']}
-              effect={'fade'}
-              loop={true}
-              fadeEffect={{
-                crossFade: true,
-              }}
-              modules={[EffectFade, Pagination, Autoplay]}
-              pagination={{
-                type: 'bullets',
-                clickable: true,
-              }}
-              autoplay={{
-                delay: 2500,
-                disableOnInteraction: false,
-              }}
-              slidesPerView={1}
-            >
-              <SwiperSlide className={styles['hero__slide']}>
-                <span className={styles['hero__sale']}>🔥 Акция</span>
-                <h3 className={styles['hero__title']}>Продлеваем лето</h3>
-                <p className={styles['hero__description']}>«Всё включено» на 2-е суток от 17 000₽!</p>
-                <Button variant="tertiary" link="/reviews" className={styles['hero__button']}>
-                  Подробнее
-                </Button>
-              </SwiperSlide>
-
-              <SwiperSlide className={styles['hero__slide']}>
-                <span className={styles['hero__sale']}>🔥 Акция</span>
-                <h3 className={styles['hero__title']}>asd</h3>
-                <p className={styles['hero__description']}>«Всё включено» на 2-е суток от 17 000₽!</p>
-                <Button variant="tertiary" link="/reviews" className={styles['hero__button']}>
-                  Подробнее
-                </Button>
-              </SwiperSlide>
-
-              <SwiperSlide className={styles['hero__slide']}>
-                <span className={styles['hero__sale']}>🔥 Акция</span>
-                <h3 className={styles['hero__title']}>zxczxca</h3>
-                <p className={styles['hero__description']}>«Всё включено» на 2-е суток от 17 000₽!</p>
-                <Button variant="tertiary" link="/reviews" className={styles['hero__button']}>
-                  Подробнее
-                </Button>
-              </SwiperSlide>
-            </Swiper>
+          <HeroSlider />
           </div>
         </div>
-
-        {/* Код для добавления стартового виджета */}
         <div id="start-widget" className={styles['start-widget']}></div>
       </section>
-      <Script
-        src="https://pms.frontdesk24.ru/onlineWidget/startWidget.js"
-        strategy="lazyOnload"
-        onLoad={() => {
-          if (typeof window !== 'undefined' && (window as any).FD24StartWidget) {
-            // Формируем полный URL для страницы с результатами поиска
-            const searchResultsUrl = `${window.location.origin}/booking`;
-
-            (window as any).FD24StartWidget.createWidget(
-              'start-widget',
-              '772F0121-1678-4D12-8844-1AE6393E6F0C',
-              undefined,
-              searchResultsUrl, // URL страницы с результатами поиска
-            );
-          }
-        }}
-      />
+      <FD24Widget />          
     </>
   );
 }
