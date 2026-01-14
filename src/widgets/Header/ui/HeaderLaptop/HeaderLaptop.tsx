@@ -63,7 +63,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               </div>
               <div className={styles['right-item']}>
                 <Button variant="icon">
-                  <Image src="/arrow-right.svg" alt="arrow-right" width={18} height={18} />
+                <Image src="/arrow-right.svg" alt="arrow-right" width={24} height={24} />
                 </Button>
               </div>
             </div>
