@@ -32,14 +32,14 @@ export function AboutHotelSection() {
             <hr></hr>
             <div>
               <span className={styles.info}>
-                30 <small>га</small>
+                30 <sup>га</sup>
               </span>
               <span className={styles.info_text}>Площадь комплекса</span>
             </div>
             <hr></hr>
             <div>
               <span className={styles.info}>
-                800 <small>м</small>
+                800 <sup>м</sup>
               </span>
               <span className={styles.info_text}>Расстояние до Волги</span>
             </div>
