@@ -33,10 +33,10 @@ export default function UiKitPage() {
           Primary with icon
         </Button>
         <Button variant="icon">
-          <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/arrow-right.svg" alt="arrow-right" width={24} height={24} />
         </Button>
         <Button variant="icon-secondary">
-          <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/arrow-right.svg" alt="arrow-right" width={24} height={24} />
         </Button>
         <Button variant="icon-white">
           <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />

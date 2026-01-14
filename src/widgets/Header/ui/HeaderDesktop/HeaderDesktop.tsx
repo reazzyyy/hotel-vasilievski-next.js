@@ -103,7 +103,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                 </div>
                 <div className={styles['right-item']}>
                   <Button variant="icon">
-                    <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+                    <Image src="/arrow-right.svg" alt="arrow-right" width={24} height={24} />
                   </Button>
                 </div>
               </div>
