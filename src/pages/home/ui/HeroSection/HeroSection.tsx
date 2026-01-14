@@ -4,12 +4,18 @@ import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 import clsx from 'clsx';
 
-import { TAGS, Tag } from '../../model';
+import { Rating, Slide, Tag } from '../../model';
 import HeroSlider from './HeroSlider';
 
 console.log('🏨 HeroSection build version: 13.01.2026 19:00');
 
-export function HeroSection() {
+type HeroSectionProps = {
+  title: string;
+  tags: Tag[];
+  rating: Rating;
+  slides: Slide[];
+};
+export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
   return (
     <>
       <section className={styles.hero}>
@@ -26,30 +32,30 @@ export function HeroSection() {
           <div className={styles.rating}>
             <div className={styles['rating-title']}>
               <Image src="/yandex-marker.svg" alt="Рейтинг" width={20} height={25} />
-              <span className={styles['rating-title-text']}>Яндекс Карты</span>
+              <span className={styles['rating-title-text']}>{rating.service}</span>
             </div>
             <div className={styles['rating-wrapper']}>
               <div className={styles['rating-value']}>
-                <h3 className={styles['rating-value-title']}>5,0</h3>
-                <span className={styles['rating-value-text']}>Рейтинг</span>
+                <h3 className={styles['rating-value-title']}>{rating.score}</h3>
+                <span className={styles['rating-value-text']}>{rating.scoreLabel}</span>
               </div>
               <div className={styles['rating-value']}>
-                <h3 className={styles['rating-value-title']}> &gt;3500</h3>
-                <span className={styles['rating-value-text']}>Отзывов</span>
+                <h3 className={styles['rating-value-title']}>{rating.reviews}</h3>
+                <span className={styles['rating-value-text']}>{rating.reviewsLabel}</span>
               </div>
             </div>
 
-            <Button variant="transparent" link="/reviews" className={styles['rating-button']}>
-              Показать отзывы
+            <Button variant="transparent" link={rating.link} className={styles['rating-button']}>
+            {rating.buttonLabel}
             </Button>
           </div>
 
           <div className={styles.content}>
-            <h1 className={styles.title}>Отдых на природе на любой вкус</h1>
+            <h1 className={styles.title}>{title}</h1>
 
             <div className={styles.actions}>
               <ul className={styles.tags}>
-              {TAGS.map((tag: Tag, index) => (
+              {tags.map((tag, index) => (
                   <li className={styles.tag} key={index}>
                     <Image src={tag.icon} alt={tag.text} width={24} height={24} unoptimized={false} />
                     <span className={styles.tagText}>{tag.text}</span>
@@ -60,7 +66,7 @@ export function HeroSection() {
           </div>
           
           <div className={styles.slider}>
-          <HeroSlider />
+          <HeroSlider slides={slides}/>
           </div>
         </div>
         <div id="start-widget" className={styles['start-widget']}></div>

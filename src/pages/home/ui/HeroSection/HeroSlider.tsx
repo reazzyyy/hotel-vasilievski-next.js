@@ -6,10 +6,13 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import styles from './HeroSection.module.scss';
 import Button from '@shared/ui/button/Button';
-import { SLIDES } from '@pages/home/model';
+import type { Slide } from '../../model/index'; 
 
+type HeroSliderProps = {
+  slides: Slide[];
+};
 
-export default function HeroSlider() {
+export default function HeroSlider({ slides }: HeroSliderProps) {
   return(
     <Swiper
     className={styles['hero__slider']}
@@ -29,8 +32,8 @@ export default function HeroSlider() {
     }}
     slidesPerView={1}
   >
-      {SLIDES.map((slide, i) => (
-          <SwiperSlide key={i} className={styles['hero__slide']}>
+       {slides.map((slide, index) => (
+          <SwiperSlide key={index} className={styles['hero__slide']}>
             <span className={styles['hero__sale']}>
               <span>{slide.emoji}</span>
               <span className={styles['hero__text']}>{slide.label}</span>
