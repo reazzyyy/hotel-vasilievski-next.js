@@ -1,31 +1,31 @@
 export type Tag = {
-    icon: string;
-    text: string;
-  };
-  
+  icon: string;
+  text: string;
+};
+
 export const TAGS: Tag[] = [
   {
-    icon: '/bed.png',
+    icon: '/_static/bed.png',
     text: 'Отель',
   },
   {
-    icon: '/food.png',
+    icon: '/_static/food.png',
     text: 'Кафе',
   },
   {
-    icon: '/kid.png',
+    icon: '/_static/kid.png',
     text: 'Детям',
   },
   {
-    icon: '/ball.png',
+    icon: '/_static/ball.png',
     text: 'Спорт',
   },
   {
-    icon: '/squirrel.png',
+    icon: '/_static/squirrel.png',
     text: 'Зоопарк',
   },
   {
-    icon: '/palm.png',
+    icon: '/_static/palm.png',
     text: 'Летний пляж',
   },
 ];

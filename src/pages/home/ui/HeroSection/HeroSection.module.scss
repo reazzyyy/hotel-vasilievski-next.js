@@ -179,7 +179,7 @@
   height: 310px;
   align-items: center;
   justify-content: center;
-  background-image: url("/hero-slider-bg.svg");
+  background-image: url("/_static/hero-slider-bg.svg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -193,7 +193,6 @@
   width: 90vw;
   max-width: 995px;
   transform: translateX(-50%);
-
 }
 
 @media (width <= 1760px) {

@@ -69,7 +69,7 @@ export function Map() {
         };
 
         const isLoaded = await checkYmaps();
-        
+
         if (!isLoaded) {
           throw new Error('Не удалось загрузить Яндекс.Карты. Проверьте API ключ.');
         }
@@ -81,16 +81,16 @@ export function Map() {
         // Ждем, пока ymaps3 будет готов
         await ymaps3.ready;
 
-      // For each object in the JS API, there is a React counterpart
-      // To use the React version of the API, include the module @yandex/ymaps3-reactify
-      const ymaps3React = await ymaps3.import('@yandex/ymaps3-reactify');
+        // For each object in the JS API, there is a React counterpart
+        // To use the React version of the API, include the module @yandex/ymaps3-reactify
+        const ymaps3React = await ymaps3.import('@yandex/ymaps3-reactify');
 
-      const ReactDOM = await import('react-dom');
+        const ReactDOM = await import('react-dom');
 
-      const reactify = ymaps3React.reactify.bindTo(React, ReactDOM.default);
-      const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = reactify.module(ymaps3);
+        const reactify = ymaps3React.reactify.bindTo(React, ReactDOM.default);
+        const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = reactify.module(ymaps3);
 
-      if (!mounted) return;
+        if (!mounted) return;
 
         setMapComponent(() => {
           return function MapInner() {
@@ -104,7 +104,7 @@ export function Map() {
                 <YMapDefaultSchemeLayer />
                 <YMapDefaultFeaturesLayer />
                 <YMapMarker coordinates={MAP_MARKER_CENTER}>
-                  <img src="/map-bullet.svg" alt="Marker" width={85} height={128} />
+                  <img src="_static/map-bullet.svg" alt="Marker" width={85} height={128} />
                 </YMapMarker>
               </YMap>
             );
@@ -130,9 +130,7 @@ export function Map() {
   if (error) {
     return (
       <div className={styles.map}>
-        <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>
-          {error}
-        </div>
+        <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>{error}</div>
         <ContactInfo />
       </div>
     );
