@@ -1,7 +1,7 @@
 'use client';
 import Script from 'next/script';
 
-export default function FD24Widget() {
+export default function Widget() {
   return (
     <Script
       src="https://pms.frontdesk24.ru/onlineWidget/startWidget.js"

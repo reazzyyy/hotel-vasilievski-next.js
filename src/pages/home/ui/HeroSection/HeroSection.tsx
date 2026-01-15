@@ -1,4 +1,4 @@
-import FD24Widget from './FD24Widget';
+
 import Button from '@shared/ui/button/Button';
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
@@ -69,9 +69,7 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
           <HeroSlider slides={slides}/>
           </div>
         </div>
-        <div id="start-widget" className={styles['start-widget']}></div>
       </section>
-      <FD24Widget />          
     </>
   );
 }
