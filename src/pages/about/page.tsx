@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { HeroSection } from './ui/HeroSection';
 import styles from './page.module.scss';
+import { HERO } from './model/HeroSection/types';
 
 export default function AboutPage() {
   return (
     <>
-      <HeroSection />
+      <HeroSection {...HERO}/>
       <div className={styles.page}>
         <article className={styles.content}>
           <h1 className={styles.title}>О проекте</h1>
