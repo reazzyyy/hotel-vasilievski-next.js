@@ -1,6 +1,6 @@
 'use client';
 
-import { RoomTabs } from '@features/RoomFilters/ui/RoomTabs/RoomTabs';
+import { Tabs } from '@features/Tabs/ui/Tabs/Tabs';
 import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
 import styles from './RoomsSection.module.scss';
 import Button from '@shared/ui/button/Button';
@@ -8,6 +8,7 @@ import type { RoomCardData } from '@entities/room/model';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useIsMobile } from '@shared/lib';
+import { ROOM_TABS } from '../model';
 
 export type RoomsSectionProps = {
   rooms: RoomCardData[];
@@ -38,7 +39,7 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
     <section>
       <div className={'container'}>
         <h2 className={'title'}>Номера</h2>
-        <RoomTabs activeTab={activeTab} onTabChange={onTabChange} />
+        <Tabs tabs={ROOM_TABS} activeTab={activeTab} onTabChange={onTabChange} />
         {isMobile ? (
           <div className={styles['rooms-slider']}>
             <Swiper
