@@ -4,9 +4,9 @@ import { EffectFade, Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import styles from './HeroSection.module.scss';
+import styles from './Heroslider.module.scss';
 import Button from '@shared/ui/button/Button';
-import type { Slide } from '../../model/index'; 
+import type { Slide } from '../../../model/index'; 
 
 type HeroSliderProps = {
   slides: Slide[];

@@ -5,7 +5,7 @@ import styles from './HeroSection.module.scss';
 import clsx from 'clsx';
 
 import { Rating, Slide, Tag } from '../../model';
-import HeroSlider from './HeroSlider';
+import HeroSlider from './Heroslider/HeroSlider';
 
 console.log('🏨 HeroSection build version: 13.01.2026 19:00');
 
