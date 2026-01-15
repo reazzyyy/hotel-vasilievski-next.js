@@ -12,18 +12,47 @@
     flex-direction: column;
     gap: 8px;
   }
+  @include bp(md) {
+    padding: 0;
+  }
 
-  &__image {
+  // &__image {
+  //   border-radius: 4px;
+  //   object-fit: cover;
+
+  //   @include bp(xxlCustom) {
+  //     width: auto;
+  //     // max-height: 300px;
+  //     width: 100%;
+  //     aspect-ratio: 16 / 9;
+  //     object-fit: cover;
+  //   }
+
+  //   @include bp(md) {
+  //     // max-height: 200px;
+  //   }
+  // }
+
+  &__image_wrapper {
+    width: 100%;
+    object-fit: 'cover';
+    max-width: 804px;
+   
+    aspect-ratio: 16 / 9; 
+    position: relative;
     border-radius: 4px;
-    object-fit: cover;
+    overflow: hidden;
 
-    @include bp(xxlCustom) {
-      width: auto;
-      max-height: 300px;
+    @include bp(xxxlCustom) {
+      max-width: unset;
     }
 
     @include bp(md) {
-      max-height: 200px;
+      padding: 0;
+      & img {
+        border: 4px solid #FFF;
+        border-radius: 12px;
+      }
     }
   }
 
@@ -37,6 +66,9 @@
     @include bp(lg) {
       padding: 0 20px 20px;
     }
+    @include bp(md) {
+      padding: 0 8px 8px;
+    }
   }
 }
 
@@ -45,7 +77,7 @@
   margin-top: 24px;
   margin-bottom: 12px;
   font-family: var(--font-alice);
-  line-height: 90%;
+  @include fluid-size(font-size, 22px, 64px); line-height: 90%;
 
   @include bp(xxlCustom) {
     max-width: unset;
@@ -54,7 +86,6 @@
   @include bp(lg) {
     margin-top: unset;
     margin-bottom: 8px;
-    font-size: 28px;
   }
 }
 
@@ -64,20 +95,28 @@
   align-items: flex-end;
   gap: 8px;
 
-  @include bp(lg) {
-    font-size: 16px;
+  @include bp(smCustom) {
+    & img {
+      width: 18px;
+      height: 18px;
+    }
+
+  & p {
+    @include fluid-size(font-size, 14px, 16px);
   }
+}
+
 }
 
 .subtitle {
   margin-bottom: 20px;
   font-size: 32px;
-  line-height: 90%;
+  @include fluid-size(font-size, 14px, 32px); line-height: 90%;
+  
 
   @include bp(lg) {
     margin-bottom: 16px;
     font-family: var(--font-manrope);
-    font-size: 17px;
     font-weight: 600;
     line-height: 100%;
     color: #595f61;
@@ -137,7 +176,7 @@
     color: #64282f;
 
     @include bp(lg) {
-      font-size: 28px;
+      @include fluid-size(font-size, 24px, 32px);
     }
   }
 
@@ -147,10 +186,11 @@
     font-size: 14px;
     font-weight: 500;
     color: #838a8d;
+    @include fluid-size(font-size, 12px, 15px);
 
     @include bp(lg) {
       margin-bottom: 24px;
-      font-size: 12px;
+      // font-size: 12px;
     }
   }
 }
