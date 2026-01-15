@@ -1,12 +1,7 @@
+import type { Tab } from '@features/Tabs/model';
 import { v4 as uuidv4 } from 'uuid';
 
-export type RoomTab = {
-  id: string;
-  title: string;
-  description: string;
-};
-
-export const ROOM_TABS: RoomTab[] = [
+export const ROOM_TABS: Tab[] = [
   {
     id: uuidv4(),
     title: 'all',
@@ -33,4 +28,3 @@ export const ROOM_TABS: RoomTab[] = [
     description: 'Апартаменты',
   },
 ];
-
