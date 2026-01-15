@@ -5,9 +5,13 @@ import styles from './Tabs.module.scss';
 import clsx from 'clsx';
 import type { TabList } from '../../model';
 
-type TabsProps = TabList & { activeTab: string; onTabChange: (tab: string) => void };
+type TabsProps = TabList & {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  variant?: 'white' | null;
+};
 
-export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
+export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -32,7 +36,7 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
   return (
     <>
       {/* Desktop tabs */}
-      <ul className={styles['tabs']}>
+      <ul className={clsx(styles['tabs'], variant && styles[`tabs--${variant}`])}>
         {tabs.map((tab) => (
           <li
             key={tab.id}
@@ -45,7 +49,7 @@ export function Tabs({ tabs, activeTab, onTabChange }: TabsProps) {
       </ul>
 
       {/* Mobile dropdown */}
-      <div className={styles['tabs-dropdown']} ref={dropdownRef}>
+      <div className={clsx(styles['tabs-dropdown'], variant && styles[`tabs-dropdown--${variant}`])} ref={dropdownRef}>
         <button
           className={clsx(styles['tabs-dropdown__trigger'], isOpen && styles['tabs-dropdown__trigger_open'])}
           onClick={() => setIsOpen(!isOpen)}

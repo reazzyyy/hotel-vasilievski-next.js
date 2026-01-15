@@ -105,5 +105,19 @@
         background-color: #e5e7e8;
       }
     }
+
+    &--white {
+      @include bp(xl) {
+        display: block;
+      }
+    }
+  }
+
+  &--white {
+    background-color: #fff;
+
+    @include bp(xl) {
+      display: none;
+    }
   }
 }
