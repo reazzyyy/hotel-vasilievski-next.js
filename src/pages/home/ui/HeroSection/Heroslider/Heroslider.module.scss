@@ -1,0 +1,80 @@
+@use "../../../../../shared/styles/mixins.scss" as *;
+.hero {
+  &__slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    @include bp(md) {
+      justify-content: space-between;
+      padding-top: 5px;
+    }
+  }
+
+  &__title {
+    text-align: center;
+    color: #fff;
+  }
+
+  &__slider {
+    --swiper-pagination-bullet-width: 22px;
+    --swiper-pagination-bullet-height: 2px;
+    --swiper-pagination-color: #fff;
+    --swiper-pagination-bullet-inactive-color: rgb(255 255 255 / 30%);
+    --swiper-pagination-bullet-horizontal-gap: 2px;
+    --swiper-pagination-bullet-border-radius: 4px;
+    --swiper-pagination-bottom: none;
+    --swiper-pagination-top: 0;
+
+    width: 250px;
+    height: 70%;
+
+    @include bp(md) {
+      --swiper-pagination-bullet-width: 16px;
+      --swiper-pagination-top: -13px;
+
+    }
+  }
+
+  &__sale {
+    font-size: 16px;
+    color: rgb(255 255 255 / 100%);
+  }
+
+  &__text {
+    opacity: 0.3;
+  }
+
+  
+
+  &__description {
+    text-align: center;
+    color: #fff;
+  }
+}
+@include bp(md) {
+
+  .hero {
+    &__description {
+      font-size: 10px;
+      max-width: 110px;
+    }
+
+    &__title {
+      font-size: 18px;
+      max-width: 128px;
+    }
+
+    &__sale,
+    &__text {
+      font-size: 10px;
+    }
+
+    &__button {
+      padding: 5px 10px;
+      font-size: 10px;
+    }
+  }
+}

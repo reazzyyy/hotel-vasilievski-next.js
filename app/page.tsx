@@ -11,6 +11,7 @@ import { FaqSection } from '@widgets/faqSection/ui/FaqSection';
 import { AboutHotelSection } from '@widgets/AboutHotelSection/ui/AboutHotelSection';
 
 import { HeroSection } from '@pages/home/ui/HeroSection';
+import { StartWidgetSection } from '@widgets/StartWidgetSection/StartWidgetSection';
 
 import { NewsSection } from '@widgets/NewsSection/ul/NewsSection';
 import { Callback } from '@features/Сallback/ui/Callback';
@@ -19,6 +20,8 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+
+      <StartWidgetSection />
 
       <IntroModalBanner />
 
