@@ -1,15 +1,21 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import styles from './RoomTabs.module.scss';
+import styles from './Tabs.module.scss';
 import clsx from 'clsx';
-import { ROOM_TABS } from '../../model';
+import type { TabList } from '../../model';
 
-export function RoomTabs({ activeTab, onTabChange }: { activeTab: string; onTabChange: (tab: string) => void }) {
+type TabsProps = TabList & {
+  activeTab: string;
+  onTabChange: (tab: string) => void;
+  variant?: 'white' | null;
+};
+
+export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const activeTabData = ROOM_TABS.find((tab) => tab.title === activeTab) || ROOM_TABS[0];
+  const activeTabData = tabs.find((tab) => tab.title === activeTab) || tabs[0];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -30,11 +36,11 @@ export function RoomTabs({ activeTab, onTabChange }: { activeTab: string; onTabC
   return (
     <>
       {/* Desktop tabs */}
-      <ul className={styles['rooms-tabs']}>
-        {ROOM_TABS.map((tab) => (
+      <ul className={clsx(styles['tabs'], variant && styles[`tabs--${variant}`])}>
+        {tabs.map((tab) => (
           <li
             key={tab.id}
-            className={clsx(styles['rooms__tab'], activeTab === tab.title && styles['rooms__tab_active'])}
+            className={clsx(styles['tabs__tab'], activeTab === tab.title && styles['tabs__tab_active'])}
             onClick={() => onTabChange(tab.title)}
           >
             {tab.description}
@@ -43,39 +49,33 @@ export function RoomTabs({ activeTab, onTabChange }: { activeTab: string; onTabC
       </ul>
 
       {/* Mobile dropdown */}
-      <div className={styles['rooms-dropdown']} ref={dropdownRef}>
+      <div className={clsx(styles['tabs-dropdown'], variant && styles[`tabs-dropdown--${variant}`])} ref={dropdownRef}>
         <button
-          className={clsx(styles['rooms-dropdown__trigger'], isOpen && styles['rooms-dropdown__trigger_open'])}
+          className={clsx(styles['tabs-dropdown__trigger'], isOpen && styles['tabs-dropdown__trigger_open'])}
           onClick={() => setIsOpen(!isOpen)}
           type="button"
         >
           <span>{activeTabData.description}</span>
           <svg
-            className={clsx(styles['rooms-dropdown__icon'], isOpen && styles['rooms-dropdown__icon_open'])}
+            className={clsx(styles['tabs-dropdown__icon'], isOpen && styles['tabs-dropdown__icon_open'])}
             width="24"
             height="24"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path
-              d="M6 9L12 15L18 9"
-              stroke="#222222"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M6 9L12 15L18 9" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
         {isOpen && (
-          <ul className={styles['rooms-dropdown__list']}>
-            {ROOM_TABS.map((tab) => (
+          <ul className={styles['tabs-dropdown__list']}>
+            {tabs.map((tab) => (
               <li
                 key={tab.id}
                 className={clsx(
-                  styles['rooms-dropdown__item'],
-                  activeTab === tab.title && styles['rooms-dropdown__item_active'],
+                  styles['tabs-dropdown__item'],
+                  activeTab === tab.title && styles['tabs-dropdown__item_active'],
                 )}
                 onClick={() => handleSelect(tab.title)}
               >
