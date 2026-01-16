@@ -1,16 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { GALLERY_TABS, GalleryProps } from '../model/types';
+import { GALLERY_TABS } from '../model/types';
+import type { GalleryItemsList } from '@shared/ui/galleryItem/model';
 import styles from './GallerySection.module.scss';
 import { Tabs } from '@features/Tabs/ui/Tabs/Tabs';
 import { useState } from 'react';
-import { Button } from '@shared/ui';
-export type GallerySectionProps = {
-  images: GalleryProps[];
-};
 
-export function GallerySection({ images }: GallerySectionProps) {
+export function GallerySection({ images, children }: GalleryItemsList) {
   const [activeTab, setActiveTab] = useState<string>('all');
 
   const onTabChange = (tab: string) => {
@@ -42,9 +39,7 @@ export function GallerySection({ images }: GallerySectionProps) {
           ))}
         </div>
 
-        <Button className={styles['gallery__button']} variant="primary" link={'/gallery'}>
-          Смотреть все фото отеля
-        </Button>
+        {children}
       </div>
     </section>
   );
