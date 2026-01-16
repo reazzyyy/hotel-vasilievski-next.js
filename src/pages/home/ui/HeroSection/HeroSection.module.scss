@@ -198,13 +198,14 @@
   height: 310px;
   align-items: center;
   justify-content: center;
-  background-image: url("/hero-slider-bg.svg");
+  background-image: url("/_static/hero-slider-bg.svg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 @include bp(xxxlCustom) {
+
   .slider {
     top: 0;
     right: -20px;

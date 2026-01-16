@@ -1,18 +1,16 @@
-@use '@/shared/styles/mixins' as *;
+@use "@/shared/styles/mixins" as *;
 
-.rooms {
-  // Desktop tabs
-  &-tabs {
-    display: flex;
-    width: fit-content;
-    margin-bottom: 28px;
-    padding: 4px;
-    border-radius: 8px;
-    background-color: #e5e7e8;
+// Desktop tabs
+.tabs {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 28px;
+  padding: 4px;
+  border-radius: 8px;
+  background-color: #e5e7e8;
 
-    @include bp(md) {
-      display: none;
-    }
+  @include bp(md) {
+    display: none;
   }
 
   &__tab {
@@ -48,7 +46,7 @@
       display: flex;
       width: 100%;
       padding: 12px 16px;
-      border: 1px solid rgba(34, 34, 34, 0.40);
+      border: 1px solid rgb(34 34 34 / 40%);
       border-radius: 8px;
       align-items: center;
       justify-content: space-between;
@@ -82,12 +80,12 @@
     &__list {
       position: absolute;
       z-index: 10;
-      top:80%;
+      top: 80%;
       left: 0;
       width: 100%;
       margin: 0;
       padding: 14px 4px;
-      border: 1px solid rgba(34, 34, 34, 0.40);
+      border: 1px solid rgb(34 34 34 / 40%);
       border-radius: 0 0 8px 8px;
       background-color: var(--color-text-white);
       list-style: none;
@@ -106,6 +104,20 @@
         color: var(--color-text-primary);
         background-color: #e5e7e8;
       }
+    }
+
+    &--white {
+      @include bp(xl) {
+        display: block;
+      }
+    }
+  }
+
+  &--white {
+    background-color: #fff;
+
+    @include bp(xl) {
+      display: none;
     }
   }
 }

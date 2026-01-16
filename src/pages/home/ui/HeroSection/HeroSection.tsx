@@ -31,8 +31,8 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
 
           <div className={styles.rating}>
             <div className={styles['rating-title']}>
-              <Image src="/yandex-marker.svg" alt="Рейтинг" width={20} height={25} />
-              <span className={styles['rating-title-text']}>{rating.service}</span>
+              <Image src="/_static/yandex-marker.svg" alt="Рейтинг" width={20} height={25} />
+              <span className={styles['rating-title-text']}>Яндекс Карты</span>
             </div>
             <div className={styles['rating-wrapper']}>
               <div className={styles['rating-value']}>

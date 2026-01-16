@@ -9,12 +9,12 @@ import { NavItem } from '@/shared/ui/navItem/NavItem';
 import Button from '@/shared/ui/button/Button';
 // import { Input } from '@/shared/ui/input/Input';
 
-import Logo from '/public/logo.svg';
-import LogoWhite from '/public/logo-white.svg';
-import BurgerIcon from '/public/burger.svg';
-import CloseIcon from '/public/close-white.svg';
-import ArrowIcon from '/public/chevron-down-white.svg';
-import PhoneIcon from '/public/phone-icon.svg';
+import Logo from '/public/_static/logo.svg';
+import LogoWhite from '/public/_static/logo-white.svg';
+import BurgerIcon from '/public/_static/burger.svg';
+import CloseIcon from '/public/_static/close-white.svg';
+import ArrowIcon from '/public/_static/chevron-down-white.svg';
+import PhoneIcon from '/public/_static/phone-icon.svg';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 

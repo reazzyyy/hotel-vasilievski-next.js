@@ -52,7 +52,7 @@ export default function Checkbox({
             aria-invalid={hasError}
           />
           <span className={styles.checkmark}>
-            <img src="/checked.svg" alt="" className={styles.icon} />
+            <img src="/_static/checked.svg" alt="" className={styles.icon} />
           </span>
           <span className={styles.label}>{label}</span>
         </label>

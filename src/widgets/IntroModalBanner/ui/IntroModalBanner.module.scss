@@ -19,7 +19,9 @@
       flex-direction: column;
       gap: 12px;
       top: 12%;
-
+    }
+    @include bp(smMobile) {
+      top: 15%;
     }
   }
 }
@@ -51,6 +53,7 @@
     margin: 0 auto;
   }
   @include bp(md) {
-    width:75%;
+    width:70%;
+    min-width: unset;
   }
 }

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Image from 'next/image';
 
 import type { ReviewCardProps } from '@entities/reviews/model';
