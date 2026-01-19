@@ -2,13 +2,14 @@
   "name": "vasilievski",
   "version": "0.1.0",
   "private": true,
-  
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "lint:styles": "stylelint \"**/*.{css,scss}\""
+    "lint:styles": "stylelint \"**/*.{css,scss}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "modern-normalize": "^3.0.1",
@@ -29,6 +30,9 @@
     "clsx": "^2.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "prettier": "^3.4.2",
     "sass": "^1.93.2",
     "stylelint-config-clean-order": "^7.0.0",
     "stylelint-config-pretty-order": "^0.7.0",

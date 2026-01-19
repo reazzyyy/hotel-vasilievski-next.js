@@ -70,12 +70,9 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
           </div>
         ) : (
           <div className={styles['rooms-container']}>
-            {filteredCards.map(
-              (roomCard) => (
-                console.log('roomCard', roomCard),
-                (<RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />)
-              ),
-            )}
+            {filteredCards.map((roomCard) => (
+              <RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />
+            ))}
           </div>
         )}
 

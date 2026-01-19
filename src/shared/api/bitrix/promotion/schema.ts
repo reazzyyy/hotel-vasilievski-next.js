@@ -1,0 +1,49 @@
+import { z } from 'zod';
+
+export const PromotionSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  images: z.string(),
+  allInclusive: z
+    .object({
+      icon: z.string(),
+      text: z.string(),
+    })
+    .optional(),
+  dateNumber: z.object({
+    icon: z.string(),
+    text: z.string(),
+  }),
+});
+
+export const PromotionDetailPageSchema = z.object({
+  title: z.string(),
+  subtitle: z.string(),
+  description: z.array(z.string()),
+  highlight: z.string().optional(),
+  image: z.string(),
+});
+
+export const PromotionListSchema = z.array(PromotionSchema);
+
+export const PromotionResponseSchema = z.looseObject({
+  result: z.object({
+    items: PromotionListSchema,
+  }),
+});
+
+export const PromotionPerPageSchema = z.object({
+    items: PromotionListSchema,
+    total: z.number(),
+});
+
+export const PromotionResponsePerPageSchema = z.looseObject({
+  result: PromotionPerPageSchema,
+  });
+
+export type Promotion = z.infer<typeof PromotionSchema>;
+export type PromotionList = z.infer<typeof PromotionListSchema>;
+export type PromotionResponse = z.infer<typeof PromotionResponseSchema>;
+export type PromotionDetailPage = z.infer<typeof PromotionDetailPageSchema>;
+export type PromotionResponsePerPage = z.infer<typeof PromotionResponsePerPageSchema>;
+export type PromotionPerPage = z.infer<typeof PromotionPerPageSchema>;

@@ -1,10 +1,6 @@
-export type PromotionCardProps = {
-  id: string;
-  allInclusive?: { icon: string; text: string };
-  dateNumber: { icon: string; text: string };
-  title: string;
-  images: string;
-};
+import type { Promotion } from '@/shared/api/bitrix/promotion';
+
+export type PromotionCardProps = Promotion;
 
 export type PromotionSliderRef = {
   slideNext: () => void;
@@ -123,4 +119,3 @@ export const PROMOTION_CARD_ALL: PromotionCardProps[] = [
     images: '/promotion/card-1.png',
   },
 ];
-
