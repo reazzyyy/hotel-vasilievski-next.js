@@ -1,7 +1,7 @@
-export { getBitrixPromotions, getBitrixPromotionById } from './api';
+export { getPromotions, getPromotionById,getPromotionsPerPage } from './api';
 export {
-  bitrixPromotionSchema,
-  bitrixPromotionListSchema,
-  type BitrixPromotion,
-  type BitrixPromotionList,
+  PromotionSchema,
+  PromotionListSchema,
+  type Promotion,
+  type PromotionList,
 } from './schema';

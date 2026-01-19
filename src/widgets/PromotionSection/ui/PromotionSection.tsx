@@ -2,10 +2,10 @@ import { PromotionSlider } from '@entities/promotion/ul/PromotionSlider/Promotio
 import { PROMOTION_CARD_SM } from '@entities/promotion/model';
 import styles from './Promotion.module.scss';
 import { Button } from '@shared/ui';
-import { getBitrixPromotions } from '@shared/api/bitrix/promotion';
+import { getPromotions } from '@shared/api/bitrix/promotion';
 
 export async function PromotionSection() {
-  const PROMOTION_CARDS = await getBitrixPromotions();
+  const PROMOTION_CARDS = await getPromotions();
 
   return (
     <section className={styles.promotion}>

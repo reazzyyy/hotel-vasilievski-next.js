@@ -1,6 +1,6 @@
-import type { BitrixPromotion } from '@/shared/api/bitrix/promotion';
+import type { Promotion } from '@/shared/api/bitrix/promotion';
 
-export type PromotionCardProps = BitrixPromotion;
+export type PromotionCardProps = Promotion;
 
 export type PromotionSliderRef = {
   slideNext: () => void;

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const bitrixPromotionSchema = z.object({
+export const PromotionSchema = z.object({
   id: z.string(),
   title: z.string(),
   images: z.string(),
@@ -16,7 +16,7 @@ export const bitrixPromotionSchema = z.object({
   }),
 });
 
-export const bitrixPromotionDetailSchema = z.object({
+export const PromotionDetailPageSchema = z.object({
   title: z.string(),
   subtitle: z.string(),
   description: z.array(z.string()),
@@ -24,15 +24,26 @@ export const bitrixPromotionDetailSchema = z.object({
   image: z.string(),
 });
 
-export const bitrixPromotionListSchema = z.array(bitrixPromotionSchema);
+export const PromotionListSchema = z.array(PromotionSchema);
 
-export const bitrixPromotionResponseSchema = z.looseObject({
+export const PromotionResponseSchema = z.looseObject({
   result: z.object({
-    items: bitrixPromotionListSchema,
+    items: PromotionListSchema,
   }),
 });
 
-export type BitrixPromotion = z.infer<typeof bitrixPromotionSchema>;
-export type BitrixPromotionList = z.infer<typeof bitrixPromotionListSchema>;
-export type BitrixPromotionResponse = z.infer<typeof bitrixPromotionResponseSchema>;
-export type BitrixPromotionDetail = z.infer<typeof bitrixPromotionDetailSchema>;
+export const PromotionPerPageSchema = z.object({
+    items: PromotionListSchema,
+    total: z.number(),
+});
+
+export const PromotionResponsePerPageSchema = z.looseObject({
+  result: PromotionPerPageSchema,
+  });
+
+export type Promotion = z.infer<typeof PromotionSchema>;
+export type PromotionList = z.infer<typeof PromotionListSchema>;
+export type PromotionResponse = z.infer<typeof PromotionResponseSchema>;
+export type PromotionDetailPage = z.infer<typeof PromotionDetailPageSchema>;
+export type PromotionResponsePerPage = z.infer<typeof PromotionResponsePerPageSchema>;
+export type PromotionPerPage = z.infer<typeof PromotionPerPageSchema>;

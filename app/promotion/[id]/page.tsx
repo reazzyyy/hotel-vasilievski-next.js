@@ -1,11 +1,11 @@
 import styles from './Page.module.scss';
 import Image from 'next/image';
-import { getBitrixPromotionById } from '@shared/api/bitrix/promotion';
+import { getPromotionById } from '@shared/api/bitrix/promotion';
 import { Button } from '@shared/ui';
 
 export default async function PromotionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const promotion = await getBitrixPromotionById(id);
+  const promotion = await getPromotionById(id);
 
   return (
     <section className={styles.promotion}>
