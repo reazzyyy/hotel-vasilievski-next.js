@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { Tab } from '@features/Tabs/model';
+import type { GalleryItemProps } from '@shared/ui/galleryItem/model';
 
 export const GALLERY_TABS: Tab[] = [
   {
@@ -29,14 +30,7 @@ export const GALLERY_TABS: Tab[] = [
   },
 ];
 
-export type GalleryProps = {
-  id: string;
-  image: string;
-  alt?: string;
-  category?: string;
-};
-
-export const GALLERY_ITEMS: GalleryProps[] = [
+export const GALLERY_ITEMS: GalleryItemProps[] = [
   {
     id: '1',
     image: '/_static/gallery/gallery-1.png',
