@@ -1,8 +1,6 @@
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-type CacheOptions =
-  | { cache: 'no-store' }
-  | { revalidate?: number; tags?: string[] };
+type CacheOptions = { cache: 'no-store' } | { revalidate?: number; tags?: string[] };
 
 type RequestOptions = {
   method?: HttpMethod;
@@ -23,7 +21,7 @@ export async function bitrixRequest<T>(options: RequestOptions): Promise<T | nul
 
   const { path, method = 'GET', body, ...cacheOptions } = options;
   const url = `${baseUrl}${path}`;
-
+  console.log(url);
   // Определяем опции кэширования
   const fetchOptions: RequestInit =
     'cache' in cacheOptions
