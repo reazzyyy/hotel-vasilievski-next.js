@@ -1,5 +1,6 @@
 // Импорт глобальных переменных
 @use "../src/shared/styles/index" as *;
+@use "../src/shared/styles/mixins" as *;
 @use "modern-normalize";
 
 * {
@@ -26,6 +27,12 @@ body {
   background: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  @include bp(md) {
+    margin-top: calc(22px + 23px + 89px) ;
+  }
 }
 
 section {
