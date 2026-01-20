@@ -4,5 +4,6 @@ export type CardProps = {
   title?: string;
   date?: string;
   className?: string;
+  href?: string
   onClick?: (id: string) => void;
 };

@@ -59,6 +59,8 @@ export function NewsSlider({ cards }: NewsSliderProps) {
                 images={card.images}
                 title={card.title}
                 date={card.date}
+                href={card.href}
+                newTab={true} 
               />
             </SwiperSlide>
           ))}
