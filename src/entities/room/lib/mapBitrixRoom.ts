@@ -31,8 +31,8 @@ function mapPhotos(photos: string[]): string[] {
 // TODO: Добавить реальные данные когда появятся в API
 function getDefaultCharacteristics(): { icon: string; title: string }[] {
   return [
-    { icon: '/square.svg', title: '—' },
-    { icon: '/persons.svg', title: '—' },
+    { icon: '/_static/square.svg', title: '—' },
+    { icon: '/_static/persons.svg', title: '—' },
   ];
 }
 

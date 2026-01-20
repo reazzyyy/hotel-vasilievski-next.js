@@ -1,4 +1,4 @@
-@use "../../../../shared/styles/mixins.scss" as *;
+@use "../../../../shared/styles/mixins" as *;
 .hero {
   position: relative;
   padding-top: 0;
@@ -262,8 +262,8 @@
   }
 }
 
-@include bp(mdCustom) {
+@include bp(md) {
   .hero {
-    margin-top: calc(22px + 23px + 89px);
+  padding-top: 16px;
   }
 }

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { GALLERY_TABS } from '../model/types';
 import type { GalleryItemsList } from '@shared/ui/galleryItem/model';
 import styles from './GallerySection.module.scss';
-import { Tabs } from '@features/Tabs/ui/Tabs/Tabs';
+import { Tabs } from '@features/Tabs';
 import { useState } from 'react';
 
 export function GallerySection({ images, children }: GalleryItemsList) {

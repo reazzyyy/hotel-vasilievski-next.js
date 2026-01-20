@@ -1,4 +1,4 @@
-import {HeroSection} from './HeroSection';
+import { HeroSection } from './HeroSection';
 import { TAGS, SLIDES, RATING } from '@pages/home/model';
 
 export function HeroSectionServer() {

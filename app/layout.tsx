@@ -2,16 +2,13 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.scss';
-import { Header } from '@widgets/Header/ui/Header';
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom';
 
-import { Footer } from '@widgets/footer/Footer';
-import { Callback } from '@features/Сallback/ui/Callback';
-import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
+import { Header } from '@widgets/Header';
+import { Footer } from '@widgets/Footer';
+
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { Map } from '@widgets/Map/ui/Map';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -23,29 +20,19 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  // Получаем API ключ из переменных окружения
   const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY || '';
 
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
-        <Header />
         <Script
+          id="yandex-maps"
           src={`https://api-maps.yandex.ru/3.0/?apikey=${yandexMapsApiKey}&lang=ru_RU`}
           strategy="beforeInteractive"
         />
+        <Header />
         <main>
           {children}
-
-          <Callback
-            title="Всё готово!"
-            description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
-            variant="textarea"
-          />
-
-          <NavigationBottom />
-
-          <Map />
         </main>
         <Footer />
       </body>

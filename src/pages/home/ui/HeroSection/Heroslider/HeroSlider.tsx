@@ -5,7 +5,7 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import styles from './Heroslider.module.scss';
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import type { Slide } from '../../../model/index'; 
 
 type HeroSliderProps = {

@@ -1,5 +1,6 @@
 // Импорт глобальных переменных
 @use "../src/shared/styles/index" as *;
+@use "../src/shared/styles/mixins" as *;
 @use "modern-normalize";
 
 * {
@@ -26,6 +27,12 @@ body {
   background: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  @include bp(md) {
+    margin-top: calc(22px + 23px + 89px) ;
+  }
 }
 
 section {
@@ -56,6 +63,9 @@ li {
 
 h1 {
   text-align: center;
+
+  @include fluid-size(font-size, 40px, 96px);
+
 }
 
 h1,
@@ -82,9 +92,6 @@ span {
   font-weight: 500;
 }
 
-h1 {
-  @include fluid-size(font-size, 40px, 96px);
-}
 
 h2 {
   color: var(--color-text-primary);
@@ -157,5 +164,27 @@ ol {
 
   li {
     margin: 8px 0;
+  }
+}
+
+.not-found {
+  & .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    & p, & h1{
+      text-align: center;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__img{
+    @include bp(md) {
+      width: 200px;
+      height: 200px;
+    }
   }
 }

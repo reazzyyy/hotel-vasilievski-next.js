@@ -1,14 +1,10 @@
 import { bitrixRequest } from '@/shared/api';
 import {
-  Promotion,
   PromotionResponseSchema,
-  PromotionSchema,
   PromotionDetailPageSchema,
   PromotionResponsePerPageSchema,
   type PromotionList,
   type PromotionDetailPage,
-  PromotionResponsePerPage,
-  type PromotionPerPageSchema,
   type PromotionPerPage
 } from './schema';
 
@@ -36,9 +32,9 @@ export async function getPromotionsPerPage(page: number, limit: number): Promise
   const parsed = PromotionResponsePerPageSchema.safeParse(data);
   if (!parsed.success) {
     console.error('[getPromotionsPerPage] Failed to parse response:', parsed.error);
-    return { items: [] as PromotionList, total: 0 } as unknown as PromotionPerPage;
+    return { items: [] as PromotionList, totalPages: 0 } as unknown as PromotionPerPage;
   }
-  return parsed.data?.result ?? { items: [], total: 0 };
+  return parsed.data?.result ?? { items: [], totalPages: 0 };
 }
 
 export async function getPromotionById(id: string): Promise<PromotionDetailPage | null> {

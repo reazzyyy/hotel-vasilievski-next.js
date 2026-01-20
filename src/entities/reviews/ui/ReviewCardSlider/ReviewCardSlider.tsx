@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { ReviewCardProps } from '../../model';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { ReviewCard } from '../ReviewCard/ReviewCard';
+import { ReviewCard } from '../ReviewCard';
 import { REVIEWS_DATA } from '@entities/reviews/model';
 import styles from './ReviewCardSlider.module.scss';
 

@@ -1,0 +1,29 @@
+@use "../../../../../shared/styles/mixins" as *;
+
+.by-time {
+  &-wrapper {
+    &__title {
+      margin-bottom: 40px;
+      text-align: center;
+
+      @include bp(xxl) {
+        margin-bottom: 28px;
+        text-align: unset;
+      }
+    }
+
+    &__cards {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+
+      @include bp(xxl) {
+        gap: 40px;
+      }
+
+      @include bp(md) {
+        gap: 8px;
+      }
+    }
+  }
+}

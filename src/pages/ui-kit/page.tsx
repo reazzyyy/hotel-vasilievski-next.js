@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './page.module.scss';
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import Image from 'next/image';
 
 export default function UiKitPage() {
@@ -29,24 +29,24 @@ export default function UiKitPage() {
           Primary disabled
         </Button>
         <Button variant="primary">
-          <Image src="/globe.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/globe.svg" alt="arrow-right" width={16} height={16} />
           Primary with icon
         </Button>
         <Button variant="icon">
-          <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
         </Button>
         <Button variant="icon-secondary">
-          <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
         </Button>
         <Button variant="icon-white">
-          <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
         </Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="secondary" disabled>
           Secondary disabled
         </Button>
         <Button variant="secondary">
-          <Image src="/globe.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/globe.svg" alt="arrow-right" width={16} height={16} />
           Secondary with icon
         </Button>
         <Button variant="tertiary">Tertiary</Button>
@@ -54,7 +54,7 @@ export default function UiKitPage() {
           Tertiary disabled
         </Button>
         <Button variant="tertiary">
-          <Image src="/globe.svg" alt="arrow-right" width={16} height={16} />
+          <Image src="/_static/globe.svg" alt="arrow-right" width={16} height={16} />
           Tertiary with icon
         </Button>
       </section>

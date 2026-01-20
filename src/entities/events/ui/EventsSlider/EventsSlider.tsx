@@ -1,12 +1,12 @@
 'use client';
+import styles from './EventsSlider.module.scss';
 
 import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { EventsCard } from '../EventsCard/EventsCard';
+import { EventsCard } from '../EventsCard';
 import type { EventsSliderProps } from '../../model';
 
-import styles from './EventsSlider.module.scss';
 
 export const EventsSlider = ({ cards }: EventsSliderProps) => {
   const swiperRef = useRef<SwiperType | null>(null);

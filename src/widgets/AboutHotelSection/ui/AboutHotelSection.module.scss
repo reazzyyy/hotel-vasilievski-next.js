@@ -1,4 +1,4 @@
-@use "../../../shared/styles/mixins.scss" as *;
+@use "../../../shared/styles/mixins" as *;
 
 .about {
   &-container {
@@ -43,7 +43,8 @@
     }
   }
 
-  & .title__mobile {
+  & .title {
+    &__mobile {
     display: none;
     margin-bottom: 28px;
 
@@ -53,10 +54,10 @@
 
     @include bp(md) {
       align-items: start;
+      }
     }
-  }
 
-  & .title__desktop {
+  &__desktop {
     display: block;
     margin-bottom: 40px;
 
@@ -64,6 +65,9 @@
       display: none;
     }
   }
+}
+
+
 
   & .wrapper {
     max-width: 810px;
@@ -157,3 +161,4 @@
     }
   }
 }
+

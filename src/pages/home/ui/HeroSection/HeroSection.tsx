@@ -1,5 +1,5 @@
 
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 import clsx from 'clsx';

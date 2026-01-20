@@ -1,7 +1,6 @@
-import { Accordion } from '@shared/ui/accordion/Accordion';
+import { Accordion, FAQ_DATA } from '@shared/ui/accordion';
 import styles from './FaqSection.module.scss';
 import { Button } from '@shared/ui';
-import { FAQ_DATA } from '@shared/ui/accordion/model';
 
 export function FaqSection() {
   return (
