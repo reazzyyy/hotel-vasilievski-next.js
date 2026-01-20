@@ -1,6 +1,8 @@
-export function EventsPage () {
+import InfoCardSection from '@widgets/InfoCardSection/ui/InfoCardSection';
+import { INFO_DATA } from '@widgets/InfoCardSection/model/types';
+
+export default function EventsPage({ searchParams }: { searchParams?: { page?: string } }) {
   return (
-    <h1>События</h1>
-    
-  )
+      <InfoCardSection searchParams={searchParams} {...INFO_DATA} />
+  );
 }

@@ -1,3 +1,3 @@
-import { EventsPage } from '@pages/events';
+import  EventsPage  from '@pages/events';
 
 export default EventsPage;
