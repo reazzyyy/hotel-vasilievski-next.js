@@ -1,3 +1,2 @@
 export { Callback } from './ui/Callback';
-export type { CallbackProps } from './ui/Callback';
-export { submitCallback } from './model/actions';
+export type { CallbackProps, submitCallback } from './model';
