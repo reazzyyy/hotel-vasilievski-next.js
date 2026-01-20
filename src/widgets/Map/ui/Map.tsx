@@ -47,20 +47,29 @@ export function Map() {
         // Ждем загрузки скрипта ymaps3
         const checkYmaps = () => {
           return new Promise((resolve) => {
+            // Проверяем, загружен ли скрипт
+            const script = document.querySelector('script[src*="api-maps.yandex.ru"]');
+            if (!script) {
+              console.warn('Скрипт Яндекс.Карт не найден в DOM');
+            }
+
             if ((window as any).ymaps3) {
+              console.log('ymaps3 найден сразу');
               resolve(true);
               return;
             }
 
-            // Проверяем каждые 100ms в течение 10 секунд
+            // Проверяем каждые 100ms в течение 15 секунд
             let attempts = 0;
-            const maxAttempts = 100;
+            const maxAttempts = 150;
             const interval = setInterval(() => {
               attempts++;
               if ((window as any).ymaps3) {
+                console.log(`ymaps3 загружен после ${attempts * 100}ms`);
                 clearInterval(interval);
                 resolve(true);
               } else if (attempts >= maxAttempts) {
+                console.error(`ymaps3 не загружен после ${maxAttempts * 100}ms. Проверьте API ключ и консоль браузера на ошибки.`);
                 clearInterval(interval);
                 resolve(false);
               }
@@ -71,7 +80,10 @@ export function Map() {
         const isLoaded = await checkYmaps();
 
         if (!isLoaded) {
-          throw new Error('Не удалось загрузить Яндекс.Карты. Проверьте API ключ.');
+          const apiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY;
+          throw new Error(
+            `Не удалось загрузить Яндекс.Карты. ${apiKey ? `API ключ: ${apiKey.substring(0, 8)}...` : 'API ключ не найден. Проверьте переменную окружения NEXT_PUBLIC_YANDEX_MAPS_API_KEY.'}`
+          );
         }
 
         if (!mounted) return;

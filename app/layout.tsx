@@ -4,10 +4,7 @@ import type { ReactNode } from 'react';
 import './globals.scss';
 
 import { Header } from '@widgets/Header';
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation';
 import { Footer } from '@widgets/Footer';
-import { Callback } from '@features/Callback';
-import { Map } from '@widgets/Map';
 
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
@@ -23,29 +20,19 @@ export default function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  // Получаем API ключ из переменных окружения
   const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY || '';
 
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
-        <Header />
         <Script
+          id="yandex-maps"
           src={`https://api-maps.yandex.ru/3.0/?apikey=${yandexMapsApiKey}&lang=ru_RU`}
           strategy="beforeInteractive"
         />
+        <Header />
         <main>
           {children}
-
-          <Callback
-            title="Всё готово!"
-            description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
-            variant="textarea"
-          />
-
-          <NavigationBottom />
-
-          <Map />
         </main>
         <Footer />
       </body>
