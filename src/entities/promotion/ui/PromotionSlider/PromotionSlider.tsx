@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { PromotionCard } from '../PromotionCard';
+import { ServiceCard } from '@shared/ui/serviceCard';
 import type { PromotionSliderProps } from '../../model';
 
 import styles from './PromotionSlider.module.scss';
@@ -48,7 +48,7 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
       >
         {cards.map((card) => (
           <SwiperSlide key={card.id}>
-            <PromotionCard {...card} />
+            <ServiceCard {...card} />
           </SwiperSlide>
         ))}
       </Swiper>

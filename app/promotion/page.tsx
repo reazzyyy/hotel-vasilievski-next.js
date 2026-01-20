@@ -1,4 +1,4 @@
-import { PromotionCard } from '@entities/promotion';
+import { ServiceCard } from '@shared/ui/serviceCard';
 import { getPromotionsPerPage } from '@shared/api/bitrix/promotion';
 import { Pagination } from '@features/Pagination';
 
@@ -14,7 +14,7 @@ export default async function PromotionPage({ searchParams }: { searchParams: Pr
       <h1>Акции</h1>
       <div className="container">
         {/* {items.map((item) => (
-          <PromotionCard key={item.id} {...item} />
+          <ServiceCard key={item.id} {...item} />
         ))} */}
 
         <Pagination page={page} total={12} />
