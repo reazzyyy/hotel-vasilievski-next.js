@@ -4,7 +4,7 @@ import { useIsMobile } from '@shared/lib/hooks/useIsMobile';
 import { CardInfo } from '@shared/ui/cardInfo/CardInfo';
 import { Pagination } from '@features/Pagination';
 import styles from './InfoCardSection.module.scss';
-import type { InfoCardSectionProps } from '../model/types';
+import type { InfoCardSectionProps } from '../model';
 
 export default function InfoCardSection({ cards, title, searchParams }: InfoCardSectionProps) {
   const isMobile = useIsMobile(1100);
