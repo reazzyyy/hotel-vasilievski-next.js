@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 
-import { HeroSectionData } from '../../model/HeroSection/types';
+import type { HeroSectionData } from '@pages/about/model';
 
 export function HeroSection({ title, text, images,contentTitle }: HeroSectionData) {
   return (
@@ -10,7 +10,7 @@ export function HeroSection({ title, text, images,contentTitle }: HeroSectionDat
         <h2 className='title'>{title}</h2>
         <div className={styles.content}>
           <div className={styles.text}>
-            <h3 className={styles["content__title"]}>{contentTitle}</h3>
+            <h3 className={styles['content__title']}>{contentTitle}</h3>
             {text.map((p, i) => (
               <p key={i}>{p}</p>
             ))}

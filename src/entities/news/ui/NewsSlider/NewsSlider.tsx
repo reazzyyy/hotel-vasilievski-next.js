@@ -5,8 +5,8 @@ import type { Swiper as SwiperType } from 'swiper';
 import { useRef, useState } from 'react';
 
 import styles from './NewsSlider.module.scss';
-import { NewsSliderProps } from '@entities/news/model/types';
-import { NewsCard } from '../NewsCard/NewsCard';
+import { NewsSliderProps } from '@entities/news/model';
+import { NewsCard } from '../NewsCard';
 
 export function NewsSlider({ cards }: NewsSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);

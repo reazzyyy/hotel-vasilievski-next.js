@@ -1,0 +1,1 @@
+export { ReviewCardSlider } from './ReviewCardSlider';
