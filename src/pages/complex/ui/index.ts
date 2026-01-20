@@ -1,1 +1,2 @@
-export { HeroSection } from './HeroSection';
+export { HeroSection } from './HeroSection/HeroSection';
+export type { ServiceCardProps, ServiceCardBadge } from '@shared/ui';

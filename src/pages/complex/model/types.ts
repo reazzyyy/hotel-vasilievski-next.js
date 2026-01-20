@@ -1,3 +1,5 @@
+import { ServiceCardProps } from '@/shared/ui/';
+
 export type HeroImage = {
   id: number;
   src: string;
@@ -56,3 +58,33 @@ export const HERO_DATA: HeroSectionData = {
     },
   ],
 };
+
+export const COMPLEX_CARD_DATA: ServiceCardProps[] = [
+  {
+    id: '1',
+    title: 'Ресторан',
+    images: '/_static/complex/card-3.png',
+    topRightBadge: {
+      icon: '/_static/complex/money.svg',
+      text: 'Средний чек 1600₽',
+    },
+  },
+  {
+    id: '2',
+    title: 'Банкеты',
+    images: '/_static/complex/card-2.png',
+    topRightBadge: {
+      icon: '/_static/complex/users-2.svg',
+      text: 'Вместимость 150 человек',
+    },
+  },
+  {
+    id: '3',
+    title: 'Винный погреб',
+    images: '/_static/complex/card-1.png',
+    topRightBadge: {
+      icon: '/_static/complex/bottle.svg',
+      text: 'Более 150 сортов вин',
+    },
+  },
+];

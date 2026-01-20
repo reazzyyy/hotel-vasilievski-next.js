@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 import { Button } from '@shared/ui';
-import type { HeroSectionData } from '../model';
+import type { HeroSectionData } from '../../model';
 import Link from 'next/link';
 
 export function HeroSection({ title, contentTitle, text, info, images }: HeroSectionData) {
   return (
     <section className={styles.complex}>
       <div className="container">
-        <h1 className="title">{title}</h1>
+        <h2 className={styles.complex__title}>{title}</h2>
         <div className={styles.content}>
           <div className={styles.buttons}>
             <Link href="/events">

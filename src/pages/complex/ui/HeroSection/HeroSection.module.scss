@@ -1,6 +1,14 @@
-@use "../../../shared/styles/mixins.scss" as *;
+@use "../../../../shared/styles/mixins.scss" as *;
 
 .complex {
+  &__title {
+    @include bp(md) {
+      margin-bottom: 16px;
+      font-size: 32px;
+      text-align: unset;
+    }
+  }
+
   & .content {
     display: flex;
     flex-direction: column;

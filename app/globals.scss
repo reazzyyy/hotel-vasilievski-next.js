@@ -96,6 +96,10 @@ h3 {
   color: var(--color-text-primary);
 
   @include fluid-size(font-size, 28px, 40px);
+
+  & span {
+    @include fluid-size(font-size, 28px, 40px);
+  }
 }
 
 h4 {
