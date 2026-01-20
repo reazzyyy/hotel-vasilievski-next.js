@@ -55,7 +55,7 @@ export function ReviewCard({
       <div className={styles['review-card__rating-container']}>
         <div className={styles['review-card__rating']}>
           <span className={styles['review-card__rating-value']}>{rating}</span>
-          <Image src={'/star.svg'} alt={title} width={13} height={13} className={styles['review-card__rating-icon']} />
+          <Image src={'/_static/star.svg'} alt={title} width={13} height={13} className={styles['review-card__rating-icon']} />
         </div>
         <p className={styles['review-card__date']}>{date}</p>
       </div>
@@ -75,7 +75,7 @@ export function ReviewCard({
         </div>
         <a href={link} className={styles['review-card__link']}>
           <Image
-            src={'/yandex.svg'}
+            src={'/_static/yandex.svg'}
             alt={'Логотип Яндекса'}
             width={24}
             height={24}
@@ -83,7 +83,7 @@ export function ReviewCard({
           />
           Читать в источнике
           <Image
-            src={'/arrow-right.svg'}
+            src={'/_static/arrow-right.svg'}
             alt={'Стрелка перехода'}
             width={24}
             height={24}

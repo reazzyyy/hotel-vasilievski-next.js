@@ -22,10 +22,10 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     title: 'Стандарт',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 10 000₽',
   },
   {
@@ -34,10 +34,10 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     title: 'Стандарт2',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -46,10 +46,10 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     title: 'Стандарт3',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -58,10 +58,10 @@ export const ROOM_CARDS_SM: RoomCardProps[] = [
     title: 'Стандарт4',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
 ];
@@ -72,10 +72,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -84,10 +84,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт2',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -96,10 +96,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт3',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -108,10 +108,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт4',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -120,10 +120,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт5',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
 
@@ -133,10 +133,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт7',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -145,10 +145,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт8',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -157,10 +157,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт9',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
   {
@@ -169,10 +169,10 @@ export const ROOM_CARDS_ALL: RoomCardProps[] = [
     title: 'Стандарт10',
     description: 'Уютный однокомнатный номер в двухэтажном срубовом доме',
     characteristics: [
-      { icon: '/square.svg', title: '100 м²' },
-      { icon: '/persons.svg', title: '2 спальни' },
+      { icon: '/_static/square.svg', title: '100 м²' },
+      { icon: '/_static/persons.svg', title: '2 спальни' },
     ],
-    images: ['/room.png', '/room1.png', '/room2.png', '/room1.png'],
+    images: ['/_static/room.png', '/_static/room1.png', '/_static/room2.png', '/_static/room1.png'],
     price: 'от 100₽',
   },
 ];

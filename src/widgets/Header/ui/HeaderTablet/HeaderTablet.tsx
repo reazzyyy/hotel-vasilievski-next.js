@@ -60,7 +60,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
               </div>
               <div className={styles['right-item']}>
                 <Button variant="icon">
-                  <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+                  <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
                 </Button>
               </div>
             </div>
