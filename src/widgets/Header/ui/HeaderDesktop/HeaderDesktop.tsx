@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { NavItem } from '@/shared/ui/navItem/NavItem';
+import { NavItem } from '@/shared/ui/navItem';
 import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/_static/logo.svg';
 import ArrowIcon from '/public/_static/chevron-down.svg';
 import clsx from 'clsx';
-// import { Input } from '@/shared/ui/input/Input';
-import Button from '@/shared/ui/button/Button';
+// import { Input } from '@/shared/ui/input';
+import Button from '@/shared/ui/button';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 

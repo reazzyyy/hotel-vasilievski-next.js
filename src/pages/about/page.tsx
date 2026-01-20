@@ -1,11 +1,9 @@
-import { GallerySection } from '@widgets/GallerySection/ui/GallerySection';
-import { GALLERY_ITEMS } from '@widgets/GallerySection/model/types';
-
-import { HeroSection } from './ui/HeroSection';
-import { HERO } from './model/HeroSection/types';
-import { EventsSection } from '../../widgets/Events/ui/EventsSection';
-import { Button } from '@shared/ui';
 import styles from './page.module.scss';
+import { GallerySection, GALLERY_ITEMS } from '@widgets/GallerySection';
+import { HeroSection } from './ui/HeroSection';
+import { EventsSection } from '@widgets/EventsSection/';
+import { Button } from '@shared/ui';
+import { HERO } from './model';
 
 export default function AboutPage() {
   return (

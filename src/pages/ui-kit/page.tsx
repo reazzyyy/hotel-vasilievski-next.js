@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import styles from './page.module.scss';
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import Image from 'next/image';
 
 export default function UiKitPage() {

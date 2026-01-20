@@ -1,6 +1,6 @@
 'use client';
 
-import { IntroModalBannerSlider } from '@entities/introModalBanner/ul/IntroModalBannerSlider/IntroModalBannerSlider';
+import { IntroModalBannerSlider } from '@entities/introModalBanner/ui/IntroModalBannerSlider';
 import { INTRO_MODAL_BANNER_SM } from '@entities/introModalBanner/model';
 import styles from './IntroModalBanner.module.scss';
 import { useEffect, useState } from 'react';

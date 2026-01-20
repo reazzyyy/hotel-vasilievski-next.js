@@ -5,9 +5,9 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
-import { NavItem } from '@/shared/ui/navItem/NavItem';
-import Button from '@/shared/ui/button/Button';
-// import { Input } from '@/shared/ui/input/Input';
+import { NavItem } from '@/shared/ui/navItem';
+import Button from '@/shared/ui/button';
+// import { Input } from '@/shared/ui/input';
 
 import Logo from '/public/_static/logo.svg';
 import LogoWhite from '/public/_static/logo-white.svg';

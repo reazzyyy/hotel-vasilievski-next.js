@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import styles from './RoomCard.module.scss';
-import Button from '@shared/ui/button/Button';
-import { RoomSlider } from '../RoomSlider/RoomSlider';
+import Button from '@shared/ui/button';
+import { RoomSlider } from '../RoomSlider';
 import type { RoomCardProps } from '../../model';
 import { memo } from 'react';
 

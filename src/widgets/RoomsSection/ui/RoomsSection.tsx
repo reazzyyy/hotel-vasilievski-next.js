@@ -1,9 +1,9 @@
 'use client';
 
-import { Tabs } from '@features/Tabs/ui/Tabs/Tabs';
-import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
+import { Tabs } from '@features/Tabs';
+import { RoomCard } from '@entities/room/ui/RoomCard';
 import styles from './RoomsSection.module.scss';
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import type { RoomCardData } from '@entities/room/model';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';

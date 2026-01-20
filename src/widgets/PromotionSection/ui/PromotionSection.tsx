@@ -1,4 +1,4 @@
-import { PromotionSlider } from '@entities/promotion/ul/PromotionSlider/PromotionSlider';
+import { PromotionSlider } from '@entities/promotion/ui/PromotionSlider';
 import { PROMOTION_CARD_SM } from '@entities/promotion/model';
 import styles from './Promotion.module.scss';
 import { Button } from '@shared/ui';

@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import styles from './ReviewsSection.module.scss';
 import { ReviewCardSlider } from '../../../entities/reviews/ui/ReviewCardSlider/ReviewCardSlider';
 
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 
 export function ReviewsSection() {
   return (

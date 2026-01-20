@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import './globals.scss';
-import { Header } from '@widgets/Header/ui/Header';
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation/ui/NavigationBottom';
 
-import { Footer } from '@widgets/footer/Footer';
-import { Callback } from '@features/Сallback/ui/Callback';
-import { ByTimeSection } from '@widgets/ByTimeSection/ui/ByTimeSection';
+import { Header } from '@widgets/Header';
+import { NavigationBottom } from '@widgets/HeaderBottomNavigation';
+import { Footer } from '@widgets/Footer';
+import { Callback } from '@features/Callback';
+import { Map } from '@widgets/Map';
+
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { Map } from '@widgets/Map/ui/Map';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
