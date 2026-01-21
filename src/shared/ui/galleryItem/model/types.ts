@@ -10,4 +10,5 @@ export type GalleryItemProps = {
 export type GalleryItemsList = {
   images: GalleryItemProps[];
   children?: ReactNode;
+  className?: string;
 };
