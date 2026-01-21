@@ -1,4 +1,4 @@
-import { CardProps } from '@shared/ui/cardInfo/model';
+import { CardProps } from '@shared/ui/InfoCard/model';
 
 export type InfoCardSectionProps = {
   cards: CardProps[];

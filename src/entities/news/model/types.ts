@@ -1,4 +1,4 @@
-import { CardProps } from '@shared/ui/cardInfo/model/types';
+import { CardProps } from '@shared/ui/InfoCard/model/types';
 
 export type NewsSliderProps = {
   cards: CardProps[]; 

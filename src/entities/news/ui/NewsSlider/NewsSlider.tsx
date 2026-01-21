@@ -6,7 +6,7 @@ import { useRef, useState } from 'react';
 
 import styles from './NewsSlider.module.scss';
 import { NewsSliderProps } from '@entities/news/model/types';
-import { CardInfo } from '@shared/ui/cardInfo/CardInfo';
+import { InfoCard } from '@shared/ui/InfoCard/InfoCard';
 
 export function NewsSlider({ cards }: NewsSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);
@@ -54,7 +54,7 @@ export function NewsSlider({ cards }: NewsSliderProps) {
         >
           {cards.map((card) => (
             <SwiperSlide key={card.id}>
-              <CardInfo
+              <InfoCard
                 id={card.id}
                 images={card.images}
                 title={card.title}
