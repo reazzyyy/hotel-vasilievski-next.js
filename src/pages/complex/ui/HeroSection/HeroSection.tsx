@@ -2,33 +2,31 @@ import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 import { Button } from '@shared/ui';
 import type { HeroSectionData } from '../../model';
-import Link from 'next/link';
 
 export function HeroSection({ title, contentTitle, text, info, images }: HeroSectionData) {
   return (
     <section className={styles.complex}>
       <div className="container">
-        <h2 className={styles.complex__title}>{title}</h2>
+        <h1 className={styles.complex__title}>{title}</h1>
         <div className={styles.content}>
           <div className={styles.buttons}>
-            <Link href="/events">
-              <Button variant="icon-white">
+
+              <Button variant="icon-white" link={'/entertainments'}>
                 <div>
                   <Image src="/_static/complex/party.svg" alt="Иконка развлечений" width={36} height={36} />
                   Мероприятия
                 </div>
                 <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
               </Button>
-            </Link>
-            <Link href="/weddings">
-              <Button variant="icon-white">
+
+              <Button variant="icon-white" link={'/weddings'}>
                 <div>
                   <Image src="/_static/complex/diamond.svg" alt="Иконка кольца" width={36} height={36} />
                   Свадьбы
                 </div>
                 <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
               </Button>
-            </Link>
+
           </div>
 
           <div className={styles.card}>
@@ -43,9 +41,11 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
                   </li>
                 ))}
               </ul>
-              <Button variant="primary" href="/menu">
+
+              <Button variant="primary" link="/menu">
                 Смотреть меню ресторана
               </Button>
+              
             </div>
 
             <div className={styles['card__gallery']}>

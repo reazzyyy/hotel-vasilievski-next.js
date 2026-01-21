@@ -9,11 +9,11 @@ export function ComplexCards() {
   const items = COMPLEX_CARD_DATA;
   return (
     <>
-      <section className={styles['complex-cards']}>
+      <section className={styles['composition']}>
         <div className="container">
-          <h2 className={styles.title}>Что входит в комплекс</h2>
+          <h2 className={styles['composition__title']}>Что входит в комплекс</h2>
 
-          <div className={styles['complex-cards__wrapper']}>
+          <div className={styles['composition__wrapper']}>
             {items.map((item) => (
               <ServiceCard
                 key={item.id}
@@ -23,11 +23,11 @@ export function ComplexCards() {
                 topRightBadge={item.topRightBadge}
               />
             ))}
-            <div className={styles.unical}>
-              <h3 className={styles.unical__title}>
+            <div className={styles['composition-more']}>
+              <h3 className={styles['composition-more__title']}>
                 А еще у нас можно праздновать <span>свадьбы и мероприятия!</span>
               </h3>
-              <p className={styles.unical__text}>Узнайте больше об уникальных условиях и выгодных предложениях</p>
+              <p className={styles['composition-more__text']}>Узнайте больше об уникальных условиях и выгодных предложениях</p>
               <Link href="/wedding">
                 <Button variant="primary">
                   <div>
@@ -36,7 +36,7 @@ export function ComplexCards() {
                       alt="Иконка развлечений"
                       width={24}
                       height={24}
-                      className={styles.unical__image}
+                      className={styles['composition-more__image']}
                     />
                     Читать про свадьбы
                   </div>
