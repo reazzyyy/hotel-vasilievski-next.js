@@ -16,8 +16,6 @@ export default function AboutPage() {
         </Button>
       </GallerySection>
 
-      <GallerySection images={GALLERY_ITEMS} />
-
       <EventsSection />
     </>
   );
