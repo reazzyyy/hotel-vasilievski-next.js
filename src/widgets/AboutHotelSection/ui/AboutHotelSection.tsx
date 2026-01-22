@@ -1,6 +1,7 @@
 import styles from './AboutHotelSection.module.scss';
 import { Button } from '@shared/ui';
-import { AboutHotelSlider, ABOUT_HOTEL_SM } from '@widgets/AboutHotelSection/ui/AboutHotelSlider';
+import { ABOUT_HOTEL_SM } from '../model';
+import { Slider } from '@/shared/ui/slider';
 
 export function AboutHotelSection() {
   return (
@@ -8,7 +9,7 @@ export function AboutHotelSection() {
       <div className={`container ${styles['about-container']}`}>
         <h2 className={styles.title__mobile}>Об отеле</h2>
         <div className={styles['about-sliders']}>
-          <AboutHotelSlider cards={ABOUT_HOTEL_SM} />
+          <Slider images={ABOUT_HOTEL_SM} />
         </div>
 
         <div className={styles.wrapper}>
