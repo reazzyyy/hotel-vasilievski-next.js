@@ -32,7 +32,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
           <nav className={styles.nav}>
             <Button variant="secondary" className={style['button-menu']} onClick={() => setMenuOpen((prev) => !prev)}>
               <Image
-                src={menuOpen ? '/close.svg' : '/burger.svg'}
+                src={menuOpen ? '/_static/close.svg' : '/_static/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
                 width={18}
                 height={18}

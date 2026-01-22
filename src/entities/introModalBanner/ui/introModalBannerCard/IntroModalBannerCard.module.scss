@@ -1,8 +1,9 @@
 @use "../../../../shared/styles/mixins" as *;
 
-.backupCard {
+.backup-card {
   position: relative;
   display: flex;
+  min-height: 100%;
   padding: 12px;
   border-radius: 12px;
   gap: 44px;
@@ -12,8 +13,10 @@
     flex-direction: column;
     gap: 8px;
   }
+
   @include bp(md) {
     padding: 0;
+    justify-content: space-between;
   }
 
   // &__image {
@@ -33,15 +36,14 @@
   //   }
   // }
 
-  &__image_wrapper {
-    width: 100%;
-    object-fit: 'cover';
-    max-width: 804px;
-   
-    aspect-ratio: 16 / 9; 
+  &__image_wrapper { 
     position: relative;
+    width: 100%;
+    max-width: 804px;
+    aspect-ratio: 16 / 9;
     border-radius: 4px;
     overflow: hidden;
+    object-fit: cover;
 
     @include bp(xxxlCustom) {
       max-width: unset;
@@ -49,6 +51,7 @@
 
     @include bp(md) {
       padding: 0;
+
       & img {
         border: 4px solid #FFF;
         border-radius: 12px;
@@ -57,7 +60,11 @@
   }
 
   &__info {
+    display: flex;
     max-width: 828px;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
 
     @include bp(xxlCustom) {
       max-width: unset;
@@ -66,6 +73,7 @@
     @include bp(lg) {
       padding: 0 20px 20px;
     }
+
     @include bp(md) {
       padding: 0 8px 8px;
     }
@@ -76,8 +84,9 @@
   max-width: 787px;
   margin-top: 24px;
   margin-bottom: 12px;
-  font-family: var(--font-alice);
-  @include fluid-size(font-size, 22px, 64px); line-height: 90%;
+  font-family: var(--font-alice); line-height: 90%;
+
+  @include fluid-size(font-size, 22px, 64px);
 
   @include bp(xxlCustom) {
     max-width: unset;
@@ -110,8 +119,9 @@
 
 .subtitle {
   margin-bottom: 20px;
-  font-size: 32px;
-  @include fluid-size(font-size, 14px, 32px); line-height: 90%;
+  font-size: 32px; line-height: 90%;
+
+  @include fluid-size(font-size, 14px, 32px);
   
 
   @include bp(lg) {
@@ -186,10 +196,12 @@
     font-size: 14px;
     font-weight: 500;
     color: #838a8d;
+
     @include fluid-size(font-size, 12px, 15px);
 
     @include bp(lg) {
       margin-bottom: 24px;
+
       // font-size: 12px;
     }
   }

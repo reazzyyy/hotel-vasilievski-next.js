@@ -36,7 +36,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
               onClick={() => setMenuOpen((prev) => !prev)}
             >
               <Image
-                src={menuOpen ? '/close.svg' : '/burger.svg'}
+                src={menuOpen ? '/_static/close.svg' : '/_static/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
                 width={16}
                 height={16}
