@@ -64,5 +64,20 @@
 
   &__swiper {
     position: relative;
+
+    :global(.swiper) {
+      height: auto;
+    }
+
+    :global(.swiper-wrapper) {
+      align-items: stretch;
+    }
+
+    :global(.swiper-slide) {
+      height: auto;
+    }
+    
   }
 }
+
+

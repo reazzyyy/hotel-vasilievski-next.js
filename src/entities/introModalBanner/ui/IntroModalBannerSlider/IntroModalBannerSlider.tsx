@@ -47,6 +47,7 @@ export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
       </div>
       <div className={styles['backup-slider__swiper']}>
         <Swiper
+          autoHeight={false}
           slidesPerView={1}
           modules={[Pagination]}
           pagination={{

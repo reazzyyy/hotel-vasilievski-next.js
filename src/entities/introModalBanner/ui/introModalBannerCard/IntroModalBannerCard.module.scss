@@ -3,6 +3,7 @@
 .backup-card {
   position: relative;
   display: flex;
+  min-height: 100%;
   padding: 12px;
   border-radius: 12px;
   gap: 44px;
@@ -15,6 +16,7 @@
 
   @include bp(md) {
     padding: 0;
+    justify-content: space-between;
   }
 
   // &__image {
@@ -58,7 +60,11 @@
   }
 
   &__info {
+    display: flex;
     max-width: 828px;
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
 
     @include bp(xxlCustom) {
       max-width: unset;
