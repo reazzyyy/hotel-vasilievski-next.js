@@ -3,12 +3,14 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation } from 'swiper/modules';
 import { Button } from '@shared/ui';
-import { HERO_IMAGES_DATA } from '../../model';
 import styles from './HeroSectionSlider.module.scss';
 import Image from 'next/image';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { HeroSectionSliderProps } from '@pages/entertainments/model/types';
 
-export function HeroSectionSlider() {
-  const images = HERO_IMAGES_DATA;
+export function HeroSectionSlider({images} : HeroSectionSliderProps) {
   return (
     <div className={styles.slider}>
               <Swiper slidesPerView={1} modules={[Pagination, Navigation]} navigation={true} pagination={{ clickable: true }}>

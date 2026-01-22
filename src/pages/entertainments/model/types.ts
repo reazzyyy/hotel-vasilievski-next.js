@@ -5,6 +5,10 @@ export type HeroImage = {
   alt?: string;
 };
 
+export type HeroSectionSliderProps = {
+  images: HeroImage[];
+}
+
 
 export const HERO_IMAGES_DATA: HeroImage[] = [
     {

@@ -1,11 +1,7 @@
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
 import { HeroSectionSlider } from '../HeroSectionSlider/HeroSectionSlider';
-
+import { HERO_IMAGES_DATA } from '../../model';
 
 export function HeroSection() {
 
@@ -74,7 +70,7 @@ export function HeroSection() {
           </div>
 
           <div className={styles.content__right}>
-            <HeroSectionSlider/>
+            <HeroSectionSlider images={HERO_IMAGES_DATA}/>
           </div>
 
         </div>
