@@ -12,3 +12,4 @@ export type { InputProps } from './input';
 export type { AccordionItemProps } from './accordion';
 export type { ServiceCardProps, ServiceCardBadge } from './serviceCard';
 export { FAQ_DATA } from './accordion';
+export type { SliderProps } from './slider';
