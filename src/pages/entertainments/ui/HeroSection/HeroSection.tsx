@@ -1,18 +1,15 @@
-'use client';
-
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import Image from 'next/image';
 import styles from './HeroSection.module.scss';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation } from 'swiper/modules';
-import type { HeroSectionData } from '@pages/entertainments/model';
-import { Button } from '@shared/ui';
+import { HeroSectionSlider } from '../HeroSectionSlider/HeroSectionSlider';
 
 
-export function HeroSection({ images }: HeroSectionData) {
+export function HeroSection() {
+
+
   return (
     <section className={styles.entertainments}>
       <div className="container">
@@ -77,16 +74,7 @@ export function HeroSection({ images }: HeroSectionData) {
           </div>
 
           <div className={styles.content__right}>
-            <div className={styles.sliders}>
-              <Swiper slidesPerView={1} modules={[Pagination, Navigation]} navigation={true} pagination={{ clickable: true }}>
-                {images.map((image) => (
-                  <SwiperSlide key={image.id}>
-                    <Image alt={image.alt ? image.alt : ''} key={image.id} src={image.src} width={850} height={500}></Image>
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-              <Button variant='primary' href='#' className={styles.content__button} >Забронировать мероприятие</Button>
-            </div>
+            <HeroSectionSlider/>
           </div>
 
         </div>

@@ -1,2 +1,1 @@
-export { HERO_IMAGES } from './types';
-export type { HeroSectionData } from './types';
+export { HERO_IMAGES_DATA } from './types';

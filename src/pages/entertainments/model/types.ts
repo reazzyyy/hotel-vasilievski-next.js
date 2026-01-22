@@ -5,12 +5,8 @@ export type HeroImage = {
   alt?: string;
 };
 
-export type HeroSectionData = {
-  images: HeroImage[];
-};
 
-export const HERO_IMAGES: HeroSectionData = {
-  images: [
+export const HERO_IMAGES_DATA: HeroImage[] = [
     {
       id: '1',
       src: '/_static/entertainments/slide-1.png',
@@ -36,5 +32,4 @@ export const HERO_IMAGES: HeroSectionData = {
       src: '/_static/about-hotel/about-card-5.png',
       alt: 'Аллея',
     }
-  ],
-};
+];
