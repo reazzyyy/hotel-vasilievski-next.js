@@ -1,0 +1,32 @@
+@use "../../../shared/styles/mixins.scss" as *;
+
+
+.cards__container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 40px;
+  justify-content: space-between;
+
+  > * {
+    flex: 0 0 calc(25% - 15px); 
+  }
+
+  @include bp(lg) {
+    > * {
+    flex: 0 0 calc(50% - 15px);
+
+    }
+  }
+
+  @include bp(md) {
+    flex-direction: column;
+    gap: 8px;
+    > * {
+      flex: 0 0 auto;
+      width: 100%;    
+    }
+
+    padding-bottom: 28px;
+  }
+}

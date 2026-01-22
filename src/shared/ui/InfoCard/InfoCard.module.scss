@@ -1,7 +1,8 @@
-@use "../../../../shared/styles/mixins" as *;
+@use "../../../shared/styles/mixins.scss" as *;
 
-.newsCard {
+.card__info {
   height: 440px;
+  display: block;
   border-radius: 12px;
   background-color: var(--color-text-white);
 
@@ -32,7 +33,7 @@
     text-wrap: wrap;
   }
 
-  &__info {
+  & .content {
     display: flex;
     padding: 24px;
     flex-direction: column;
