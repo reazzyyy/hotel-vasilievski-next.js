@@ -1,1 +1,1 @@
-export { IntroModalBanner } from './ui/IntroModalBanner';
+export { IntroModalBannerServer as IntroModalBanner } from './ui/IntroModalBannerServer';

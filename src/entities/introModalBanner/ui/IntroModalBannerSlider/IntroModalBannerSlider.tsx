@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useLayoutEffect } from 'react';
 
 import styles from './IntroModalBannerSlider.module.scss';
 import { IntroModalBannerSliderProps } from '@entities/introModalBanner/model';
@@ -13,20 +13,20 @@ import { Button } from '@shared/ui';
 export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
+  const [isSwiperReady, setIsSwiperReady] = useState(false);
 
-  useEffect(() => {
-    if (swiper && paginationRef.current) {
-      swiper.pagination.el = paginationRef.current;
-      swiper.pagination.render();
-      swiper.pagination.update();
+  useLayoutEffect(() => {
+    if (isSwiperReady && swiperRef.current && paginationRef.current) {
+      swiperRef.current.pagination.el = paginationRef.current;
+      swiperRef.current.pagination.render();
+      swiperRef.current.pagination.update();
     }
-  }, [swiper]);
+  }, [isSwiperReady]);
 
   return (
-    <div className={styles.backupSlider}>
+    <div className={styles['backup-slider']}>
       <div className={styles.controls}>
         <Button
           variant="icon"
@@ -45,7 +45,7 @@ export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
           {'>'}
         </Button>
       </div>
-      <div className={styles.backupSlider__swiper}>
+      <div className={styles['backup-slider__swiper']}>
         <Swiper
           slidesPerView={1}
           modules={[Pagination]}
@@ -54,10 +54,10 @@ export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
             clickable: true,
           }}
           onSwiper={(swiperInstance) => {
-            setSwiper(swiperInstance); // Исправлено: добавлен вызов функции
             swiperRef.current = swiperInstance;
             setIsBeginning(swiperInstance.isBeginning);
             setIsEnd(swiperInstance.isEnd);
+            setIsSwiperReady(true);
           }}
           onSlideChange={(swiperInstance) => {
             setIsBeginning(swiperInstance.isBeginning);
@@ -70,7 +70,7 @@ export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
             </SwiperSlide>
           ))}
         </Swiper>
-        <div ref={paginationRef} className={styles.backupSlider__pagination}></div>
+        <div ref={paginationRef} className={styles['backup-slider__pagination']}></div>
       </div>
     </div>
   );

@@ -1,13 +1,13 @@
 'use client';
 
-import { IntroModalBannerSlider } from '@entities/introModalBanner/ui/IntroModalBannerSlider';
-import { INTRO_MODAL_BANNER_SM } from '@entities/introModalBanner/model';
+import { IntroModalBannerSlider } from '@entities/introModalBanner';
+import type { IntroModalBannerSliderProps } from '@shared/api/bitrix/introBanner/';
 import styles from './IntroModalBanner.module.scss';
 import { useEffect, useState } from 'react';
 import { Button } from '@shared/ui';
 import Image from 'next/image';
 
-export function IntroModalBanner() {
+export function IntroModalBanner({ cards }: IntroModalBannerSliderProps) {
   const [isModalOpen, setIsModalOpen] = useState(true);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export function IntroModalBanner() {
         <div className={styles.overlay} onClick={() => setIsModalOpen(false)}></div>
         <div className="container">
           <div className={styles['intro-modal-banner']}>
-            <IntroModalBannerSlider cards={INTRO_MODAL_BANNER_SM} />
+            <IntroModalBannerSlider cards={cards} />
             <Button variant="icon" className={styles.modal__close} onClick={() => setIsModalOpen(false)}>
               <Image src={'/_static/x-mark.svg'} alt="Закрыть" width={24} height={24} />
             </Button>

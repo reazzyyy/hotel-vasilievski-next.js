@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useLayoutEffect, useEffect } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import Image from 'next/image';
 import clsx from 'clsx';
 
@@ -37,14 +37,18 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
     return () => window.removeEventListener('resize', updateHeight);
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) {
-      setActiveDropdown(null);
-    }
-  }, [menuOpen]);
-
   const toggleDropdown = (text: string) => {
     setActiveDropdown((prev) => (prev === text ? null : text));
+  };
+
+  const toggleMenu = () => {
+    setMenuOpen((prev) => {
+      const newValue = !prev;
+      if (!newValue) {
+        setActiveDropdown(null);
+      }
+      return newValue;
+    });
   };
 
   if (!menu) return null;
@@ -54,7 +58,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
       <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
         <div className="container">
           <div className={styles.bar}>
-            <Button variant="icon-secondary" className={styles.burger} onClick={() => setMenuOpen((prev) => !prev)}>
+            <Button variant="icon-secondary" className={styles.burger} onClick={toggleMenu}>
               <Image
                 src={menuOpen ? CloseIcon : BurgerIcon}
                 alt={menuOpen ? 'Закрыть меню' : 'Меню'}
