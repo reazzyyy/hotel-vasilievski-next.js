@@ -26,7 +26,7 @@ export async function getPromotions(): Promise<PromotionList> {
 
 export async function getPromotionsPerPage(page: number, limit: number): Promise<PromotionPerPage> {
   const data = await bitrixRequest<unknown>({
-    path: `ozt1q2s403qu8s1w/mymenu.promotions.cards/?page=${page}&limit=${limit}`,
+    path: `t7cb2t5zkmm04yzc/mymenu.promotions.cards?page=${page}&limit=${limit}`,
     revalidate: 30,
   });
   const parsed = PromotionResponsePerPageSchema.safeParse(data);
