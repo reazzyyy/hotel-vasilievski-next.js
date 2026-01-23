@@ -1,8 +1,9 @@
 @use "../../../../shared/styles/mixins" as *;
+
 .hero {
   position: relative;
   padding-top: 0;
-  padding-bottom: 0;  
+  padding-bottom: 0;
 
   &__slide {
     display: flex;
@@ -12,8 +13,8 @@
     gap: 8px;
 
     @include bp(md) {
-      justify-content: space-between;
       padding-top: 5px;
+      justify-content: space-between;
     }
   }
 
@@ -51,7 +52,7 @@
     opacity: 0.3;
   }
 
-  
+
 
   &__description {
     text-align: center;
@@ -101,6 +102,7 @@
 .title {
   position: relative;
   z-index: 2;
+  margin: 0;
   text-align: center;
   color: #fff;
 }
@@ -205,12 +207,12 @@
 }
 
 @include bp(xxxlCustom) {
-
   .slider {
     top: 0;
     right: -20px;
   }
 }
+
 @include bp(md) {
   .container {
     padding-bottom: 24px;
@@ -218,13 +220,13 @@
 
   .hero {
     &__description {
-      font-size: 10px;
       max-width: 110px;
+      font-size: 10px;
     }
 
     &__title {
-      font-size: 18px;
       max-width: 128px;
+      font-size: 18px;
     }
 
     &__sale,
@@ -264,6 +266,6 @@
 
 @include bp(md) {
   .hero {
-  padding-top: 16px;
+    padding-top: 16px;
   }
 }

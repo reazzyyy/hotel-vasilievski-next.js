@@ -9,7 +9,7 @@ import Image from 'next/image';
 
 export function IntroModalBanner({ cards }: IntroModalBannerSliderProps) {
   const [isModalOpen, setIsModalOpen] = useState(true);
-
+console.log('IntroModalBanner Deploy version: 23.01.2026 14,41');
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = 'hidden';
