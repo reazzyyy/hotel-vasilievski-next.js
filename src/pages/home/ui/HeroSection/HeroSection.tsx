@@ -7,7 +7,6 @@ import clsx from 'clsx';
 import { Rating, Slide, Tag } from '../../model';
 import HeroSlider from './Heroslider/HeroSlider';
 
-console.log('🏨 HeroSection build version: 13.01.2026 19:00');
 
 type HeroSectionProps = {
   title: string;
@@ -46,7 +45,7 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
             </div>
 
             <Button variant="transparent" link={rating.link} className={styles['rating-button']}>
-            {rating.buttonLabel}
+              {rating.buttonLabel}
             </Button>
           </div>
 
@@ -55,7 +54,7 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
 
             <div className={styles.actions}>
               <ul className={styles.tags}>
-              {tags.map((tag, index) => (
+                {tags.map((tag, index) => (
                   <li className={styles.tag} key={index}>
                     <Image src={tag.icon} alt={tag.text} width={24} height={24} unoptimized={false} />
                     <span className={styles.tagText}>{tag.text}</span>
@@ -64,9 +63,9 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
               </ul>
             </div>
           </div>
-          
+
           <div className={styles.slider}>
-          <HeroSlider slides={slides}/>
+            <HeroSlider slides={slides} />
           </div>
         </div>
       </section>
