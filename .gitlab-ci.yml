@@ -31,12 +31,7 @@ deploy:
 
   script:
     # 1️⃣ Синхронизация + УДАЛЕНИЕ старых файлов
-    - rsync -az --delete \
-        --exclude node_modules \
-        --exclude .git \
-        --exclude .env \
-        --exclude .next \
-        ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
+    - rsync -az --delete --exclude=node_modules --exclude=.git --exclude=.env --exclude=.next ./ $SERVER_USER@$SERVER_HOST:$SERVER_PATH
 
     # 2️⃣ Сервер: чистый билд и рестарт
     - ssh $SERVER_USER@$SERVER_HOST "
