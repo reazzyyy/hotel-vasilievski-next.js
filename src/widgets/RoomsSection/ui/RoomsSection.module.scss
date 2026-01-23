@@ -18,10 +18,9 @@
   }
 
   &-container {
-    display: flex;
+    display: grid;
     margin-bottom: 40px;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    grid-template-columns: repeat(auto-fill, minmax(415px, 1fr));
     gap: 20px;
   }
 
