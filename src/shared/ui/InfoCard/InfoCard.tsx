@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { InfoCardProps } from './model/';
 import styles from './InfoCard.module.scss';
 
-export function InfoCard({ id, images, title, date, className, newTab, path }: InfoCardProps & { newTab?: boolean; path: string; }) {
+export function InfoCard({ id, images, title, date, className, newTab, path }: InfoCardProps & { newTab?: boolean; path: string; className?: string; }) {
   return (
     <Link
       href={path + '/' + id}

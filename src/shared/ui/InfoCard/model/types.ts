@@ -5,7 +5,6 @@ export const InfoCardSchema = z.object({
   images: z.string(),
   title: z.string().optional(),
   date: z.string().optional(),
-  className: z.string().optional(),
 });
 
 
