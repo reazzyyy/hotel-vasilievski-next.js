@@ -21,7 +21,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY || '';
-
+console.log('Deploy version: 23.01.2026 14.08');
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
