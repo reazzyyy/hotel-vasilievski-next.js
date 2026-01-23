@@ -51,7 +51,7 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
             <ServiceCard
               id={card.id}
               title={card.title}
-              images={card.images}
+              images={'https://main.hotel-vasilevsky.ru'+card.images}
               href={`/promotion/${card.id}`}
               topLeftBadge={card.allInclusive}
               topRightBadge={card.dateNumber}
