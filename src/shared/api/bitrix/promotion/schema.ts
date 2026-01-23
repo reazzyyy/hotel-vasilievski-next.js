@@ -18,12 +18,17 @@ export const PromotionSchema = z.object({
 
 
 
-export const PromotionDetailPageSchema = z.object({
+export const PromotionDetailPageSchema = z.looseObject({
   title: z.string(),
-  subtitle: z.string(),
+  subtitle: z.string().nullable(),
   description: z.array(z.string()),
-  highlight: z.string().optional(),
+  highlight: z.string().optional().nullable(),
   image: z.string(),
+});
+
+
+export const PromotionDetailPageResponseSchema = z.object({
+  result: PromotionDetailPageSchema,
 });
 
 export const PromotionListSchema = z.array(PromotionSchema);
@@ -49,3 +54,4 @@ export type PromotionResponse = z.infer<typeof PromotionResponseSchema>;
 export type PromotionDetailPage = z.infer<typeof PromotionDetailPageSchema>;
 export type PromotionResponsePerPage = z.infer<typeof PromotionResponsePerPageSchema>;
 export type PromotionPerPage = z.infer<typeof PromotionPerPageSchema>;
+export type PromotionDetailPageResponse = z.infer<typeof PromotionDetailPageResponseSchema>;
