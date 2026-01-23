@@ -3,9 +3,6 @@
 @use "../src/shared/styles/mixins" as *;
 @use "modern-normalize";
 
-@import 'swiper/css';
-@import 'swiper/css/navigation';
-@import 'swiper/css/pagination';
 
 * {
   box-sizing: border-box;
@@ -35,7 +32,7 @@ body {
 
 main {
   @include bp(md) {
-    margin-top: calc(22px + 23px + 89px) ;
+    margin-top: calc(22px + 23px + 89px);
   }
 }
 
@@ -66,9 +63,14 @@ li {
 }
 
 h1 {
+  margin-bottom: 48px;
   text-align: center;
 
   @include fluid-size(font-size, 40px, 96px);
+
+  @include bp(md) {
+    margin-bottom: 28px;
+  }
 
 }
 
@@ -180,20 +182,21 @@ ol {
 }
 
 .not-found {
-  & .container{
+  & .container {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 20px;
 
-    & p, & h1{
+    & p,
+    & h1 {
       text-align: center;
       color: var(--color-text-primary);
     }
   }
 
-  &__img{
+  &__img {
     @include bp(md) {
       width: 200px;
       height: 200px;
