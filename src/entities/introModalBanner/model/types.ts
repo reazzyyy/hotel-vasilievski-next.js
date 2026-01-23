@@ -1,4 +1,6 @@
-import type { IntroModalBannerProps } from '@shared/api/bitrix/introBanner/';
+import type { IntroModalBannerProps, IntroModalBannerSliderProps } from '@shared/api/bitrix/introBanner/';
+
+export type { IntroModalBannerProps, IntroModalBannerSliderProps };
 
 export const INTRO_MODAL_BANNER_SM: IntroModalBannerProps[] = [
   {

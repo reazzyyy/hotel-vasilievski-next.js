@@ -1,6 +1,7 @@
 import { InfoCardSection, EVENTS_DATA, INFO_DATA } from '@widgets/InfoCardSection';
 
 
-export default function EventsPage({ searchParams }: { searchParams?: { page?: string } }) {
-  return <InfoCardSection searchParams={searchParams} cards={EVENTS_DATA} title={INFO_DATA.title} />;
+export default async function EventsPage({ searchParams }: { searchParams?: Promise<{ page?: string }> }) {
+  const params = await searchParams;
+  return <InfoCardSection searchParams={params} cards={EVENTS_DATA} title={INFO_DATA.title} />;
 }
