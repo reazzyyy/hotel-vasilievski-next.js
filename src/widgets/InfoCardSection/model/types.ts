@@ -6,7 +6,7 @@ export type InfoCardSectionProps = {
   title?: string;
 }
 
-export const INFO_DATA: InfoCardSectionProps = {
+export const INFO_DATA = {
   title: 'События',
 }
 
