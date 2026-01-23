@@ -4,7 +4,7 @@ import { Pagination } from '@features/Pagination';
 import styles from './InfoCardSection.module.scss';
 import type { InfoCardSectionProps } from '../model';
 
-export default function InfoCardSection({ cards, title, searchParams }: InfoCardSectionProps) {
+export default function InfoCardSection({ cards, title, searchParams, path }: InfoCardSectionProps & { path: string; }) {
   return (
     <section className={styles.section}>
       <div className="container">
@@ -12,7 +12,7 @@ export default function InfoCardSection({ cards, title, searchParams }: InfoCard
 
         <div className={styles.cards__container}>
           {cards.map(card => (
-            <InfoCard key={card.id} {...card} />
+            <InfoCard key={card.id} {...card} path={path} />
           ))}
         </div>
 

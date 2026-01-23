@@ -15,7 +15,7 @@ export function NewsSlider({ cards }: NewsSliderProps) {
   const [isEnd, setIsEnd] = useState(false);
 
   return (
-    <div className={styles.newsSlider}>
+    <div className={styles['news-slider']}>
       <div className={styles.controls}>
         <button onClick={() => swiperRef.current?.slidePrev()} aria-label="Предыдущий слайд" disabled={isBeginning}>
           {'<'}
@@ -24,48 +24,48 @@ export function NewsSlider({ cards }: NewsSliderProps) {
           {'>'}
         </button>
       </div>
-      <div className={styles.newsSlider__swiper}>
-        <Swiper
-          slidesPerView={1.2}
-          spaceBetween={8}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            setIsBeginning(swiper.isBeginning);
-            setIsEnd(swiper.isEnd);
-          }}
-          onSlideChange={(swiper) => {
-            setIsBeginning(swiper.isBeginning);
-            setIsEnd(swiper.isEnd);
-          }}
-          breakpoints={{
-            1720: {
-              slidesPerView: 4,
-              spaceBetween: 20,
-            },
-            1400: {
-              slidesPerView: 3,
-              spaceBetween: 20,
-            },
-            768: {
-              slidesPerView: 2,
-              spaceBetween: 20,
-            },
-          }}
-        >
-          {cards.map((card) => (
-            <SwiperSlide key={card.id}>
-              <InfoCard
-                id={card.id}
-                images={card.images}
-                title={card.title}
-                date={card.date}
-                href={card.href}
-                newTab={true} 
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+
+      <Swiper
+        slidesPerView={1.2}
+        spaceBetween={8}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          setIsBeginning(swiper.isBeginning);
+          setIsEnd(swiper.isEnd);
+        }}
+        onSlideChange={(swiper) => {
+          setIsBeginning(swiper.isBeginning);
+          setIsEnd(swiper.isEnd);
+        }}
+        breakpoints={{
+          1720: {
+            slidesPerView: 4,
+            spaceBetween: 20,
+          },
+          1400: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 20,
+          },
+        }}
+      >
+        {cards.map((card) => (
+          <SwiperSlide key={card.id}>
+            <InfoCard
+              id={card.id}
+              images={card.images}
+              title={card.title}
+              date={card.date}
+              newTab={true}
+              path='/news/'
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
+
   );
 }

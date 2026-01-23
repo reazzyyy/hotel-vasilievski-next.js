@@ -1,13 +1,9 @@
 import type { ReactNode, HTMLAttributes } from 'react';
+import type { AccordionItemPropsSchema } from '@shared/api/bitrix/faq';
 
-export interface AccordionItemProps extends HTMLAttributes<HTMLDivElement> {
-  itemId: number;
-  title?: string;
-  answer?: string;
-  className?: string;
-  singleOpen?: boolean;
+export type AccordionItemProps = AccordionItemPropsSchema & HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode;
-}
+};
 
 export const FAQ_DATA: AccordionItemProps[] = [
   {

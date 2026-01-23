@@ -6,7 +6,6 @@ export async function getIntroModalBannerData(): Promise<IntroModalBannerSliderP
     path: 't7cb2t5zkmm04yzc/mymenu.introbanner.list',
   });
 
-  console.log(data);
 
   const parsed = introModalBannerResponseSchema.safeParse(data);
 

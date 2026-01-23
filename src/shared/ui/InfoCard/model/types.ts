@@ -1,9 +1,11 @@
-export type CardProps = {
-  id: string;
-  images: string;
-  title?: string;
-  date?: string;
-  className?: string;
-  href?: string
-  onClick?: (id: string) => void;
-};
+import z from 'zod';
+
+export const InfoCardSchema = z.object({
+  id: z.string(),
+  images: z.string(),
+  title: z.string().optional(),
+  date: z.string().optional(),
+});
+
+
+export type InfoCardProps = z.infer<typeof InfoCardSchema>;

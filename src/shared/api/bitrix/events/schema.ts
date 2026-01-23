@@ -18,10 +18,7 @@ export const EventSchema = z.object({
 
 export const EventDetailPageSchema = z.object({
   title: z.string(),
-  subtitle: z.string(),
-  description: z.array(z.string()),
-  highlight: z.string().optional(),
-  image: z.string(),
+  images: z.array(z.string()),
 });
 
 export const EventListSchema = z.array(EventSchema);

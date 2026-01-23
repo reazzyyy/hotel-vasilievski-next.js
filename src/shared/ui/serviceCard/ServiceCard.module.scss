@@ -72,10 +72,14 @@
 
   &-bottom {
     z-index: 1;
+    max-width: 100%;
     margin: 0 auto;
+    overflow: ellipsis;
     font-family: var(--font-alice);
     font-size: 32px;
     text-align: center;
+
+    // word-break: break-all;
     color: var(--color-text-white);
 
     @include bp(md) {

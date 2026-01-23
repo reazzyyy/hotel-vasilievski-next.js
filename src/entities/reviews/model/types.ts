@@ -1,14 +1,4 @@
-export type ReviewCardProps = {
-  id: number;
-  images?: string[];
-  title?: string;
-  description?: string;
-  rating?: number;
-  date?: string;
-  author?: string;
-  authorImage?: string;
-  link?: string;
-};
+import type { ReviewCardProps } from '@shared/api/bitrix/reviews';
 
 export const REVIEWS_DATA: ReviewCardProps[] = [
   {

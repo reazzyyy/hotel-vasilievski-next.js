@@ -1,12 +1,11 @@
-import clsx from 'clsx';
-import Widget from '../../Widget/Widget';
+import { Widget } from './Widget';
 import styles from './StartWidgetSection.module.scss';
 
 export function StartWidgetSection() {
   return (
-    <section className={clsx(styles['section__widget'])}>
+    <section className={styles['widget']}>
       <div className="container">
-        <div id="start-widget" className={styles.widget} />
+        <div id="start-widget" className={styles['widget__item']} />
         <Widget />
       </div>
     </section>

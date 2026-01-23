@@ -1,8 +1,11 @@
-import { Accordion, FAQ_DATA } from '@shared/ui/accordion';
+import { Accordion } from '@shared/ui/accordion';
 import styles from './FaqSection.module.scss';
 import { Button } from '@shared/ui';
+import { getAccordionItems } from '@shared/api/bitrix/faq';
 
-export function FaqSection() {
+export async function FaqSection() {
+  const FAQ_DATA = await getAccordionItems();
+
   return (
     <section className="faq-section">
       <div className="container">
