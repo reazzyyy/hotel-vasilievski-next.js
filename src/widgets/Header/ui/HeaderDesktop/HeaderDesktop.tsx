@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { NavItem } from '@/shared/ui/navItem/NavItem';
+import { NavItem } from '@/shared/ui/navItem';
 import styles from './HeaderDesktop.module.scss';
-import vasilievskyLogo from '/public/logo.svg';
-import ArrowIcon from '/public/chevron-down.svg';
+import vasilievskyLogo from '/public/_static/logo.svg';
+import ArrowIcon from '/public/_static/chevron-down.svg';
 import clsx from 'clsx';
-// import { Input } from '@/shared/ui/input/Input';
-import Button from '@/shared/ui/button/Button';
+// import { Input } from '@/shared/ui/input';
+import Button from '@/shared/ui/button';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 
@@ -103,7 +103,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                 </div>
                 <div className={styles['right-item']}>
                   <Button variant="icon">
-                    <Image src="/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+                    <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
                   </Button>
                 </div>
               </div>

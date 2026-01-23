@@ -1,0 +1,1 @@
+export { RoomSlider } from './RoomSlider';

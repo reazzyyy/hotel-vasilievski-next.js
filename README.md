@@ -13,7 +13,122 @@
 Создайте `.env.local`:
 ```
 NEXT_PUBLIC_API_URL=https://your-bitrix-host/rest
+BITRIX_BASE_URL=https://your-bitrix-host
 ```
+
+### Публичное API (FSD)
+
+В FSD каждый модуль должен иметь `index.ts` файл, который определяет его **публичное API** — что можно импортировать из модуля наружу.
+
+#### Принцип Public API
+
+> **Все импорты должны идти только через `index.ts` файлы.**
+
+❌ Плохо:
+```typescript
+// Импорт внутренних файлов
+import { Callback } from '@features/Callback/ui/Callback';
+import { CallbackProps } from '@features/Callback/model/types';
+```
+
+✅ Хорошо:
+```typescript
+// Импорт через публичный API
+import { Callback, CallbackProps } from '@features/Callback';
+```
+
+#### Структура index.ts по слоям
+
+**1. `shared/ui/` — переиспользуемые компоненты**
+
+```typescript
+// src/shared/ui/index.ts
+export { default as Button } from './button';
+export { default as Input } from './input';
+export type { ButtonProps, InputProps } from './button';
+export type { InputProps } from './input';
+```
+
+**2. `shared/api/` — API-клиенты**
+
+```typescript
+// src/shared/api/bitrix/promotion/index.ts
+export { getPromotions, getPromotionById } from './api';
+export type { Promotion, PromotionList } from './schema';
+```
+
+**3. `entities/*/` — доменные сущности**
+
+```typescript
+// src/entities/promotion/index.ts
+export { PromotionCard } from './ui/PromotionCard';
+export { PromotionSlider } from './ui/PromotionSlider';
+export { PROMOTION_CARD_SM } from './model';
+```
+
+**4. `features/*/` — пользовательские сценарии**
+
+```typescript
+// src/features/Callback/index.ts
+export { Callback } from './ui/Callback';
+export type { CallbackProps } from './model';
+export { submitCallback } from './model';
+```
+
+**5. `widgets/*/` — виджеты**
+
+```typescript
+// src/widgets/GallerySection/index.ts
+export { GallerySection } from './ui/GallerySection';
+export { GALLERY_ITEMS } from './model';
+export type { GalleryItemProps } from '@shared/ui/galleryItem/model';
+```
+
+**6. `pages/*/model/` — данные страниц**
+
+```typescript
+// src/pages/home/model/index.ts
+export type { Tag } from './tags/types';
+export { TAGS } from './tags/types';
+export type { Slide } from './slides/types';
+export { SLIDES } from './slides/types';
+```
+
+#### Правила организации
+
+**✅ Экспортируйте:**
+- UI-компоненты из `ui/`
+- Типы и интерфейсы из `model/`
+- Функции и утилиты из `model/` или `lib/`
+- Константы и данные из `model/`
+- API-функции из `api/`
+
+**❌ НЕ экспортируйте:**
+- Внутренние реализации (вспомогательные функции, утилиты)
+- Детали реализации (internal типы, которые не нужны снаружи)
+- Модули, которые используются только внутри
+
+**Пример правильной структуры:**
+
+```txt
+src/features/Callback/
+├── index.ts              # Публичный API
+│   └── export { Callback, CallbackProps, submitCallback }
+├── ui/
+│   └── Callback.tsx      # Внутренняя реализация
+├── model/
+│   ├── index.ts          # Публичный API model слоя
+│   ├── types.ts          # Внутренние типы
+│   └── actions.ts        # Внутренняя логика
+└── Callback.module.scss  # Стили (не экспортируются)
+```
+
+#### Преимущества
+
+- 🔒 **Инкапсуляция** — внутренняя реализация скрыта
+- 🔄 **Рефакторинг** — можно менять внутреннюю структуру без влияния на внешние модули
+- 📖 **Документация** — сразу видно, что предоставляет модуль
+- 🎯 **Простота** — единая точка входа для импортов
 
 ### Архитектура (Feature-Sliced Design)
 - `app/` — маршруты (App Router)

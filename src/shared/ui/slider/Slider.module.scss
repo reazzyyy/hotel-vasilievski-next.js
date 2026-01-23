@@ -1,0 +1,65 @@
+@use "@shared/styles/mixins" as *;
+
+
+
+.slider {
+  position: relative;
+  max-width: 850px;
+  max-height: 560px;
+
+
+
+  img {
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  @include bp(md) {
+    img {
+      max-width: 100%;
+      max-height: 320px;
+    }
+  }
+
+  --swiper-pagination-bullet-width: 15%;
+  --swiper-pagination-bullet-height: 2px;
+  --swiper-pagination-color: #fff;
+  --swiper-pagination-bullet-horizontal-gap: 2px;
+  --swiper-pagination-bullet-border-radius: 4px;
+  --swiper-pagination-top: 28px;
+  --swiper-pagination-bottom: none;
+  --swiper-navigation-color: #fff;
+
+  :global(.swiper-button-prev) {
+    margin-left: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff1a;
+    backdrop-filter: blur(56px);
+
+    @include bp(md) {
+      margin-left: 12px;
+    }
+
+    svg {
+      height: 12px;
+    }
+  }
+
+  :global(.swiper-button-next) {
+    margin-right: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff1a;
+    backdrop-filter: blur(56px);
+
+    svg {
+      height: 12px;
+    }
+
+    @include bp(md) {
+      margin-right: 12px;
+    }
+  }
+}
+

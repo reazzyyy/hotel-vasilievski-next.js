@@ -1,0 +1,149 @@
+@use "../../../../shared/styles/mixins.scss" as *;
+
+.complex {
+  &__title {
+    margin-bottom: 48px;
+    font-size: 64px;
+
+    @include bp(md) {
+      margin-bottom: 16px;
+      font-size: 32px;
+      text-align: unset;
+    }
+  }
+
+  & .content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    & .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+
+      @include bp(lg) {
+        flex-direction: column;
+      }
+
+      & div {
+        display: flex;
+        margin-right: auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      & a {
+        min-width: 850px;
+        padding: 18px 40px 18px 20px;
+        font-family: var(--font-alice);
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: 0%;
+        line-height: 100%;
+
+        @include bp(lg) {
+          min-width: 100%;
+          font-size: 28px;
+        }
+      }
+    }
+
+    & .card {
+      display: flex;
+      padding: 40px;
+      border-radius: 12px;
+      background-color: #fff;
+
+      @include bp(xxxlCustom) {
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 20px;
+      }
+
+      @include bp(md) {
+        padding: 4px;
+        gap: 4px;
+      }
+
+      &__wrapper {
+        display: flex;
+        margin-right: 76px;
+        flex-direction: column;
+        justify-content: space-between;
+
+        @include bp(xxxlCustom) {
+          margin-right: 0;
+          gap: 20px;
+        }
+
+        @include bp(md) {
+          padding: 20px;
+        }
+      }
+
+      &__title {
+        line-height: 90%;
+      }
+
+      &__info {
+        line-height: 150%;
+        color: var(--color-text-neutral-600);
+        text-spacing-trim: 8px;
+      }
+
+      & ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          & p {
+            line-height: 150%;
+            color: var(--color-text-neutral-600);
+          }
+
+          &:last-of-type {
+            align-items: flex-start;
+          }
+        }
+      }
+
+      & a {
+        min-width: 100%;
+      }
+
+      &__gallery {
+        display: flex;
+        gap: 8px;
+
+        img {
+          border-radius: 4px;
+          object-fit: cover;
+
+          &:nth-of-type(1) {
+            @include bp(xxxlCustom) {
+              width: 100%;
+            }
+
+            @include bp(md) {
+              height: 240px;
+            }
+          }
+
+          &:nth-of-type(2) {
+            width: 357px;
+
+            @include bp(xxxlCustom) {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

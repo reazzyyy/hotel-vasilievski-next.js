@@ -7,7 +7,7 @@ export type ButtonAsButton = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export type ButtonAsLink = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'icon' | 'transparent';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'icon' | 'icon-secondary' | 'icon-white' | 'transparent';
   icon?: string;
   link: string;
 };

@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { NavItem } from '@/shared/ui/navItem/NavItem';
+import { NavItem } from '@/shared/ui/navItem';
 import styles from '../HeaderDesktop/HeaderDesktop.module.scss';
 import style from './HeaderLaptop.module.scss';
-import vasilievskyLogo from '/public/logo.svg';
-import ArrowIcon from '/public/chevron-down.svg';
-import Button from '@/shared/ui/button/Button';
-// import { Input } from '@/shared/ui/input/Input';
+import vasilievskyLogo from '/public/_static/logo.svg';
+import ArrowIcon from '/public/_static/chevron-down.svg';
+import Button from '@/shared/ui/button';
+// import { Input } from '@/shared/ui/input';
 import clsx from 'clsx';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
           <nav className={styles.nav}>
             <Button variant="secondary" className={style['button-menu']} onClick={() => setMenuOpen((prev) => !prev)}>
               <Image
-                src={menuOpen ? '/close.svg' : '/burger.svg'}
+                src={menuOpen ? '/_static/close.svg' : '/_static/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
                 width={18}
                 height={18}
@@ -63,7 +63,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               </div>
               <div className={styles['right-item']}>
                 <Button variant="icon">
-                  <Image src="/arrow-right.svg" alt="arrow-right" width={18} height={18} />
+                  <Image src="/_static/arrow-right.svg" alt="arrow-right" width={18} height={18} />
                 </Button>
               </div>
             </div>

@@ -47,20 +47,29 @@ export function Map() {
         // Ждем загрузки скрипта ymaps3
         const checkYmaps = () => {
           return new Promise((resolve) => {
+            // Проверяем, загружен ли скрипт
+            const script = document.querySelector('script[src*="api-maps.yandex.ru"]');
+            if (!script) {
+              console.warn('Скрипт Яндекс.Карт не найден в DOM');
+            }
+
             if ((window as any).ymaps3) {
+              console.log('ymaps3 найден сразу');
               resolve(true);
               return;
             }
 
-            // Проверяем каждые 100ms в течение 10 секунд
+            // Проверяем каждые 100ms в течение 15 секунд
             let attempts = 0;
-            const maxAttempts = 100;
+            const maxAttempts = 150;
             const interval = setInterval(() => {
               attempts++;
               if ((window as any).ymaps3) {
+                console.log(`ymaps3 загружен после ${attempts * 100}ms`);
                 clearInterval(interval);
                 resolve(true);
               } else if (attempts >= maxAttempts) {
+                console.error(`ymaps3 не загружен после ${maxAttempts * 100}ms. Проверьте API ключ и консоль браузера на ошибки.`);
                 clearInterval(interval);
                 resolve(false);
               }
@@ -69,9 +78,12 @@ export function Map() {
         };
 
         const isLoaded = await checkYmaps();
-        
+
         if (!isLoaded) {
-          throw new Error('Не удалось загрузить Яндекс.Карты. Проверьте API ключ.');
+          const apiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY;
+          throw new Error(
+            `Не удалось загрузить Яндекс.Карты. ${apiKey ? `API ключ: ${apiKey.substring(0, 8)}...` : 'API ключ не найден. Проверьте переменную окружения NEXT_PUBLIC_YANDEX_MAPS_API_KEY.'}`
+          );
         }
 
         if (!mounted) return;
@@ -81,16 +93,16 @@ export function Map() {
         // Ждем, пока ymaps3 будет готов
         await ymaps3.ready;
 
-      // For each object in the JS API, there is a React counterpart
-      // To use the React version of the API, include the module @yandex/ymaps3-reactify
-      const ymaps3React = await ymaps3.import('@yandex/ymaps3-reactify');
+        // For each object in the JS API, there is a React counterpart
+        // To use the React version of the API, include the module @yandex/ymaps3-reactify
+        const ymaps3React = await ymaps3.import('@yandex/ymaps3-reactify');
 
-      const ReactDOM = await import('react-dom');
+        const ReactDOM = await import('react-dom');
 
-      const reactify = ymaps3React.reactify.bindTo(React, ReactDOM.default);
-      const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = reactify.module(ymaps3);
+        const reactify = ymaps3React.reactify.bindTo(React, ReactDOM.default);
+        const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = reactify.module(ymaps3);
 
-      if (!mounted) return;
+        if (!mounted) return;
 
         setMapComponent(() => {
           return function MapInner() {
@@ -104,7 +116,7 @@ export function Map() {
                 <YMapDefaultSchemeLayer />
                 <YMapDefaultFeaturesLayer />
                 <YMapMarker coordinates={MAP_MARKER_CENTER}>
-                  <img src="/map-bullet.svg" alt="Marker" width={85} height={128} />
+                  <img src="_static/map-bullet.svg" alt="Marker" width={85} height={128} />
                 </YMapMarker>
               </YMap>
             );
@@ -130,9 +142,7 @@ export function Map() {
   if (error) {
     return (
       <div className={styles.map}>
-        <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>
-          {error}
-        </div>
+        <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>{error}</div>
         <ContactInfo />
       </div>
     );

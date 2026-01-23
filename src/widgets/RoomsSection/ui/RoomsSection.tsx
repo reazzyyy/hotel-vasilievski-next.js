@@ -1,13 +1,14 @@
 'use client';
 
-import { RoomTabs } from '@features/RoomFilters/ui/RoomTabs/RoomTabs';
-import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
+import { Tabs } from '@features/Tabs';
+import { RoomCard } from '@entities/room/ui/RoomCard';
 import styles from './RoomsSection.module.scss';
-import Button from '@shared/ui/button/Button';
+import Button from '@shared/ui/button';
 import type { RoomCardData } from '@entities/room/model';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useIsMobile } from '@shared/lib';
+import { ROOM_TABS } from '../model';
 
 export type RoomsSectionProps = {
   rooms: RoomCardData[];
@@ -38,7 +39,7 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
     <section>
       <div className={'container'}>
         <h2 className={'title'}>Номера</h2>
-        <RoomTabs activeTab={activeTab} onTabChange={onTabChange} />
+        <Tabs tabs={ROOM_TABS} activeTab={activeTab} onTabChange={onTabChange} />
         {isMobile ? (
           <div className={styles['rooms-slider']}>
             <Swiper
@@ -69,12 +70,9 @@ export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
           </div>
         ) : (
           <div className={styles['rooms-container']}>
-            {filteredCards.map(
-              (roomCard) => (
-                console.log('roomCard', roomCard),
-                (<RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />)
-              ),
-            )}
+            {filteredCards.map((roomCard) => (
+              <RoomCard key={roomCard.id} {...roomCard} isTouchDevice={isTouchDevice} />
+            ))}
           </div>
         )}
 

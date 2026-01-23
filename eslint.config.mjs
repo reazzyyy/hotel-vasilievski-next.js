@@ -2,73 +2,34 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
+import importPlugin from 'eslint-plugin-import';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
-    //asd
     '.next/**',
     'out/**',
     'build/**',
+    'dist/**',
     'next-env.d.ts',
   ]),
   {
+    plugins: {
+      import: importPlugin,
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
       },
     },
-    extends: [
-      'eslint:recommended',
-      'plugin:@typescript-eslint/recommended',
-      'next/core-web-vitals',
-      'plugin:react-hooks/recommended',
-    ],
-    ignorePatterns: ['dist', '.eslintrc.ts'],
-    parser: '@typescript-eslint/parser',
-    plugins: ['react-refresh', 'boundaries'],
     settings: {
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,
         },
       },
-      'boundaries/include': ['src/**/*'],
-      'boundaries/elements': [
-        {
-          type: 'app',
-          pattern: 'app',
-        },
-        {
-          type: 'pages',
-          pattern: 'src/pages/*',
-          capture: ['page'],
-        },
-        {
-          type: 'widgets',
-          pattern: 'widgets/*',
-          capture: ['widget'],
-        },
-        {
-          type: 'features',
-          pattern: 'features/*',
-          capture: ['feature'],
-        },
-        {
-          type: 'entities',
-          pattern: 'entities/*',
-          capture: ['entity'],
-        },
-        {
-          type: 'shared',
-          pattern: 'shared/*',
-          capture: ['segment'],
-        },
-      ],
     },
     rules: {
       'no-console': ['warn'],
@@ -76,141 +37,90 @@ const eslintConfig = defineConfig([
       semi: ['error', 'always'],
       quotes: ['error', 'single'],
       'no-constant-binary-expression': 'off',
-      'react-refresh/only-export-components': 0,
-      'boundaries/entry-point': [
-        2,
+      // FSD: запрет импортов из вышестоящих слоев
+      'import/no-restricted-paths': [
+        'error',
         {
-          default: 'disallow',
-          rules: [
+          zones: [
+            // shared не может импортировать из других слоев
             {
-              target: [
-                [
-                  'shared',
-                  {
-                    segment: 'lib',
-                  },
-                ],
-              ],
-              allow: '*/index.ts',
+              target: './src/shared/**/*',
+              from: './src/entities/**/*',
+              message: 'shared не может импортировать из entities',
             },
             {
-              target: [
-                [
-                  'shared',
-                  {
-                    segment: 'lib',
-                  },
-                ],
-              ],
-              allow: '*.(ts|tsx)',
+              target: './src/shared/**/*',
+              from: './src/features/**/*',
+              message: 'shared не может импортировать из features',
             },
             {
-              target: [
-                [
-                  'shared',
-                  {
-                    segment: 'constants',
-                  },
-                ],
-              ],
-              allow: 'index.ts',
+              target: './src/shared/**/*',
+              from: './src/widgets/**/*',
+              message: 'shared не может импортировать из widgets',
             },
             {
-              target: [
-                [
-                  'shared',
-                  {
-                    segment: 'ui', // ("ui"|"constants")
-                  },
-                ],
-              ],
-              allow: '**',
+              target: './src/shared/**/*',
+              from: './src/pages/**/*',
+              message: 'shared не может импортировать из pages',
             },
             {
-              target: ['app', 'pages', 'widgets', 'features', 'entities'],
-              allow: 'index.(ts|tsx)',
+              target: './src/shared/**/*',
+              from: './src/app/**/*',
+              message: 'shared не может импортировать из app',
             },
-          ],
-        },
-      ],
-      'boundaries/element-types': [
-        2,
-        {
-          default: 'allow',
-          message: '${file.type} is not allowed to import (${dependency.type})',
-          rules: [
+            // entities не может импортировать из вышестоящих слоев
             {
-              from: ['shared'],
-              disallow: ['app', 'pages', 'widgets', 'features', 'entities'],
-              message: 'Shared module must not import upper layers (${dependency.type})',
+              target: './src/entities/**/*',
+              from: './src/features/**/*',
+              message: 'entities не может импортировать из features',
             },
             {
-              from: ['entities'],
-              message: 'Entity must not import upper layers (${dependency.type})',
-              disallow: ['app', 'pages', 'widgets', 'features'],
+              target: './src/entities/**/*',
+              from: './src/widgets/**/*',
+              message: 'entities не может импортировать из widgets',
             },
             {
-              from: ['entities'],
-              message: 'Entity must not import other entity',
-              disallow: [
-                [
-                  'entities',
-                  {
-                    entity: '!${entity}',
-                  },
-                ],
-              ],
+              target: './src/entities/**/*',
+              from: './src/pages/**/*',
+              message: 'entities не может импортировать из pages',
             },
             {
-              from: ['features'],
-              message: 'Feature must not import upper layers (${dependency.type})',
-              disallow: ['app', 'pages', 'widgets'],
+              target: './src/entities/**/*',
+              from: './src/app/**/*',
+              message: 'entities не может импортировать из app',
+            },
+            // features не может импортировать из вышестоящих слоев
+            {
+              target: './src/features/**/*',
+              from: './src/widgets/**/*',
+              message: 'features не может импортировать из widgets',
             },
             {
-              from: ['features'],
-              message: 'Feature must not import other feature',
-              disallow: [
-                [
-                  'features',
-                  {
-                    feature: '!${feature}',
-                  },
-                ],
-              ],
+              target: './src/features/**/*',
+              from: './src/pages/**/*',
+              message: 'features не может импортировать из pages',
             },
             {
-              from: ['widgets'],
-              message: 'Feature must not import upper layers (${dependency.type})',
-              disallow: ['app', 'pages'],
+              target: './src/features/**/*',
+              from: './src/app/**/*',
+              message: 'features не может импортировать из app',
+            },
+            // widgets не может импортировать из вышестоящих слоев
+            {
+              target: './src/widgets/**/*',
+              from: './src/pages/**/*',
+              message: 'widgets не может импортировать из pages',
             },
             {
-              from: ['widgets'],
-              message: 'Widget must not import other widget',
-              disallow: [
-                [
-                  'widgets',
-                  {
-                    widget: '!${widget}',
-                  },
-                ],
-              ],
+              target: './src/widgets/**/*',
+              from: './src/app/**/*',
+              message: 'widgets не может импортировать из app',
             },
+            // pages не может импортировать из app
             {
-              from: ['pages'],
-              message: 'Page must not import upper layers (${dependency.type})',
-              disallow: ['app'],
-            },
-            {
-              from: ['pages'],
-              message: 'Page must not import other page',
-              disallow: [
-                [
-                  'pages',
-                  {
-                    page: '!${page}',
-                  },
-                ],
-              ],
+              target: './src/pages/**/*',
+              from: './src/app/**/*',
+              message: 'pages не может импортировать из app',
             },
           ],
         },

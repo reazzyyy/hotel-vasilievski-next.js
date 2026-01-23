@@ -1,9 +1,7 @@
-'use client';
-
 import styles from './AboutHotelSection.module.scss';
 import { Button } from '@shared/ui';
-import { AboutHotelSlider } from '@entities/aboutHotel/ui/AboutHotelSlider/AboutHotelSlider';
-import { ABOUT_HOTEL_SM } from '@entities/aboutHotel/ui/AboutHotelCard/type';
+import { ABOUT_HOTEL_SM } from '../model';
+import { Slider } from '@/shared/ui/slider';
 
 export function AboutHotelSection() {
   return (
@@ -11,7 +9,7 @@ export function AboutHotelSection() {
       <div className={`container ${styles['about-container']}`}>
         <h2 className={styles.title__mobile}>Об отеле</h2>
         <div className={styles['about-sliders']}>
-          <AboutHotelSlider cards={ABOUT_HOTEL_SM} />
+          <Slider images={ABOUT_HOTEL_SM} />
         </div>
 
         <div className={styles.wrapper}>
@@ -46,7 +44,7 @@ export function AboutHotelSection() {
             <hr></hr>
           </div>
 
-          <Button link={`/about`} className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
+          <Button link={'/about'} className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
             Узнать больше о комплексе
           </Button>
         </div>

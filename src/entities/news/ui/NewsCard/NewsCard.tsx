@@ -1,4 +1,4 @@
-import { NewsCardProps } from '@entities/news/model/types';
+import { NewsCardProps } from '@entities/news/model';
 import styles from './NewsCard.module.scss';
 import Image from 'next/image';
 

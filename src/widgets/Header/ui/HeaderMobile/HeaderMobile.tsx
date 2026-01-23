@@ -1,20 +1,20 @@
 'use client';
 
-import { useState, useRef, useLayoutEffect, useEffect } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
-import { NavItem } from '@/shared/ui/navItem/NavItem';
-import Button from '@/shared/ui/button/Button';
-// import { Input } from '@/shared/ui/input/Input';
+import { NavItem } from '@/shared/ui/navItem';
+import Button from '@/shared/ui/button';
+// import { Input } from '@/shared/ui/input';
 
-import Logo from '/public/logo.svg';
-import LogoWhite from '/public/logo-white.svg';
-import BurgerIcon from '/public/burger.svg';
-import CloseIcon from '/public/close-white.svg';
-import ArrowIcon from '/public/chevron-down-white.svg';
-import PhoneIcon from '/public/phone-icon.svg';
+import Logo from '/public/_static/logo.svg';
+import LogoWhite from '/public/_static/logo-white.svg';
+import BurgerIcon from '/public/_static/burger.svg';
+import CloseIcon from '/public/_static/close-white.svg';
+import ArrowIcon from '/public/_static/chevron-down-white.svg';
+import PhoneIcon from '/public/_static/phone-icon.svg';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 
@@ -37,14 +37,18 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
     return () => window.removeEventListener('resize', updateHeight);
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) {
-      setActiveDropdown(null);
-    }
-  }, [menuOpen]);
-
   const toggleDropdown = (text: string) => {
     setActiveDropdown((prev) => (prev === text ? null : text));
+  };
+
+  const toggleMenu = () => {
+    setMenuOpen((prev) => {
+      const newValue = !prev;
+      if (!newValue) {
+        setActiveDropdown(null);
+      }
+      return newValue;
+    });
   };
 
   if (!menu) return null;
@@ -54,7 +58,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
       <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
         <div className="container">
           <div className={styles.bar}>
-            <Button variant="icon-secondary" className={styles.burger} onClick={() => setMenuOpen((prev) => !prev)}>
+            <Button variant="icon-secondary" className={styles.burger} onClick={toggleMenu}>
               <Image
                 src={menuOpen ? CloseIcon : BurgerIcon}
                 alt={menuOpen ? 'Закрыть меню' : 'Меню'}
