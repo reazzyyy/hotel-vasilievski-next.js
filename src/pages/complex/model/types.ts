@@ -64,6 +64,7 @@ export const COMPLEX_CARD_DATA: ServiceCardProps[] = [
     id: '1',
     title: 'Ресторан',
     images: '/_static/complex/card-3.png',
+    href: '/complex/restaurant',
     topRightBadge: {
       icon: '/_static/complex/money.svg',
       text: 'Средний чек 1600₽',
@@ -73,6 +74,7 @@ export const COMPLEX_CARD_DATA: ServiceCardProps[] = [
     id: '2',
     title: 'Банкеты',
     images: '/_static/complex/card-2.png',
+    href: '/complex/weddings',
     topRightBadge: {
       icon: '/_static/complex/users-2.svg',
       text: 'Вместимость 150 человек',
@@ -82,6 +84,7 @@ export const COMPLEX_CARD_DATA: ServiceCardProps[] = [
     id: '3',
     title: 'Винный погреб',
     images: '/_static/complex/card-1.png',
+    href: '/complex/wine-cellar',
     topRightBadge: {
       icon: '/_static/complex/bottle.svg',
       text: 'Более 150 сортов вин',

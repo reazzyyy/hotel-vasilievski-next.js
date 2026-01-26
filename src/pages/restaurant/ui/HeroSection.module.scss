@@ -1,6 +1,12 @@
 @use '../../../shared/styles/mixins.scss' as *;
 
 .restaurant {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+
   &__title {
     @include bp(md) {
       text-align: start;
@@ -47,17 +53,17 @@
       color: var(--color-text-neutral-600);
     }
 
-     & p:first-of-type {
+    & p:first-of-type {
       font-family: var(--font-manrope);
       font-size: 20px;
       font-weight: 700;
       line-height: 150%;
       color: var(--color-text-neutral-600);
 
-      & > span {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--color-text-brend);
+      &>span {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-text-brend);
       }
 
     }

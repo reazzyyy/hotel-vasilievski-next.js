@@ -1,6 +1,12 @@
 @use "../../shared/styles/mixins.scss" as *;
 
 .faq {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+
   &__container {
     display: flex;
     flex-direction: column;

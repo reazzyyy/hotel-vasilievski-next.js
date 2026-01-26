@@ -21,6 +21,7 @@ export function ComplexCards() {
                 title={item.title}
                 images={item.images}
                 topRightBadge={item.topRightBadge}
+                href={item.href}
               />
             ))}
             <div className={styles['composition-more']}>

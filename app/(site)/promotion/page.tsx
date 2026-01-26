@@ -1,2 +1,2 @@
-import PromotionPage from '@pages/pormotion';
+import PromotionPage from '@pages/promotion';
 export default PromotionPage;

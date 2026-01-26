@@ -1,4 +1,13 @@
+@use "../../shared/styles/mixins.scss" as *;
+
 .promotion {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+
+
   &__container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
