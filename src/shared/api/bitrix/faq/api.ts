@@ -1,7 +1,7 @@
 import { bitrixRequest } from '@/shared/api';
-import { FAQItemResponseSchema, type FAQItemResponse, type FAQItem } from './schema';
+import { FAQItemResponseSchema, type FAQItemResponse, type FAQItemSchema } from './schema';
 
-export async function getFAQItems(): Promise<FAQItem[]> {
+export async function getFAQItems(): Promise<FAQItemSchema[]> {
   const data = await bitrixRequest<FAQItemResponse>({
     path: 'ozt1q2s403qu8s1w/mymenu.faq.list',
   });

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const FAQItemSchema = z.object({
+export const AccordionItemSchema = z.object({
   itemId: z.number(),
   title: z.string(),
   answer: z.string(),
@@ -8,9 +8,9 @@ export const FAQItemSchema = z.object({
 
 export const FAQItemResponseSchema = z.object({
   result: z.object({
-    items: z.array(FAQItemSchema),
+    items: z.array(AccordionItemSchema),
   }),
 });
-export type FAQItem = z.infer<typeof FAQItemSchema>;
-export type FAQItemPropsSchema = z.infer<typeof FAQItemSchema>;
+export type FAQItemSchema = z.infer<typeof AccordionItemSchema>;
+export type AccordionItem = z.infer<typeof AccordionItemSchema>;
 export type FAQItemResponse = z.infer<typeof FAQItemResponseSchema>;
