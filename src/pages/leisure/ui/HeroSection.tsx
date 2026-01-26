@@ -21,34 +21,36 @@ export function HeroSection() {
 
           <div className={styles.card}>
             <div className={styles['card__top']}>
-              <h3>Составляющие отдыха</h3>
-              <p>На территории отеля расположены</p>
-                <ul className={styles.list}>
-                    <li className={styles['list__item']}>
-                      <Image src={'/_static/leisure/volleyball.svg'} alt={'Иконка мяча'} width={36} height={36}></Image>
-                      <p className={styles['list__item_text']}>Внутренний корпоративный ивент (тимбилдинг), нацеленный на укрепление командного духа, корпоративной культуры и лояльности сотрудников</p>
-                    </li>
-                    <li className={styles['list__item']}>
-                      <Image src={'/_static/leisure/house.svg'} alt={'Иконка дома'} width={36} height={36}></Image>
-                      <p className={styles['list__item_text']}>срубовые дома различного класса</p>
-                    </li>
-                    <li className={styles['list__item']}>
-                      <Image src={'/_static/leisure/utensils-crossed.svg'} alt={'Иконка еды'} width={36} height={36}></Image>
-                      <p className={styles['list__item_text']}>ресторанный комплекс</p>
-                    </li>
-                    <li className={styles['list__item']}>
-                      <Image src={'/_static/leisure/fish.svg'} alt={'Иконка рыбы'} width={36} height={36}></Image>
-                      <p className={styles['list__item_text']}>благоустроенная зона для загара, а также с зоной рыбалки</p>
-                    </li>
-                    <li className={styles['list__item']}>
-                      <Image src={'/_static/leisure/square-parking.svg'} alt={'Иконка сотрудника'} width={36} height={36}></Image>
-                      <p className={styles['list__item_text']}>охраняемая автомобильная стоянка</p>
-                    </li>
-                </ul>
+                   <h3>Составляющие отдыха</h3>
+                <div className={styles['card__top_group']}>
+                    <p className={styles['card__top_description']}>На территории отеля расположены</p>
+                    <ul className={styles.list}>
+                        <li className={styles['list__item']}>
+                          <Image src={'/_static/leisure/volleyball.svg'} alt={'Иконка мяча'} width={36} height={36}></Image>
+                          <p className={styles['list__item_text']}>три спортивные площадки с профессиональным покрытием для игры в волейбол, баскетбол, футбол и большой теннис</p>
+                        </li>
+                        <li className={styles['list__item']}>
+                          <Image src={'/_static/leisure/house.svg'} alt={'Иконка дома'} width={36} height={36}></Image>
+                          <p className={styles['list__item_text']}>срубовые дома различного класса</p>
+                        </li>
+                        <li className={styles['list__item']}>
+                          <Image src={'/_static/leisure/utensils-crossed.svg'} alt={'Иконка еды'} width={36} height={36}></Image>
+                          <p className={styles['list__item_text']}>ресторанный комплекс</p>
+                        </li>
+                        <li className={styles['list__item']}>
+                          <Image src={'/_static/leisure/fish.svg'} alt={'Иконка рыбы'} width={36} height={36}></Image>
+                          <p className={styles['list__item_text']}>благоустроенная зона для загара, а также с зоной рыбалки</p>
+                        </li>
+                        <li className={styles['list__item']}>
+                          <Image src={'/_static/leisure/square-parking.svg'} alt={'Иконка сотрудника'} width={36} height={36}></Image>
+                          <p className={styles['list__item_text']}>охраняемая автомобильная стоянка</p>
+                        </li>
+                    </ul>
+                  </div>
             </div>
 
             <div className={styles['card__middle']}>
-              <p>На сегодня отель может предложить 50 номеров различной категории</p>
+              <p className={styles['card__middle_title']}>На сегодня отель может предложить 50 номеров различной категории</p>
                 <div className={styles.grid}>
                     <div>
                       <span>4</span>
@@ -63,7 +65,7 @@ export function HeroSection() {
                     <div>
                       <span>4</span>
                       <p>Номера I категории «Комфорт»</p>
-                      <p className='grid__subtext'>предназначены для людей с ограниченными возможностями</p>
+                      <small>предназначены для людей с ограниченными возможностями</small>
                     </div>
 
                     <div>
@@ -80,25 +82,28 @@ export function HeroSection() {
             </div>
 
             <div className={styles['card__bottom']}>
-              <p>Дополнительные услуги</p>
+              <p className={styles['card__bottom_title']}>Дополнительные услуги</p>
               <ul>
-                  <li className="card__list_item">Профессиональные праздники для топ-менеджмента</li>
-                  <li className="card__list_item">Дилерские и дистрибьюторские вечеринки</li>
-                  <li className="card__list_item">Для клиентов «VIP»</li>
-                  <li className="card__list_item">Юбилеи и праздничные даты</li>
-                  <li className="card__list_item">Дни рождения компании и новый год</li>
-                  <li className="card__list_item">Ежеквартальные вечера</li>
-                  <li className="card__list_item">Дни рождения руководства и сотрудников</li>
-                  <li className="card__list_item">Special (открытие нового офиса или представительства, участие в спонсорских программах, завершение отчетного года и т.п.)</li>
+                  <li className="card__list_item">Прокат летнего спортивного инвентаря</li>
+                  <li className="card__list_item">Большой крытый бассейн 200м2</li>
+                  <li className="card__list_item">Картинг-центр</li>
+                  <li className="card__list_item">SPA-центр с подводным душем-массажем и кедровой бочкой</li>
+                  <li className="card__list_item">Аренда мангала</li>
+                  <li className="card__list_item">Услуги прачечной</li>
+                  <li className="card__list_item">Прокат сигвея</li>
+                  <li className="card__list_item">Комплексное видеонаблюдение и охрана территории</li>
+                  <li className="card__list_item">Медпункт</li>
+                  <li className="card__list_item">В зимнее время прокат коньков, санок и лыж для отдыха на озере Махорино</li>
+                  <li className="card__list_item">Термальная зона: инфракрасная сауна, русско-финская, турецкая хаммам</li>
                 </ul>
             </div>
           </div>
 
           <div className={styles.card}>
             <h3>Цены</h3>
-            <p>Стоимость загородного отдыха в парк-отеле «Васильевский» приятно удивит любого посетителя. Несмотря на роскошь, благотворную чистоту и развитую инфраструктуру данного комплекса, позволить себе отдых тут может любой человек. Цена за номер в гостинице колеблется от <span className='red'>3000 рублей до 29 000 рублей</span> (в зависимости от категории номера и дня недели).
+            <p>Стоимость загородного отдыха в парк-отеле «Васильевский» приятно удивит любого посетителя. Несмотря на роскошь, благотворную чистоту и развитую инфраструктуру данного комплекса, позволить себе отдых тут может любой человек. Цена за номер в гостинице колеблется от <span className={styles['card__redtext']}>3000 рублей до 29 000 рублей</span> (в зависимости от категории номера и дня недели).
             </p>
-            <p>Забронировать номер в парк-отеле «Васильевский» можно по контактному номеру телефона, через <span className='blue'>web-ресурс</span> или с помощью туристического агентства. В данном заведении Вы всегда будете желанным гостем: отведаете вкусной пищи, сможете прекрасно отдохнуть и насладиться окружающей чарующей природой.</p>
+            <p>Забронировать номер в парк-отеле «Васильевский» можно по контактному номеру телефона, через <span className={styles['card__bluetext']}>web-ресурс</span> или с помощью туристического агентства. В данном заведении Вы всегда будете желанным гостем: отведаете вкусной пищи, сможете прекрасно отдохнуть и насладиться окружающей чарующей природой.</p>
           </div>
 
           </div>
