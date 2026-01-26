@@ -8,7 +8,7 @@ import {
 
 export async function getBitrixRooms(): Promise<BitrixRoomListResponse> {
   const data = await bitrixRequest<unknown>({
-    path: 'ozt1q2s403qu8s1w/mymenu.rooms.list/',
+    path: 'ozt1q2s403qu8s1w/mymenu.rooms.preview/',
   });
 
   // Парсим ответ API
