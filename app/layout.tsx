@@ -5,7 +5,7 @@ import './globals.scss';
 
 import { Header } from '@widgets/Header';
 import { Footer } from '@widgets/Footer';
-
+import { NavigationBottom } from '@widgets/HeaderBottomNavigation';
 import { manrope, alice } from '@/shared/styles/fonts';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   const yandexMapsApiKey = process.env.NEXT_PUBLIC_YANDEX_MAPS_API_KEY || '';
-  
+
   return (
     <html lang="ru" className={`${manrope.variable} ${alice.variable}`}>
       <body>
@@ -36,6 +36,9 @@ export default function RootLayout({
         <Header />
         <main>
           {children}
+
+          <NavigationBottom />
+
         </main>
         <Footer />
       </body>

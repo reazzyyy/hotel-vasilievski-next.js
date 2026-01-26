@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import '../globals.scss';
 
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation';
 import { Callback } from '@features/Callback';
 import { Map } from '@widgets/Map';
 
@@ -25,8 +24,6 @@ export default function SiteLayout({
         description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
         variant="textarea"
       />
-
-      <NavigationBottom />
 
       <Map />
     </>
