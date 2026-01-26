@@ -1,13 +1,13 @@
 import { bitrixRequest } from '@/shared/api';
-import { AccordionItemResponseSchema, type AccordionItemResponse, type AccordionItem } from './schema';
+import { FAQItemResponseSchema, type FAQItemResponse, type FAQItem } from './schema';
 
-export async function getAccordionItems(): Promise<AccordionItem[]> {
-  const data = await bitrixRequest<AccordionItemResponse>({
+export async function getFAQItems(): Promise<FAQItem[]> {
+  const data = await bitrixRequest<FAQItemResponse>({
     path: 'ozt1q2s403qu8s1w/mymenu.faq.list',
   });
-  const parsed = AccordionItemResponseSchema.safeParse(data);
+  const parsed = FAQItemResponseSchema.safeParse(data);
   if (!parsed.success) {
-    console.error('[getAccordionItems] Failed to parse response:', parsed.error);
+    console.error('[getFAQItems] Failed to parse response:', parsed.error);
     return [];
   }
   return parsed.data?.result?.items ?? [];
