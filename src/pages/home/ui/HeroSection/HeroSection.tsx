@@ -24,6 +24,8 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
             autoPlay
             muted
             loop
+            playsInline
+            webkit-playsinline
             className={styles.video}
             poster="/_static/hero-bg.webp"
           />
