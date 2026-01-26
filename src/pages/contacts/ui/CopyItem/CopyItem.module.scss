@@ -1,0 +1,39 @@
+@use "../../../../shared/styles/mixins" as *;
+
+.copy {
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 500;
+    color: var(--color-text-neutral-400);
+
+    @include bp(md) {
+      width: 100%;
+
+      &-location {
+        flex-direction: column;
+
+        & .copy {
+          &__icon {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+          }
+        }
+      }
+
+    }
+  }
+
+  &__icon {
+    cursor: pointer;
+
+    @include bp(md) {
+      padding: 10px;
+      border-radius: 16px;
+      background-color: #CFD2D2;
+    }
+  }
+}

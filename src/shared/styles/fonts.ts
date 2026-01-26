@@ -13,6 +13,11 @@ export const manrope = localFont({
       weight: '600',
       style: 'normal',
     },
+    {
+      path: '../../../public/fonts/Manrope-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
   ],
   variable: '--font-manrope',
   display: 'swap',

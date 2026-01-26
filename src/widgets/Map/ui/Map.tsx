@@ -7,8 +7,9 @@ import type { MapCenterType } from '../model';
 
 import { ContactInfo } from './ContactInfo';
 import styles from './Map.module.scss';
+import clsx from 'clsx';
 
-export function Map() {
+export function Map({ children }: { children?: React.ReactNode; }) {
   const [mapCenter, setMapCenter] = useState<MapCenterType>([49.290129, 53.140468]);
 
   // Обновление координат центра при изменении размера окна
@@ -141,26 +142,26 @@ export function Map() {
 
   if (error) {
     return (
-      <div className={styles.map}>
+      <div className={clsx(styles.map)}>
         <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>{error}</div>
-        <ContactInfo />
+        {children}
       </div>
     );
   }
 
   if (isLoading || !MapComponent) {
     return (
-      <div className={styles.map}>
+      <div className={clsx(styles.map)}>
         <div style={{ padding: '20px', textAlign: 'center' }}>Загрузка карты...</div>
-        <ContactInfo />
+        {children}
       </div>
     );
   }
 
   return (
-    <div className={styles.map}>
+    <div className={clsx(styles.map)}>
       <MapComponent />
-      <ContactInfo />
+      {children}
     </div>
   );
 }
