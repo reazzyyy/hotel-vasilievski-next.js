@@ -4,6 +4,7 @@ import '../globals.scss';
 
 import { Callback } from '@features/Callback';
 import { Map } from '@widgets/Map';
+import { ContactInfo } from '@widgets/Map/ui/ContactInfo';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -25,7 +26,9 @@ export default function SiteLayout({
         variant="textarea"
       />
 
-      <Map />
+      <Map>
+        <ContactInfo />
+      </Map>
     </>
   );
 }
