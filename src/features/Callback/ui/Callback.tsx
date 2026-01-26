@@ -143,7 +143,7 @@ export function Callback(props: CallbackProps) {
     setState({});
 
     try {
-      const response = await fetch(`${process.env.BITRIX_BASE_URL}local/ajax/add_form.php`, {
+      const response = await fetch('/local/ajax/add_form.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
