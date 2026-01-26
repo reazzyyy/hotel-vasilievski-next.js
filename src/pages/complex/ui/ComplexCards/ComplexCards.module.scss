@@ -17,7 +17,7 @@
     flex-wrap: wrap;
     gap: 20px;
 
-    & > div {
+    & > div, a {
       max-width: 415px;
       flex-grow: 1;
 
