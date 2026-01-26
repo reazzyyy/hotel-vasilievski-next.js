@@ -1,4 +1,3 @@
-import styles from './page.module.scss';
 import Image from 'next/image';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { getNewsItemById } from '@shared/api/bitrix/news';
@@ -18,7 +17,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <section className={styles.news}>
+      <section >
         <h1>{news?.title}</h1>
         <div className="container">
           <div className="content">
