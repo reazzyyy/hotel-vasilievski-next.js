@@ -1,7 +1,7 @@
 import type { ReactNode, HTMLAttributes } from 'react';
-import type { AccordionItemPropsSchema } from '@shared/api/bitrix/faq';
+import type { AccordionItem } from '@shared/api/bitrix/faq';
 
-export type AccordionItemProps = AccordionItemPropsSchema & HTMLAttributes<HTMLDivElement> & {
+export type AccordionItemProps = AccordionItem & HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode;
 };
 

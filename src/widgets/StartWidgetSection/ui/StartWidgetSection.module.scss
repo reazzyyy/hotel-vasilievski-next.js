@@ -2,13 +2,13 @@
   width: 100%;
   max-width: 995px;
   margin: 0 auto;
-
-  &__item{
-  position: relative;
-  z-index: 1;
-  margin-top: -36px;
   padding-top: 0;
   padding-bottom: 0;
+
+  &__item {
+    position: relative;
+    z-index: 1;
+    margin-top: -36px;
+
   }
 }
-
