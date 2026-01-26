@@ -1,12 +1,11 @@
 
-import { HeroSection } from './ui/HeroSection';
-import styles from './page.module.scss';
+import { RestSection } from './ui/RestSection';
 
 export function LeisurePage() {
   return (
     <>
 
-      <HeroSection/>
+      <RestSection/>
     </>
   );
 }

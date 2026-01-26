@@ -1,1 +1,1 @@
-export { HeroSection } from './HeroSection';
+export { RestSection } from './RestSection';
