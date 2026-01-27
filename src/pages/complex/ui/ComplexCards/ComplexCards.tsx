@@ -1,4 +1,4 @@
-import { ServiceCard, ServiceCardProps } from '@shared/ui';
+import { ServiceCard } from '@shared/ui';
 import { COMPLEX_CARD_DATA } from '@pages/complex/model';
 import styles from './ComplexCards.module.scss';
 import Button from '@shared/ui/button';
