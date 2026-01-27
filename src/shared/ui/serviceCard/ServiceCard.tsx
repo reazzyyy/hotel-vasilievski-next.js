@@ -26,7 +26,7 @@ export function ServiceCard(props: ServiceCardProps) {
       <div className={styles.services__caption}>
       <h3 className={styles['service-card-bottom']}>{props.title}</h3>
       <p className={styles.services__text}>{props.serviseText}</p>
-      {/* <p className={styles.services__text}>Парк-отель приглашает на скоростной картинг с полной экипировкой, инструктажем и безопасной трассой.</p> */}
+      {/* <p className={styles.services__text}>Прозрачная вода, очищенная безопасными методами, а также противоток, имитирующим прибой</p> */}
       <Button variant="tertiary">Узнать подробнее</Button>
       </div>
     </>

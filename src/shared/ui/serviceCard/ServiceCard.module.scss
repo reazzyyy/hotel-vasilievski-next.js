@@ -81,6 +81,7 @@
   &-bottom {
     z-index: 1;
     max-width: 100%;
+    min-height: 50px;
     margin: 0 auto;
     overflow: ellipsis;
     font-family: var(--font-alice);
@@ -111,7 +112,7 @@
   & .services__caption {
     position: absolute;
     left: 0;
-    bottom: -120px;      
+    bottom: -30px;      
     width: 100%;
     padding: 15px 25px;
     border-radius: 12px;
@@ -120,9 +121,10 @@
     gap: 10px;
     z-index: 2;
   
-    p {
+    & .services__text {
       color: var(--color-text-white);
       line-height: 140%;
+      max-height: 0;           
     }
   
     p,
@@ -141,14 +143,22 @@
       backdrop-filter: blur(28px);
     }
 
-    .services__caption {
+    & .services__caption {
       bottom: 0;
     }
 
-    .services__caption p, .services__caption button {
-      opacity: 1;
-      transform: translateY(0);
+    & .services__text {
+      max-height: 100%;
     }
+
+    .services__caption{
+      & .services__text,
+      & button {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    } 
 
     h3 {
       text-align: left;
