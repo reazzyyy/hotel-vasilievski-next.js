@@ -17,23 +17,26 @@
     flex-wrap: wrap;
     gap: 20px;
 
-    & > div, a {
-      max-width: 415px;
-      flex-grow: 1;
-
-      & > h3:not(.composition-more__title) {
-        margin: 0;
-        margin-right: auto;
-        font-size: 40px;
-      }
-
-      @include bp(xxlCustom) {
-        max-width: unset;
+    & .composition {
+      &__card {
+        max-width: 415px;
+        flex-grow: 1;
+  
+        & h3:not(.composition-more__title) {
+          margin: 0;
+          margin-right: auto;
+          font-size: 40px;
+        }
+  
+        @include bp(xxlCustom) {
+          max-width: unset;
+        }
       }
     }
   }
 
   &-more {
+    
     display: flex;
     padding: 32px;
     border-radius: 12px;
