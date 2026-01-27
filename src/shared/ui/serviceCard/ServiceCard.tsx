@@ -2,7 +2,11 @@ import styles from './ServiceCard.module.scss';
 import type { ServiceCardProps } from './model';
 import Image from 'next/image';
 import Link from 'next/link';
+
+import Button from '../button';
+
 import clsx from 'clsx';
+
 
 export function ServiceCard(props: ServiceCardProps) {
   const content = (
@@ -23,8 +27,12 @@ export function ServiceCard(props: ServiceCardProps) {
       </div>
 
       <Image className={styles['service-card-image']} src={'https://main.hotel-vasilevsky.ru' + props.images} alt={props.title} width={415} height={480} />
-
+      <div className={styles.services__caption}>
       <h3 className={styles['service-card-bottom']}>{props.title}</h3>
+      <p className={styles.services__text}>{props.serviseText}</p>
+      {/* <p className={styles.services__text}>Прозрачная вода, очищенная безопасными методами, а также противоток, имитирующим прибой</p> */}
+      <Button variant="tertiary">Узнать подробнее</Button>
+      </div>
     </>
   );
 

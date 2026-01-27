@@ -8,7 +8,11 @@ export interface ServiceCardProps {
   title: string;
   images: string;
   href?: string;
+
+  serviseText?: string;
+
   className?: string;
+
   topLeftBadge?: ServiceCardBadge;
   topRightBadge?: ServiceCardBadge;
 }
