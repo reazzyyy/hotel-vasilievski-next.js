@@ -8,46 +8,46 @@ export function RestSection() {
     <section className={styles.rest}>
       <div className="container">
         <h1 className={`title ${styles['rest__title']}`}>Досуг</h1>
-        <div className={styles.content}>
-        <div className={styles['content__wrapper']}>
-          <div className={styles.card}>
+        <div className={styles['rest__content']}>
+        <div className={styles['rest__wrapper']}>
+          <div className={styles['rest-card']}>
                 <h3>Загородный отдых в парк-отеле «Васильевский».</h3>
                 <p>Прекрасным местом для комфортабельного загородного отдыха по праву можно назвать парк-отель «Васильевский». Данный загородный комплекс раскинулся на площади в 30 Га в северо-западной части Безенчукского района Самарской области неподалеку от роскошного озера Махорино.
                 </p>
                 <p>Здесь можно отдохнуть с компанией друзей, с близкими людьми, отметить день рожденье или юбилей, сыграть свадьбу или просто провести бизнес-встречу. Каждый гость, пребывая в парке-отеле «Васильевский» будет себя чувствовать комфортно и уютно.</p>
               </div>
-            <div className={styles.card}>
+            <div className={styles['rest-card']}>
               <h3>Составляющие отдыха</h3>
-              <div className={styles['card__wrapper']}>
+              <div className={styles['rest-card__wrapper']}>
 
-                <p className={styles['card__subtitle']}>На территории отеля расположены</p>
-                <ul className={styles['card__list']}>
-                    <li className={styles['card__list_item']}>
+                <p className={styles['rest-card__subtitle']}>На территории отеля расположены</p>
+                <ul className={styles['rest-card__list']}>
+                    <li className={styles['rest-card__item']}>
                       <Image src={'/_static/leisure/volleyball.svg'} alt={'Иконка мяча'} width={36} height={36}></Image>
-                      <p className={styles['card__list_text']}>три спортивные площадки с профессиональным покрытием для игры в волейбол, баскетбол, футбол и большой теннис</p>
+                      <p className={styles['rest-card__text']}>три спортивные площадки с профессиональным покрытием для игры в волейбол, баскетбол, футбол и большой теннис</p>
                     </li>
-                    <li className={styles['card__list_item']}>
+                    <li className={styles['rest-card__item']}>
                       <Image src={'/_static/leisure/house.svg'} alt={'Иконка дома'} width={36} height={36}></Image>
-                      <p className={styles['card__list_text']}>срубовые дома различного класса</p>
+                      <p className={styles['rest-card__text']}>срубовые дома различного класса</p>
                     </li>
-                    <li className={styles['card__list_item']}>
+                    <li className={styles['rest-card__item']}>
                       <Image src={'/_static/leisure/utensils-crossed.svg'} alt={'Иконка еды'} width={36} height={36}></Image>
-                      <p className={styles['card__list_text']}>ресторанный комплекс</p>
+                      <p className={styles['rest-card__text']}>ресторанный комплекс</p>
                     </li>
-                    <li className={styles['card__list_item']}>
+                    <li className={styles['rest-card__item']}>
                       <Image src={'/_static/leisure/fish.svg'} alt={'Иконка рыбы'} width={36} height={36}></Image>
-                      <p className={styles['card__list_text']}>благоустроенная зона для загара, а также с зоной рыбалки</p>
+                      <p className={styles['rest-card__text']}>благоустроенная зона для загара, а также с зоной рыбалки</p>
                     </li>
-                    <li className={styles['card__list_item']}>
+                    <li className={styles['rest-card__item']}>
                       <Image src={'/_static/leisure/square-parking.svg'} alt={'Иконка сотрудника'} width={36} height={36}></Image>
-                      <p className={styles['card__list_text']}>охраняемая автомобильная стоянка</p>
+                      <p className={styles['rest-card__text']}>охраняемая автомобильная стоянка</p>
                     </li>
                 </ul>
 
               </div>
-              <div className={styles['card__wrapper']}>
-                  <p className={styles['card__subtitle']}>На сегодня отель может предложить 50 номеров различной категории</p>
-                  <div className={styles.grid}>
+              <div className={styles['rest-card__wrapper']}>
+                  <p className={styles['rest-card__subtitle']}>На сегодня отель может предложить 50 номеров различной категории</p>
+                  <div className={styles['rest-card__wrapper_grid']}>
                       <div>
                         <span>4</span>
                         <p>номера категории «Сюит»</p>
@@ -75,26 +75,26 @@ export function RestSection() {
                       </div>
                   </div>
                 </div>
-                <div className={styles['card__wrapper']}>
-                <p className={styles['card__subtitle']}>Дополнительные услуги</p>
-                  <ul className={styles['card__advantages']}>
-                      <li className={styles['card__advantages_item']}>Прокат летнего спортивного инвентаря</li>
-                      <li className={styles['card__advantages_item']}>Большой крытый бассейн 200м2</li>
-                      <li className={styles['card__advantages_item']}>Картинг-центр</li>
-                      <li className={styles['card__advantages_item']}>SPA-центр с подводным душем-массажем и кедровой бочкой</li>
-                      <li className={styles['card__advantages_item']}>Аренда мангала</li>
-                      <li className={styles['card__advantages_item']}>Услуги прачечной</li>
-                      <li className={styles['card__advantages_item']}>Прокат сигвея</li>
-                      <li className={styles['card__advantages_item']}>Комплексное видеонаблюдение и охрана территории</li>
-                      <li className={styles['card__advantages_item']}>Медпункт</li>
-                      <li className={styles['card__advantages_item']}>В зимнее время прокат коньков, санок и лыж для отдыха на озере Махорино</li>
-                      <li className={styles['card__advantages_item']}>Термальная зона: инфракрасная сауна, русско-финская, турецкая хаммам</li>
+              <div className={styles['rest-card__wrapper']}>
+                <p className={styles['rest-card__subtitle']}>Дополнительные услуги</p>
+                  <ul className={styles['rest-card__list_advantages']}>
+                      <li className={styles['rest-card__item']}>Прокат летнего спортивного инвентаря</li>
+                      <li className={styles['rest-card__item']}>Большой крытый бассейн 200м2</li>
+                      <li className={styles['rest-card__item']}>Картинг-центр</li>
+                      <li className={styles['rest-card__item']}>SPA-центр с подводным душем-массажем и кедровой бочкой</li>
+                      <li className={styles['rest-card__item']}>Аренда мангала</li>
+                      <li className={styles['rest-card__item']}>Услуги прачечной</li>
+                      <li className={styles['rest-card__item']}>Прокат сигвея</li>
+                      <li className={styles['rest-card__item']}>Комплексное видеонаблюдение и охрана территории</li>
+                      <li className={styles['rest-card__item']}>Медпункт</li>
+                      <li className={styles['rest-card__item']}>В зимнее время прокат коньков, санок и лыж для отдыха на озере Махорино</li>
+                      <li className={styles['rest-card__item']}>Термальная зона: инфракрасная сауна, русско-финская, турецкая хаммам</li>
                     </ul>
                 </div>
               </div>
 
 
-            <div className={styles.card}>
+            <div className={styles['rest-card']}>
               <h3>Цены</h3>
               <p>Стоимость загородного отдыха в парк-отеле «Васильевский» приятно удивит любого посетителя. Несмотря на роскошь, благотворную чистоту и развитую инфраструктуру данного комплекса, позволить себе отдых тут может любой человек. Цена за номер в гостинице колеблется от <span className={styles['card__price']}>3000 рублей до 29 000 рублей</span> (в зависимости от категории номера и дня недели).
               </p>
@@ -102,7 +102,7 @@ export function RestSection() {
             </div>
           </div>
 
-          <div className={styles.gallery}>
+          <div className={styles['rest__gallery']}>
             <Slider images={LEISURE_IMAGES_DATA}/>
           </div>
       
