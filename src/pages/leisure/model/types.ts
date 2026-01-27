@@ -4,6 +4,7 @@ export type LeisureProps = {
   alt?: string;
 };
 
+
 export const LEISURE_IMAGES_DATA: LeisureProps[] = [
   {
     id: '1',

@@ -1,31 +1,6 @@
-export interface ServiceOption {
-  id: string;
-  label: string;        // "Детский"
-  price: number;
-}
+import type { TableProps } from './schema';
 
-export interface ServiceGroup {
-  id: string;
-  title: string;        // "Картинг"
-  options: ServiceOption[];
-}
-
-export interface TableColumn {
-  key: string;
-  title: string;
-  align?: 'left' | 'center' | 'right';
-}
-
-export interface TableConfig<T> {
-  columns: TableColumn[];
-  data: T;
-}
-
-export interface TableProps {
-  config: TableConfig<ServiceGroup[]>;
-}
-
-export const additionalServices: TableConfig<ServiceGroup[]> = {
+export const additionalServices: TableProps = {
   columns: [
     { key: 'service', title: 'Услуга' },
     { key: 'details', title: 'Кол-во' },
