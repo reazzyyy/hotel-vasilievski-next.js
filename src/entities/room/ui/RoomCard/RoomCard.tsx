@@ -2,22 +2,22 @@ import Image from 'next/image';
 import styles from './RoomCard.module.scss';
 import Button from '@shared/ui/button';
 import { RoomSlider } from '../RoomSlider';
-import type { RoomCardProps } from '../../model';
+import type { Room } from '@shared/api/bitrix/rooms';
 import { memo } from 'react';
 
-export const RoomCard = memo(function RoomCard(props: RoomCardProps) {
+export const RoomCard = memo(function RoomCard(props: Room & { isTouchDevice?: boolean; isMobile?: boolean; }) {
   return (
     <div className={styles.room}>
-      <RoomSlider images={props.images} id={props.id} isTouchDevice={props.isTouchDevice} />
+      <RoomSlider images={props.image} id={props.id} isTouchDevice={props.isTouchDevice} />
       <div className={styles['description-container']}>
-        <h3>{props.title}</h3>
+        <h3>{props.name}</h3>
         <p>{props.description}</p>
 
         <div className={styles.characteristics}>
-          {props.characteristics.map((characteristic, index) => (
+          {props.characteristics?.map((char, index) => (
             <div key={index} className={styles.characteristic}>
-              <Image src={characteristic.icon} alt={characteristic.title} width={20} height={20} />
-              <span className={styles['characteristic-title']}>{characteristic.title}</span>
+              <Image src={char.icon} alt={char.title} width={20} height={20} />
+              <span className={styles['characteristic-title']}>{char.title}</span>
             </div>
           ))}
         </div>
@@ -27,11 +27,11 @@ export const RoomCard = memo(function RoomCard(props: RoomCardProps) {
               <Button link={`/rent/${props.id}`} variant="secondary">
                 Забронировать
               </Button>
-              <p className={styles.price}>{props.price}</p>
+              <p className={styles.price}>{`от ${props.price}₽`}</p>
             </>
           ) : (
             <Button className={styles['price-button']} link={`/rent/${props.id}`} variant="secondary">
-              Забронировать <p className={styles.price}>{props.price}</p>
+              Забронировать <p className={styles.price}>{`от ${props.price}₽`}</p>
             </Button>
           )}
         </div>

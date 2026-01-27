@@ -1,13 +1,21 @@
-import { getBitrixRooms } from '@/shared/api/bitrix';
-import { mapBitrixRoomsToCards } from '@entities/room/lib';
+import { getRooms } from '@/shared/api/bitrix/rooms';
 import { RoomsSection } from './RoomsSection';
 import { ROOM_CARDS_SM } from '@entities/room/model';
+import { cookies } from 'next/headers';
+
+export async function getIsTouchDevice() {
+  const cookieStore = await cookies();
+  const isTouchDevice = cookieStore.get('isTouchDevice');
+  return isTouchDevice ? isTouchDevice.value === 'true' : false;
+}
 
 export async function RoomsSectionServer() {
-  const bitrixRooms = await getBitrixRooms();
+  const isTouchDevice = (await cookies()).get('isMobile')?.value === 'true';
+  const ROOMS = await getRooms();
 
   // Если данные из API есть — используем их, иначе fallback на моковые данные
-  const rooms = bitrixRooms.length > 0 ? mapBitrixRoomsToCards(bitrixRooms) : ROOM_CARDS_SM;
+  // const ROOMS_DATA = ROOMS.length > 0 ? ROOMS : ROOM_CARDS_SM;
 
-  return <RoomsSection rooms={rooms} />;
+
+  return <RoomsSection rooms={ROOMS} isTouchDevice={isTouchDevice} />;
 }

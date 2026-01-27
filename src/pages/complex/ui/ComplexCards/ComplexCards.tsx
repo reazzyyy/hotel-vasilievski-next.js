@@ -1,4 +1,4 @@
-import { ServiceCard, ServiceCardProps } from '@shared/ui';
+import { ServiceCard } from '@shared/ui';
 import { COMPLEX_CARD_DATA } from '@pages/complex/model';
 import styles from './ComplexCards.module.scss';
 import Button from '@shared/ui/button';
@@ -22,9 +22,10 @@ export function ComplexCards() {
                 images={item.images}
                 topRightBadge={item.topRightBadge}
                 href={item.href}
+                className={styles['composition__card']}
               />
             ))}
-            <div className={styles['composition-more']}>
+            <div className={`${styles['composition-more']} ${styles['composition__card']}`}>
               <h3 className={styles['composition-more__title']}>
                 А еще у нас можно праздновать <span>свадьбы и мероприятия!</span>
               </h3>

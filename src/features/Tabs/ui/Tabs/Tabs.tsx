@@ -39,7 +39,7 @@ export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
       <ul className={clsx(styles['tabs'], variant && styles[`tabs--${variant}`])}>
         {tabs.map((tab) => (
           <li
-            key={tab.id}
+            key={tab.title}
             className={clsx(styles['tabs__tab'], activeTab === tab.title && styles['tabs__tab_active'])}
             onClick={() => onTabChange(tab.title)}
           >
@@ -72,7 +72,7 @@ export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
           <ul className={styles['tabs-dropdown__list']}>
             {tabs.map((tab) => (
               <li
-                key={tab.id}
+                key={tab.title}
                 className={clsx(
                   styles['tabs-dropdown__item'],
                   activeTab === tab.title && styles['tabs-dropdown__item_active'],

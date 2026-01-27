@@ -2,7 +2,11 @@ import styles from './ServiceCard.module.scss';
 import type { ServiceCardProps } from './model';
 import Image from 'next/image';
 import Link from 'next/link';
+
 import Button from '../button';
+
+import clsx from 'clsx';
+
 
 export function ServiceCard(props: ServiceCardProps) {
   const content = (
@@ -34,11 +38,12 @@ export function ServiceCard(props: ServiceCardProps) {
 
   if (props.href) {
     return (
-      <Link href={props.href} className={styles['service-card']}>
+      
+      <Link href={props.href} className={clsx(styles['service-card'], props.className && props.className)}>
         {content}
       </Link>
     );
   }
 
-  return <div className={styles['service-card']}>{content}</div>;
+  return <div className={clsx(styles['service-card'], props.className && props.className)}>{content}</div>;
 }
