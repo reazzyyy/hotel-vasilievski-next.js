@@ -1,14 +1,10 @@
-export { getBitrixRooms, getBitrixRoomById, getBitrixRoomByCode } from './api';
+export { getRooms, getRoomById } from './api';
 export {
-  bitrixRoomSchema,
-  bitrixRoomListSchema,
-  bitrixRoomRawSchema,
-  bitrixRoomApiResponseSchema,
-  transformBitrixRoom,
-  transformBitrixRooms,
-  type BitrixRoom,
-  type BitrixRoomRaw,
-  type BitrixRoomApiResponse,
-  type BitrixRoomListResponse,
+  RoomSchema,
+  RoomListSchema,
+  RoomResponseSchema,
+  type Room,
+  type RoomList,
+  type RoomResponse,
 } from './schema';
 
