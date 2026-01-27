@@ -1,42 +1,44 @@
 @use '../../../shared/styles/mixins.scss' as *;
 
-.content {
-  position: relative;
-  display: flex;
-  gap: 40px;
+.rest {
+  &__content {
+    position: relative;
+    display: flex;
+    gap: 40px;
 
-  @include bp(xxxlCustom) {
-    flex-direction: column;
-    align-items: center;
-  }
+    @include bp(xxxlCustom) {
+      flex-direction: column;
+      align-items: center;
+    }
 
-  @include bp(lg) {
-    align-items: unset;
+    @include bp(lg) {
+      align-items: unset;
+    }
   }
 
   &__wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__gallery {
+    position: sticky;
+    top: 60px;
+    height: fit-content;
+
+    @include bp(xxxlCustom) {
+      position: relative;
+      top: 0;
+      height: unset;
+      order: -1;
+    }
   }
 }
 
-.gallery {
-  position: sticky;
-  top: 60px;
-  height: fit-content;
-
-  @include bp(xxxlCustom) {
-    position: relative;
-    top: 0;
-    height: unset;
-    order: -1;
-  }
-}
 
 
-
-.card {
+.rest-card {
   display: flex;
   max-width: 850px;
   padding: 40px;
@@ -54,7 +56,7 @@
       padding: 24px;
     }
   }
-  
+
   @include bp (md) {
     padding: 20px;
   }
@@ -65,27 +67,32 @@
   }
 
   &__list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-      &_item {
-        display: flex;
-        padding: 12px;
-        border: 1px solid #CFD2D2;
-        border-radius: 8px;
-        align-items: center;
-        gap: 12px;
+  &__item {
+    display: flex;
+    padding: 12px;
+    border: 1px solid #CFD2D2;
+    border-radius: 8px;
+    align-items: center;
+    gap: 12px;
 
-        &:nth-child(1) {
-          align-items: unset;
-        }
-
-        @include bp(md) {
-          flex-direction: column;
-          align-items: unset;
-        }
+    &:nth-child(1) {
+      align-items: unset;
     }
+
+    @include bp(md) {
+      flex-direction: column;
+      align-items: unset;
+    }
+  }
+
+  &__text {
+    line-height: 140%;
+    color: var(--color-text-neutral-600);
   }
 
   &:nth-child(2) {
@@ -101,95 +108,79 @@
 
   }
 
-  &__advantages {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+  &__list_advantages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 
-      &_item {
-        position: relative;
-        display: inline-block;
-        padding: 12px 28px 12px 48px;
-        border: 1px solid #CFD2D2;
-        border-radius: 48px;
-        font-size: 17px;
-        line-height: 150%;
-  
-        &::before {
-          position: absolute;
-          top: 40%;
-          left: 28px;
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background-color: #7B2D35;
-          content: '';
+    .rest-card__item {
+      position: relative;
+      display: inline-block;
+      padding: 12px 28px 12px 48px;
+      border: 1px solid #CFD2D2;
+      border-radius: 48px;
+      font-size: 17px;
+      line-height: 150%;
+
+      &::before {
+        position: absolute;
+        top: 40%;
+        left: 28px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #7B2D35;
+        content: '';
+      }
+
+      @include bp(md) {
+        &:nth-of-type(9) {
+          order: 1;
         }
 
-        @include bp(md) {
-          &:nth-of-type(9) {
-            order: 1;
-          }
-
-          &:nth-of-type(7) {
-            order: 2;
-          }
-
-          &:nth-of-type(3) {
-            order: 3;
-          }
-
-          &:nth-of-type(5) {
-            order: 4;
-          }
-
-          &:nth-of-type(6) {
-            order: 5;
-          }
-
-          &:nth-of-type(2) {
-            order: 6;
-          }
-
-          &:nth-of-type(1) {
-            order: 7;
-          }
-
-          &:nth-of-type(4) {
-            order: 8;
-          }
-
-          &:nth-of-type(8) {
-            order: 9;
-          }
-
-          &:nth-of-type(10) {
-            order: 10;
-          }
-
-          &:nth-of-type(11) {
-            order: 11;
-          }
+        &:nth-of-type(7) {
+          order: 2;
         }
+
+        &:nth-of-type(3) {
+          order: 3;
+        }
+
+        &:nth-of-type(5) {
+          order: 4;
+        }
+
+        &:nth-of-type(6) {
+          order: 5;
+        }
+
+        &:nth-of-type(2) {
+          order: 6;
+        }
+
+        &:nth-of-type(1) {
+          order: 7;
+        }
+
+        &:nth-of-type(4) {
+          order: 8;
+        }
+
+        &:nth-of-type(8) {
+          order: 9;
+        }
+
+        &:nth-of-type(10) {
+          order: 10;
+        }
+
+        &:nth-of-type(11) {
+          order: 11;
+        }
+      }
     }
 
-    
-  }
 
-  &__price {
-      font-family: var(--font-manrope);
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 150%;
-      color: var(--color-text-brend);
-  }
-
-  &__link {
-      font-family: var(--font-manrope);
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 150%;
-      color: var(--color-text-link);
   }
 
   &__subtitle {
@@ -201,7 +192,7 @@
     color: var(--color-text-neutral-600);
   }
 
-  .grid {
+  &__wrapper_grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(auto, 1fr));
     grid-template-rows: repeat(2, 1fr);
@@ -277,14 +268,15 @@
   }
 
   & small {
-        font-family: var(--font-manrope);
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 140%;
-        color: var(--color-text-neutral-600);
-      }
+    font-family: var(--font-manrope);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 140%;
+    color: var(--color-text-neutral-600);
+  }
 
-  &:first-child, &:last-child {
+  &:first-child,
+  &:last-child {
     gap: 20px;
 
     @include bp(md) {
@@ -293,4 +285,20 @@
   }
 }
 
+.card {
+  &__price {
+    font-family: var(--font-manrope);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 150%;
+    color: var(--color-text-brend);
+  }
 
+  &__link {
+    font-family: var(--font-manrope);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 150%;
+    color: var(--color-text-link);
+  }
+}
