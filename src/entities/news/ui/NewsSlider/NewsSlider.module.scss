@@ -3,6 +3,18 @@
 .news-slider {
   position: relative;
 
+  :global(.swiper) {
+    height: auto;
+  }
+
+  :global(.swiper-wrapper) {
+    align-items: stretch;
+  }
+
+  :global(.swiper-slide) {
+    height: auto;
+    display: flex;
+  }
 }
 
 .controls {

@@ -26,6 +26,7 @@ export function NewsSlider({ cards }: NewsSliderProps) {
       </div>
 
       <Swiper
+        autoHeight={false}
         slidesPerView={1.2}
         spaceBetween={8}
         onSwiper={(swiper) => {
@@ -53,7 +54,7 @@ export function NewsSlider({ cards }: NewsSliderProps) {
         }}
       >
         {cards.map((card) => (
-          <SwiperSlide key={card.id}>
+          <SwiperSlide className={styles['news-slide']} key={card.id}>
             <InfoCard
               id={card.id}
               images={card.images}
