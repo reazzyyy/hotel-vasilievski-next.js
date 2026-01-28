@@ -4,12 +4,11 @@ import { Accordion } from '@shared/ui/accordion';
 import { getFAQItems } from '@shared/api/bitrix/faq';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Ответы на вопросы',
-  href: '/faq',
-}];
-
 export default async function FaqPage() {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Ответы на вопросы',
+    href: '/faq',
+  }];
   const FAQ_DATA = await getFAQItems();
   return (
     <>

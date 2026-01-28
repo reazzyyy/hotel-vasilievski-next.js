@@ -4,12 +4,11 @@ import { HERO_DATA } from './model';
 import { ComplexCards } from './ui/ComplexCards/ComplexCards';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Ресторанный комплекс',
-  href: '/complex',
-}];
-
 export default function ComplexPage() {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Ресторанный комплекс',
+    href: '/complex',
+  }];
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />

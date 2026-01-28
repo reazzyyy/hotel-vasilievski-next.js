@@ -6,14 +6,11 @@ import { Pagination } from '@features/Pagination';
 import { cookies } from 'next/headers';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Новости',
-  href: '/news',
-}];
-
-
-
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ page?: string; }>; }) {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Новости',
+    href: '/news',
+  }];
 
   const { page: pageParam } = await searchParams;
   const isMobile = (await cookies()).get('isMobile')?.value === 'true';

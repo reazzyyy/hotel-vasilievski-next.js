@@ -5,14 +5,12 @@ import { Map } from '@widgets/Map';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { CopyItem } from './ui/CopyItem/CopyItem';
 import { cookies } from 'next/headers';
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Контакты',
-  href: '/contacts',
-}];
-
-
 
 export default async function ContactsPage() {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Контакты',
+    href: '/contacts',
+  }];
   const isMobile = (await cookies()).get('isMobile')?.value === 'true';
 
   return (

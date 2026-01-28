@@ -2,18 +2,17 @@ import Image from 'next/image';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { getNewsItemById } from '@shared/api/bitrix/news';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Новости',
-  href: '/news',
-}];
-
 export default async function NewsDetailPage({ params }: { params: Promise<{ id: string; }>; }) {
   const { id } = await params;
   const news = await getNewsItemById(id);
-  breadcrumbs.push({
+
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Новости',
+    href: '/news',
+  }, {
     label: news?.title || '',
     href: `/news/${id}`,
-  });
+  }];
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />

@@ -7,12 +7,11 @@ import { HERO } from './model';
 import { BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { Breadcrumbs } from '@shared/ui/Breadcrumbs';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'О нас',
-  href: '/about',
-}];
-
 export default function AboutPage() {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'О нас',
+    href: '/about',
+  }];
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />

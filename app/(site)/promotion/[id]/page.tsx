@@ -4,19 +4,17 @@ import { getPromotionById } from '@shared/api/bitrix/promotion';
 import { Button } from '@shared/ui';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Акции',
-  href: '/promotion',
-}];
-
 export default async function PromotionDetailPage({ params }: { params: Promise<{ id: string; }>; }) {
   const { id } = await params;
   const promotion = await getPromotionById(id);
 
-  breadcrumbs.push({
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Акции',
+    href: '/promotion',
+  }, {
     label: promotion?.title || '',
     href: `/promotion/${id}`,
-  });
+  }];
 
   return (
     <>

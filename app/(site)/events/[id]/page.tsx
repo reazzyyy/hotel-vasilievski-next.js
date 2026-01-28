@@ -2,24 +2,21 @@ import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { getEventById } from '@shared/api/bitrix/events';
 import Image from 'next/image';
 
-
-const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-  label: 'Об отеле',
-  href: '/about',
-}, {
-  label: 'События',
-  href: '/events',
-}];
-
 export default async function EventPage({ params }: { params: Promise<{ id: string; }>; }) {
   const { id } = await params;
 
   const event = await getEventById(id);
 
-  breadcrumbs.push({
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
+    label: 'Об отеле',
+    href: '/about',
+  }, {
+    label: 'События',
+    href: '/events',
+  }, {
     label: event?.title ?? '',
     href: `/events/${id}`,
-  });
+  }];
   return (<>
     <Breadcrumbs items={breadcrumbs} />
     <h1 className="title">{event?.title}</h1>
