@@ -38,19 +38,19 @@ export async function Table(props: TableProps) {
         </table>
       </div>
 
-      <div className={styles['table-mobile']}>
+      <div className={styles['table_mobile']}>
       <h3>Дополнительные услуги</h3>
     
       {data.map(card => (
-        <div key={card.id} className={styles['table-mobile__card']}>
+        <div key={card.id} className={styles['table__card']}>
           <h4>{card.title}</h4>
     
           {card.options.map(option => (
-            <div key={option.id} className={styles['table-mobile__row']}>
-              <p className={styles['table-mobile__price']}>
+            <div key={option.id} className={styles['table__row']}>
+              <p className={styles['table__price']}>
                 {option.price} ₽
               </p>
-              <p className={styles['table-mobile__label']}>
+              <p className={styles['table__label']}>
                 {option.label}
               </p>
             </div>
