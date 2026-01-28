@@ -16,4 +16,5 @@ export type { ServiceCardProps, ServiceCardBadge } from './serviceCard';
 export { FAQ_DATA } from './accordion';
 export type { SliderProps } from './slider';
 export type { TableProps } from './table';
+export { TableSchema } from './table';
 
