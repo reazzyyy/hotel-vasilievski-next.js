@@ -2,6 +2,12 @@
 
 .spa {
   padding-top: 24px;
+  
+  &__title {
+    @include bp(md) {
+      text-align: start;
+    }
+  }
 
   &__wrapper {
     display: grid;
