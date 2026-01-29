@@ -19,6 +19,7 @@ export const TableColumnSchema = z.object({
 });
 
 export const TableSchema = z.object({
+  header: z.string().optional(),
   columns: z.array(TableColumnSchema),
   data: z.array(ServiceGroupSchema),
 });

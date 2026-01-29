@@ -1,17 +1,33 @@
+import Button from '../button';
 import styles from './Accordion.module.scss';
 import type { AccordionItemProps } from './model';
 
 export function Accordion(props: AccordionItemProps) {
+  const { variant = 'default' } = props;
   return (
-    <div className={styles.accordion}>
+    <div
+    className={`${styles.accordion} ${
+      variant === 'price-list' ? styles['accordion--price-list'] : ''
+    }`}> 
       <div className={styles.item}>
         <label className={styles.header}>
           <input type="checkbox" className={styles.input} aria-hidden="false" />
-          <span className={styles.title}>{props.title}</span>
-
+          <span className={styles.title}>{props.title}{props.text && <span className={styles.title__subtitle}>{props.text}</span>}</span>
           <div className={`${styles.content__mobile} ${styles.contentWrapper}`}>
             <div className={`${styles.content}`}>{props.children}</div>
           </div>
+
+          {variant === 'price-list' && (
+            <Button
+              variant="primary"
+              className={styles.button}
+              link={props.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Скачать прайс
+            </Button>
+          )}
 
           <span className={styles.icon}>
             <svg
@@ -33,6 +49,7 @@ export function Accordion(props: AccordionItemProps) {
           <div className={styles.content}>{props.children}</div>
         </div>
       </div>
+
     </div>
   );
 }

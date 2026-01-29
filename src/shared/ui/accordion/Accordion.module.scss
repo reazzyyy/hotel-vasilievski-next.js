@@ -5,6 +5,18 @@
   border-radius: 8px;
   overflow: hidden;
   background-color: var(--color-background);
+
+  &--price-list {
+    & .content {
+      max-width: none;
+    }
+  }
+}
+
+.button {
+  @include bp(md) {
+    min-width: 100%;
+  }
 }
 
 .item {
@@ -52,6 +64,8 @@
     flex-direction: column;
     gap: 16px;
   }
+
+
 }
 
 .title {
@@ -60,6 +74,12 @@
   font-size: 32px;
   font-weight: 400;
   color: var(--color-text-primary);
+
+  > span {
+    display: flex;
+    margin-top: 12px;
+    color: var(--color-text-neutral-600);
+  }
 }
 
 .icon {

@@ -3,12 +3,12 @@ import type { TableProps } from './model';
 
 
 export async function Table(props: TableProps) {
-  const { columns, data } = props;
+  const { columns, data, header } = props;
 
   return (
     <>
       <div className={styles.table}>
-        <h3>Дополнительные услуги</h3>
+        {header && <h3>{header}</h3>}
 
         <table className={styles['table__content']}>
           <thead>
@@ -39,7 +39,7 @@ export async function Table(props: TableProps) {
       </div>
 
       <div className={styles['table_mobile']}>
-      <h3>Дополнительные услуги</h3>
+      {header && <h3>{header}</h3>}
     
       {data.map(card => (
         <div key={card.id} className={styles['table__card']}>
