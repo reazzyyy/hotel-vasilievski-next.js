@@ -3,7 +3,7 @@ import type { AccordionItem } from '@shared/api/bitrix/faq';
 
 export type AccordionItemProps = AccordionItem & HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode;
-  variant?: 'default' | 'price-list';
+  variant?: 'price-list';
 };
 
 export const FAQ_DATA: AccordionItemProps[] = [
