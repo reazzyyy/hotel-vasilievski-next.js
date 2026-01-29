@@ -8,7 +8,7 @@ import { memo } from 'react';
 export const RoomCard = memo(function RoomCard(props: Room & { isTouchDevice?: boolean; isMobile?: boolean; }) {
   return (
     <div className={styles.room}>
-      <RoomSlider images={props.image} id={props.id} isTouchDevice={props.isTouchDevice} />
+      <RoomSlider images={props.images} id={props.booking_id} isTouchDevice={props.isTouchDevice} />
       <div className={styles['description-container']}>
         <h3>{props.name}</h3>
         <p>{props.description}</p>
@@ -24,13 +24,13 @@ export const RoomCard = memo(function RoomCard(props: Room & { isTouchDevice?: b
         <div className={styles['price-container']}>
           {!props.isMobile ? (
             <>
-              <Button link={`/rent/${props.id}`} variant="secondary">
+              <Button link={`/booking?roomTypeId=${props.booking_id}`} variant="secondary">
                 Забронировать
               </Button>
               <p className={styles.price}>{`от ${props.price}₽`}</p>
             </>
           ) : (
-            <Button className={styles['price-button']} link={`/rent/${props.id}`} variant="secondary">
+            <Button className={styles['price-button']} link={`/booking?roomTypeId=${props.booking_id}`} variant="secondary">
               Забронировать <p className={styles.price}>{`от ${props.price}₽`}</p>
             </Button>
           )}

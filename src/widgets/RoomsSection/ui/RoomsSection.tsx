@@ -11,7 +11,7 @@ import { ROOM_TABS } from '../model';
 import { useIsMobile } from '@shared/lib';
 
 export function RoomsSection({ rooms, isTouchDevice }: { rooms: RoomList; isTouchDevice?: boolean; }) {
-  const [activeTab, setActiveTab] = useState<string>('all');
+  const [activeTab, setActiveTab] = useState<string>('popular');
   const isMobile = useIsMobile(991);
 
   const onTabChange = (tab: string) => {

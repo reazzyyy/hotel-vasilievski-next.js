@@ -29,7 +29,7 @@ export function RoomSlider({
   const sectorWidth = 100 / limitedImages.length;
 
   return (
-    <Link href={`/rent/${id}`}>
+    <Link href={`/booking?roomTypeId=${id}`}>
       <div className={styles['room-slider']}>
         {!isTouchDevice &&
           limitedImages.map((image, index) => (
