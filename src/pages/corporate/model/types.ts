@@ -3,6 +3,7 @@ export type CorporateCard = {
   icon: string;
   title: string;
   subtitle: string;
+  href: string;
 };
 
 export type CorporateGallery = {
@@ -44,24 +45,28 @@ export const CORPORATE_CARDS_DATA: CorporateCard[] = [
     title: 'Расположение',
     subtitle: 'Загородный комплекс с большими возможностями территории, всего в 100 км от г. Самары',
     icon: '/_static/leisure/volleyball.svg',
+    href: '/about'
   },
   {
     id: '2',
-    title: 'Расположение',
-    subtitle: 'Загородный комплекс с большими возможностями территории, всего в 100 км от г. Самары',
-    icon: '/_static/leisure/volleyball.svg',
+    title: 'Конференции',
+    subtitle: 'Профессионально оборудованный конференц-зал на 100 человек для семинаров и конференций',
+    icon: '/_static/mic-vocal.svg',
+    href: '/complex'
   },
   {
     id: '3',
-    title: 'Расположение',
-    subtitle: 'Загородный комплекс с большими возможностями территории, всего в 100 км от г. Самары',
-    icon: '/_static/leisure/volleyball.svg',
+    title: 'Доп. услуги',
+    subtitle: 'Безлимитная аквазона с термальными комплексами, а также разнообразные спортивные площадки и развлечения',
+    icon: '/_static/circle-plus.svg',
+    href: '/spa'
   },
   {
     id: '4',
-    title: 'Расположение',
-    subtitle: 'Загородный комплекс с большими возможностями территории, всего в 100 км от г. Самары',
-    icon: '/_static/leisure/volleyball.svg',
+    title: 'Ресторан',
+    subtitle: 'Завтраки «шведский стол», организация кофе-брейков, обедов и ужинов, а также банкетное меню',
+    icon: '/_static/soup-2.svg',
+    href: '/complex/restaurant',
   },
 ];
 

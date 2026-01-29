@@ -13,7 +13,7 @@ export function CorporateCards({cards} : CorporateCardsProps) {
         <div className={clsx(styles['corporate-container'], 'container')}>
       
         {cardsData.map(card => (
-          <a key={card.id} className={styles['corporate-card']} href={`/corporate/${card.id}`}>
+          <a key={card.id} className={styles['corporate-card']} href={`${card.href}`}>
             <Image src={card.icon} alt='' width={48} height={48}></Image>
             <div className={styles['corporate-card__group']}>
               <h4 className={styles['corporate-card__title']}>{card.title}</h4>
