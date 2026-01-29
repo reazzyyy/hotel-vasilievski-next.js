@@ -1,6 +1,39 @@
 @use '../../../../shared/styles/mixins.scss' as *;
 
 .corporate {
+  &-cards {
+    padding-top: 0;
+
+    &__title {
+      margin-top: 24px;
+  
+      @include bp(md) {
+        margin-top: 16px;
+        margin-bottom: 12px;
+        text-align: start;
+      }
+    }
+  
+    &__description {
+      max-width: 850px;
+      margin: 0 auto;
+      margin-bottom: 24px;
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+      text-align: center;
+      color: var(--color-text-neutral-600);
+  
+      @include bp(md) {
+        margin-bottom: 20px;
+        text-align: start;
+      }
+    }
+  }
+
+ 
+
   &-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
