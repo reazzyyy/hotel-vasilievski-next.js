@@ -1,0 +1,9 @@
+@use '../../../../shared/styles/mixins.scss' as *;
+
+.price {
+  &__title {
+    @include bp(md) {
+      text-align: start;
+    }
+  }
+}
