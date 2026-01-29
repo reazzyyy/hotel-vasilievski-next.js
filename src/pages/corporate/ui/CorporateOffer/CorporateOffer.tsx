@@ -1,13 +1,13 @@
-import { CorporateGalleryProps } from '@pages/corporate/model/types';
-import { CORPORATE_GALLERY_DATA } from '../../model';
-import styles from './CorporateGallery.module.scss';
+import { CorporateOfferProps } from '@pages/corporate/model/types';
+import { CORPORATE_OFFER_DATA } from '../../model';
+import styles from './CorporateOffer.module.scss';
 import Image from 'next/image';
 import { Button } from '@shared/ui';
 import clsx from 'clsx';
 
 
-export function CorporateGallery({images} : CorporateGalleryProps) {
-  const cardsData = CORPORATE_GALLERY_DATA;
+export function CorporateOffer({images} : CorporateOfferProps) {
+  const cardsData = CORPORATE_OFFER_DATA;
   return (
       <section>
       <div className={clsx(styles['corporate-container'], 'container')}>
@@ -20,11 +20,11 @@ export function CorporateGallery({images} : CorporateGalleryProps) {
             <Button variant="tertiary" href='#' className={styles['corporate-special__button']}>Подать заявку</Button>
         </div>
 
-        <div className={styles['corporate-gallery']}>
+        <div className={styles['corporate-offer']}>
 
         {cardsData.map(card => (
-          <div key={card.id} className={styles['corporate-gallery__item']}>
-            <p className={styles['corporate-gallery__text']}>{card.title}</p>
+          <div key={card.id} className={styles['corporate-offer__item']}>
+            <p className={styles['corporate-offer__text']}>{card.title}</p>
             <Image src={card.image} alt='' width={850} height={400}></Image>
           </div>
           

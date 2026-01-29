@@ -6,7 +6,7 @@ export type CorporateCard = {
   href: string;
 };
 
-export type CorporateGallery = {
+export type CorporateOffer = {
   id: string;
   image: string;
   title: string;
@@ -31,8 +31,8 @@ export type CorporateCardsProps = {
   cards: CorporateCard[];
 };
 
-export type CorporateGalleryProps = {
-  images: CorporateGallery[];
+export type CorporateOfferProps = {
+  images: CorporateOffer[];
 };
 
 export type CorporateAboutProps = {
@@ -70,7 +70,7 @@ export const CORPORATE_CARDS_DATA: CorporateCard[] = [
   },
 ];
 
-export const CORPORATE_GALLERY_DATA: CorporateGallery[] = [
+export const CORPORATE_OFFER_DATA: CorporateOffer[] = [
   {
     id: '1',
     title: 'Скидка 15% на проживание',

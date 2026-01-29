@@ -18,8 +18,8 @@ export function CorporateAbout({} : CorporateAboutProps) {
                 <p className={styles['corporate-about__text']}>{card.description}</p>
                 <p className={styles['corporate-about__text']}>{card.text}</p>
                 <ul className={styles['corporate-about__list']}>
-                {card.list.map(list => (
-                    <li  key={''} className={styles['corporate-about__item']}>
+                {card.list.map((list, index) => (
+                    <li key={index} className={styles['corporate-about__item']}>
                       <Image src={list.icon} alt='' width={36} height={36}></Image>
                       <p>{list.text}</p>
                     </li>

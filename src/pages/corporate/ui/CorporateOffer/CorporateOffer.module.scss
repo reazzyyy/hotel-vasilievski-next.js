@@ -5,7 +5,7 @@
     position: relative;
   }
 
-  &-gallery {
+  &-offer {
     position: relative;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(565px, 1fr));
@@ -37,12 +37,12 @@
       }
   
 
-      &:nth-child(4n+1) .corporate-gallery__text {
+      &:nth-child(4n+1) .corporate-offer__text {
         inset: 24px auto auto 24px;
       }
   
   
-      &:nth-child(4n+2) .corporate-gallery__text {
+      &:nth-child(4n+2) .corporate-offer__text {
         inset: 24px 24px auto auto;
 
         @include bp(lg) {
@@ -51,7 +51,7 @@
       }
   
 
-      &:nth-child(4n+3) .corporate-gallery__text {
+      &:nth-child(4n+3) .corporate-offer__text {
         inset: auto auto 24px 24px;
 
         @include bp(lg) {
@@ -60,7 +60,7 @@
       }
   
 
-      &:nth-child(4n+4) .corporate-gallery__text {
+      &:nth-child(4n+4) .corporate-offer__text {
         inset: auto 24px 24px auto;
 
         @include bp(lg) {
