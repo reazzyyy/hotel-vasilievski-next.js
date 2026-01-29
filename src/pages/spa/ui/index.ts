@@ -1,0 +1,1 @@
+export { SpaPage } from '../page';

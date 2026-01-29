@@ -4,42 +4,32 @@ import { Tabs } from '@features/Tabs';
 import { RoomCard } from '@entities/room/ui/RoomCard';
 import styles from './RoomsSection.module.scss';
 import Button from '@shared/ui/button';
-import type { RoomCardData } from '@entities/room/model';
+import type { Room, RoomList } from '@shared/api/bitrix/rooms';
 import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { useIsMobile } from '@shared/lib';
 import { ROOM_TABS } from '../model';
+import { useIsMobile } from '@shared/lib';
 
-export type RoomsSectionProps = {
-  rooms: RoomCardData[];
-};
-
-export function RoomsSection({ rooms = [] }: RoomsSectionProps) {
-  const [activeTab, setActiveTab] = useState<string>('all');
+export function RoomsSection({ rooms, isTouchDevice }: { rooms: RoomList; isTouchDevice?: boolean; }) {
+  const [activeTab, setActiveTab] = useState<string>('popular');
   const isMobile = useIsMobile(991);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  useEffect(() => {
-    const checkTouchDevice = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
-    setIsTouchDevice(checkTouchDevice);
-  }, []);
 
   const onTabChange = (tab: string) => {
     setActiveTab(tab);
   };
 
-  const filteredCards = activeTab === 'all' ? rooms : rooms.filter((card) => card.category === activeTab);
+  const TABS_DATA_RU = [...new Set(rooms.map((room) => room.alias_ru).flat())].reverse();
+  const TABS_DATA_EN = [...new Set(rooms.map((room) => room.alias).flat())].reverse();
+  const TABS_DATA = TABS_DATA_RU.map((alias, index) => ({ title: TABS_DATA_EN[index], description: alias }));
 
-  // Don't render until we know the actual mobile state
-  if (isMobile === null) {
-    return null;
-  }
+
+  const filteredCards = rooms.filter((card) => card.alias.includes(activeTab));
 
   return (
     <section>
       <div className={'container'}>
         <h2 className={'title'}>Номера</h2>
-        <Tabs tabs={ROOM_TABS} activeTab={activeTab} onTabChange={onTabChange} />
+        <Tabs tabs={TABS_DATA} activeTab={activeTab} onTabChange={onTabChange} />
         {isMobile ? (
           <div className={styles['rooms-slider']}>
             <Swiper

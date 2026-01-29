@@ -1,0 +1,87 @@
+@use '../../../../shared/styles/mixins.scss' as *;
+
+.corporate {
+  &-about {
+    display: flex;
+    gap: 20px;
+
+    @include bp(xxl) {
+      flex-direction: column;
+    }
+
+    &__group {
+      display: flex;
+      padding: 40px;
+      border-radius: 12px;
+      flex-direction: column;
+      background-color: #fff;
+
+      @include bp(xxl) {
+        order: 1;
+      }
+
+      @include bp(md) {
+        padding: 20px;
+      }
+  }
+
+    &__title {
+      margin-bottom: 20px;
+    }
+
+    &__text {
+      margin-bottom: 12px;
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+      color: var(--color-text-neutral-600);
+    }
+
+    &__list {
+      display: flex;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    &__item {
+      display: flex;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid  rgb(207 210 210 / 100%);
+      border-radius: 8px;
+      align-items: center;
+      gap: 12px;
+
+      &:nth-child(-n + 2) {
+        flex: 1 1 calc(49% - 4px);
+
+        @include bp(md) {
+          flex: unset;
+        }
+      } 
+    }
+    
+    &__image {
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+
+      @include bp(xxl) {
+        width: 100%;
+      }
+
+      @include bp(md) {
+        height: 440px;
+      }
+    }
+
+    &__button {
+      @include bp(md) {
+        min-width: 100%;
+      }
+    }
+  }
+
+}

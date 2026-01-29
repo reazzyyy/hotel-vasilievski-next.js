@@ -3,7 +3,9 @@ import { z } from 'zod';
 export const AccordionItemSchema = z.object({
   itemId: z.number(),
   title: z.string(),
-  answer: z.string(),
+  answer: z.string().optional(),
+  text: z.string().optional(),
+  pdf: z.string().optional(),
 });
 
 export const FAQItemResponseSchema = z.object({

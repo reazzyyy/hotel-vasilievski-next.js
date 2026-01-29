@@ -1,0 +1,30 @@
+.breadcrumbs {
+  padding-top: 0;
+  padding-bottom: 0;
+
+  &__list {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+
+  }
+
+  &__item {
+    position: relative;
+    color: var(--color-text-neutral-600);
+
+    &:not(:last-child) {
+      &::after {
+        position: absolute;
+        top: 0%;
+        right: -12px;
+        transform: translateX(50%);
+        content: '/';
+      }
+    }
+
+    &:last-child {
+      pointer-events: none;
+    }
+  }
+}

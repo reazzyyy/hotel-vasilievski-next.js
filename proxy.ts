@@ -1,23 +1,17 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, userAgent } from 'next/server';
 
-// Вспомогательные функции (не экспортируются)
-function isMobileDevice(userAgent: string): boolean {
-  return /mobile|android|iphone|ipad/i.test(userAgent);
-}
-
-// Основная функция proxy (обязательно экспортируется, должна быть async)
 export async function proxy(request: NextRequest) {
-  const userAgent = request.headers.get('user-agent') || '';
+  const { device } = userAgent(request);
 
-  const isMobile = isMobileDevice(userAgent);
+  const isMobile = device.type === 'mobile';
 
   const newValue = isMobile ? 'true' : 'false';
 
   const currentValue = request.cookies.get('isMobile')?.value;
-  
+
 
   const response = NextResponse.next();
-  
+
 
   if (currentValue !== newValue) {
     response.cookies.set('isMobile', newValue, {

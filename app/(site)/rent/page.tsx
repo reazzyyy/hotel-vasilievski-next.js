@@ -1,13 +1,14 @@
-import type { RoomCardProps } from '@entities/room/model';
 import { RoomCard } from '@entities/room/ui/RoomCard/RoomCard';
-import { ROOM_CARDS_ALL } from '@entities/room/model';
+import { getRooms } from '@shared/api/bitrix/rooms';
 
-export default function RentPage() {
+export default async function RentPage() {
+  const rooms = await getRooms();
+
   return (
     <>
       <h2 className={'title'}>Аренда коттеджей в Самарской области</h2>
-      {ROOM_CARDS_ALL.map((roomCard: RoomCardProps) => (
-        <RoomCard key={roomCard.id} {...roomCard} />
+      {rooms.map((room) => (
+        <RoomCard key={room.id} {...room} />
       ))}
     </>
   );

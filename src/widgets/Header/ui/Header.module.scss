@@ -20,7 +20,7 @@
 .tablet {
   display: none;
 
-  @media (width >= 744px) and (width <= 1129px) {
+  @media (width >= 768px) and (width <= 1129px) {
     display: block;
   }
 }
@@ -29,7 +29,7 @@
   display: none;
   margin-top: 22px;
 
-  @media (width <= 743px) {
+  @media (width <= 768px) {
     display: block;
   }
 }

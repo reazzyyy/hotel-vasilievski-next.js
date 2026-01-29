@@ -2,8 +2,9 @@ import { z } from 'zod';
 import { InfoCardSchema } from '@shared/ui/InfoCard/model/types';
 
 
-export const NewsCardSchemaResponseSchema = z.array(InfoCardSchema);
-export const bitrixNewsResponseSchema = z.object({
+export const NewsCardSchema = z.array(InfoCardSchema);
+
+export const NewsResponseSchema = z.object({
   result: z.array(InfoCardSchema),
 });
 
@@ -23,8 +24,13 @@ export const NewsDetailPageSchema = z.object({
   image: z.string(),
 });
 
-export type NewsCardSchemaResponseSchema = z.infer<typeof NewsCardSchemaResponseSchema>;
-export type bitrixNewsResponseSchema = z.infer<typeof bitrixNewsResponseSchema>;
+export const NewsDetailPageResponseSchema = z.object({
+  result: NewsDetailPageSchema,
+});
+
+export type NewsCard = z.infer<typeof NewsCardSchema>;
+export type NewsResponse = z.infer<typeof NewsResponseSchema>;
 export type NewsPerPage = z.infer<typeof NewsPerPageSchema>;
 export type NewsResponsePerPage = z.infer<typeof NewsResponsePerPageSchema>;
 export type NewsDetailPage = z.infer<typeof NewsDetailPageSchema>;
+export type NewsDetailPageResponse = z.infer<typeof NewsDetailPageResponseSchema>;

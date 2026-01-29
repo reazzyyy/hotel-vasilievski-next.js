@@ -1,6 +1,6 @@
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-type CacheOptions = { cache: 'no-store' } | { revalidate?: number; tags?: string[] };
+type CacheOptions = { cache: 'no-store'; } | { revalidate?: number; tags?: string[]; };
 
 type RequestOptions = {
   method?: HttpMethod;
@@ -25,7 +25,7 @@ export async function bitrixRequest<T>(options: RequestOptions): Promise<T | nul
   const fetchOptions: RequestInit =
     'cache' in cacheOptions
       ? { cache: cacheOptions.cache }
-      : { next: { revalidate: cacheOptions.revalidate ?? 86400, tags: cacheOptions.tags } };
+      : { next: { revalidate: cacheOptions.revalidate ?? 30, tags: cacheOptions.tags } };
 
   try {
     const res = await fetch(url, {

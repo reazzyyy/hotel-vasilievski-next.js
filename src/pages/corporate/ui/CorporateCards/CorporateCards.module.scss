@@ -1,0 +1,86 @@
+@use '../../../../shared/styles/mixins.scss' as *;
+
+.corporate {
+  &-cards {
+    padding-top: 0;
+
+    &__title {
+      margin-top: 24px;
+  
+      @include bp(md) {
+        margin-top: 16px;
+        margin-bottom: 12px;
+        text-align: start;
+      }
+    }
+  
+    &__description {
+      max-width: 850px;
+      margin: 0 auto;
+      margin-bottom: 24px;
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+      text-align: center;
+      color: var(--color-text-neutral-600);
+  
+      @include bp(md) {
+        margin-bottom: 20px;
+        text-align: start;
+      }
+    }
+  }
+
+
+  &-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  &-card {
+    display: flex;
+    max-width: 414px;
+    height: 440px;
+    padding: 32px;
+    border: 1px solid rgb(229 231 232 / 100%);
+    border-radius: 12px;
+    flex-direction: column;
+    background-color: #fff;
+
+    @include bp(lg) {
+      height: 320px;
+      padding: 20px;
+    }
+
+    @include bp(md) {
+      max-width: unset;
+    }
+
+    &__group {
+      display: flex;
+      margin-top: auto;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__title {
+      font-family: var(--font-alice);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 100%;
+
+    }
+
+    &__text {
+      font-family: var(--font-manrope);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 140%;
+      color: var(--color-text-neutral-600);
+
+    }
+  }
+
+}

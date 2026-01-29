@@ -1,5 +1,13 @@
 @use "../../../../shared/styles/mixins.scss" as *;
 
+.entertainments {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+}
+
 .content {
   position: relative;
   display: flex;
@@ -71,7 +79,7 @@
 
     &__list {
       ul {
-        > li {
+        >li {
           position: relative;
           display: inline-block;
           margin: 8px;
@@ -88,11 +96,11 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background-color: #7B2D35; 
+            background-color: #7B2D35;
             content: '';
           }
         }
-        
+
       }
     }
   }
@@ -118,25 +126,25 @@
       order: -1;
 
     }
-  
+
     @include bp(lg) {
       min-width: 100%;
       max-width: 100%;
     }
-  
+
     img {
       border-radius: 12px;
       object-fit: cover;
     }
-  
+
     @include bp(md) {
       max-width: 100%;
     }
 
-    
+
   }
 
-  
 
- 
+
+
 }

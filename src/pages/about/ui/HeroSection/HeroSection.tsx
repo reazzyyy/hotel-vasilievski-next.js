@@ -3,7 +3,8 @@ import styles from './HeroSection.module.scss';
 
 import type { HeroSectionData } from '@pages/about/model';
 
-export function HeroSection({ title, text, images,contentTitle }: HeroSectionData) {
+
+export function HeroSection({ title, text, images, contentTitle }: HeroSectionData) {
   return (
     <section className={styles.about}>
       <div className="container">
@@ -18,16 +19,16 @@ export function HeroSection({ title, text, images,contentTitle }: HeroSectionDat
 
           <div className={styles.gallery}>
             <div className={styles.column}>
-              {images.slice(0,3).map((img,i)=>(
+              {images.slice(0, 3).map((img, i) => (
                 <div key={i} className={styles.item}>
-                  <Image src={img.src} alt={img.alt ?? ''} fill/>
+                  <Image src={img.src} alt={img.alt ?? ''} fill />
                 </div>
               ))}
             </div>
-            <div className={`${styles.column} ${styles.secondColumn}`}>
-              {images.slice(3,6).map((img,i)=>(
+            <div className={`${styles.column} ${styles.column__second}`}>
+              {images.slice(3, 6).map((img, i) => (
                 <div key={i} className={styles.item}>
-                  <Image src={img.src} alt={img.alt ?? ''} fill/>
+                  <Image src={img.src} alt={img.alt ?? ''} fill />
                 </div>
               ))}
             </div>

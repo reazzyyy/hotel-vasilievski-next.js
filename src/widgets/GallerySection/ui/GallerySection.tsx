@@ -6,8 +6,9 @@ import type { GalleryItemsList } from '@shared/ui/galleryItem/model';
 import styles from './GallerySection.module.scss';
 import { Tabs } from '@features/Tabs';
 import { useState } from 'react';
+import clsx from 'clsx';
 
-export function GallerySection({ images, children }: GalleryItemsList) {
+export function GallerySection({ images, children, className }: GalleryItemsList & { className?: string; }) {
   const [activeTab, setActiveTab] = useState<string>('all');
 
   const onTabChange = (tab: string) => {
@@ -22,7 +23,7 @@ export function GallerySection({ images, children }: GalleryItemsList) {
   }
 
   return (
-    <section className={styles['gallery']}>
+    <section className={clsx(styles['gallery'], className)}>
       <div className="container">
         <h2 className={styles['gallery__title']}>Фотогалерея</h2>
         <Tabs tabs={GALLERY_TABS} activeTab={activeTab} onTabChange={onTabChange} variant={'white'} />

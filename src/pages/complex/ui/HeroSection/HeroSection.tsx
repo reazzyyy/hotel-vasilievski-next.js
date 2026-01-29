@@ -11,21 +11,21 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
         <div className={styles.content}>
           <div className={styles.buttons}>
 
-              <Button variant="icon-white" link={'/entertainments'}>
-                <div>
-                  <Image src="/_static/complex/party.svg" alt="Иконка развлечений" width={36} height={36} />
-                  Мероприятия
-                </div>
-                <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
-              </Button>
+            <Button variant="icon-white" link={'/complex/entertainments'}>
+              <div>
+                <Image src="/_static/complex/party.svg" alt="Иконка развлечений" width={36} height={36} />
+                Мероприятия
+              </div>
+              <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
+            </Button>
 
-              <Button variant="icon-white" link={'/weddings'}>
-                <div>
-                  <Image src="/_static/complex/diamond.svg" alt="Иконка кольца" width={36} height={36} />
-                  Свадьбы
-                </div>
-                <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
-              </Button>
+            <Button variant="icon-white" link={'/complex/weddings'}>
+              <div>
+                <Image src="/_static/complex/diamond.svg" alt="Иконка кольца" width={36} height={36} />
+                Свадьбы
+              </div>
+              <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
+            </Button>
 
           </div>
 
@@ -45,7 +45,7 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
               <Button variant="primary" link="/menu">
                 Смотреть меню ресторана
               </Button>
-              
+
             </div>
 
             <div className={styles['card__gallery']}>

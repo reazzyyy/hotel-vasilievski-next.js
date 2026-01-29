@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import '../globals.scss';
 
-import { NavigationBottom } from '@widgets/HeaderBottomNavigation';
 import { Callback } from '@features/Callback';
 import { Map } from '@widgets/Map';
+import { ContactInfo } from '@widgets/Map/ui/ContactInfo';
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -26,9 +26,9 @@ export default function SiteLayout({
         variant="textarea"
       />
 
-      <NavigationBottom />
-
-      <Map />
+      <Map>
+        <ContactInfo />
+      </Map>
     </>
   );
 }

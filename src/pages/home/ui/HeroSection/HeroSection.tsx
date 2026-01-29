@@ -20,14 +20,13 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
       <section className={styles.hero}>
         <div className={clsx(styles.container, 'container')}>
           <video
-            src="/_static/hero-bg.mp4"
+            src="/_static/hero_winter.mp4"
             autoPlay
             muted
             loop
             playsInline
-            webkit-playsinline
             className={styles.video}
-            poster="/_static/hero-bg.webp"
+            poster="/_static/hero_winter.webp"
           />
 
           <div className={styles.rating}>

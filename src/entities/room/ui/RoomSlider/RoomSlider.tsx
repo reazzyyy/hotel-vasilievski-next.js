@@ -15,12 +15,12 @@ export function RoomSlider({
   id,
   isTouchDevice = false,
 }: {
-  images: string[];
-  id: string;
+  images: string[] | string;
+  id: number;
   isTouchDevice?: boolean;
 }) {
   const swiperRef = useRef<SwiperType | null>(null);
-  const limitedImages = images.slice(0, 4);
+  const limitedImages = Array.isArray(images) ? images.slice(0, 4) : [images];
 
   const onHover = (index: number) => {
     swiperRef.current?.slideTo(index);
@@ -29,7 +29,7 @@ export function RoomSlider({
   const sectorWidth = 100 / limitedImages.length;
 
   return (
-    <Link href={`/rent/${id}`}>
+    <Link href={`/booking?roomTypeId=${id}`}>
       <div className={styles['room-slider']}>
         {!isTouchDevice &&
           limitedImages.map((image, index) => (
@@ -54,7 +54,7 @@ export function RoomSlider({
               {limitedImages.map((image, index) => (
                 <SwiperSlide key={index}>
                   <Image
-                    src={image}
+                    src={'https://main.hotel-vasilevsky.ru' + image}
                     alt={image}
                     width={415}
                     height={280}
@@ -67,7 +67,7 @@ export function RoomSlider({
             </Swiper>
           </div>
         )}
-        {isTouchDevice && <Image src={images[0]} alt={images[0]} fill priority={true} />}
+        {isTouchDevice && <Image src={'https://main.hotel-vasilevsky.ru/' + images[0]} alt={images[0]} fill priority={true} />}
       </div>
     </Link>
   );
