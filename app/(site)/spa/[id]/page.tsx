@@ -7,7 +7,7 @@ import styles from './Page.module.scss';
 
 export default async function SpaDetailPage({ params }: { params: Promise<{ id: string; }>; }) {
   const { id } = await params;
-  const spaData = SPA_DETAIL_DATA.find(item => item.id === id);
+  const DATA = SPA_DETAIL_DATA.find(item => item.id === id);
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Спа-центр',
@@ -15,40 +15,42 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ id: 
   }];
 
   breadcrumbs.push({
-    label: spaData?.title || '',
+    label: DATA?.title || '',
     href: `/spa/${id}`,
   });
 
   return (
     <>
-      <section className={styles['spa-detail']}>
-      <Breadcrumbs items={breadcrumbs} />
-              <div className="container">
-                      <h1>{spaData?.title}</h1>
-                      <p className={styles['spa-detail__description']}>{spaData?.subtitle}</p>
-                      <div className={styles['spa-detail__card']}>
-                        <div className={styles['spa-detail__wrapper']}>
-                          {spaData.card.map((item, index) => (
-                            item.time && item.subtitle && (
-                              <div key={index} className={styles['spa-detail__item']}>
-                                <div>
-                                <p className={styles['spa-detail__time']}>{item.time}</p>
-                                <p className={styles['spa-detail__text']}>{item.subtitle}</p>
+      {DATA && (
+        <section className={styles['spa-detail']}>
+        <Breadcrumbs items={breadcrumbs} />
+                <div className="container">
+                        <h1>{DATA?.title}</h1>
+                        <p className={styles['spa-detail__description']}>{DATA?.subtitle}</p>
+                        <div className={styles['spa-detail__card']}>
+                          <div className={styles['spa-detail__wrapper']}>
+                            {DATA.card.map((item, index) => (
+                              item.time && item.subtitle && (
+                                <div key={index} className={styles['spa-detail__item']}>
+                                  <div>
+                                  <p className={styles['spa-detail__time']}>{item.time}</p>
+                                  <p className={styles['spa-detail__text']}>{item.subtitle}</p>
+                                  </div>
                                 </div>
-                              </div>
-                            )
-                          ))}
+                              )
+                            ))}
+                          </div>
+  
+                          <p className={styles['spa-detail__subtext']}>
+                            {DATA.subtext}
+                          </p>
                         </div>
-
-                        <p className={styles['spa-detail__subtext']}>
-                          {spaData.subtext}
-                        </p>
+                      
                       </div>
-                    
-                    </div>
-
-        <GallerySection images={GALLERY_ITEMS} ></GallerySection>
-      </section>
+  
+          <GallerySection images={GALLERY_ITEMS} ></GallerySection>
+        </section>
+      )}
     </>
   );
 }
