@@ -16,7 +16,7 @@ export const RoomCard = memo(function RoomCard(props: Room & { isTouchDevice?: b
         <div className={styles.characteristics}>
           {props.characteristics?.map((char, index) => (
             <div key={index} className={styles.characteristic}>
-              <Image src={char.icon} alt={char.title} width={20} height={20} />
+              <Image src={'https://main.hotel-vasilevsky.ru/' + char.icon} alt={char.title} width={20} height={20} />
               <span className={styles['characteristic-title']}>{char.title}</span>
             </div>
           ))}
