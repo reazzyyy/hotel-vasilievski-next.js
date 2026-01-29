@@ -82,6 +82,15 @@
       @include bp(md) {
         height: 200px;
       }
+
+      &:nth-last-child(2), &:last-child {
+        &::after {
+          top: unset;
+          bottom: 0;
+          left: 0;
+          transform: rotate(180deg);
+        }
+      } 
     }
   
     &__text {
