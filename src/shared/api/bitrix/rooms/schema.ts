@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const RoomSchema = z.object({
   id: z.number(),
+  booking_id: z.number(),
   name: z.string(),
   description: z.string(),
   price: z.number(),
@@ -11,7 +12,7 @@ export const RoomSchema = z.object({
   })).optional(),
   alias: z.array(z.string()),
   alias_ru: z.array(z.string()),
-  image: z.array(z.string()).or(z.string()),
+  images: z.array(z.string()),
 });
 
 export const RoomListSchema = z.array(RoomSchema);
