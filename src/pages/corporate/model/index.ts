@@ -1,0 +1,10 @@
+export { CORPORATE_CARDS_DATA } from './types';
+export { CORPORATE_OFFER_DATA } from './types';
+export { CORPORATE_ABOUT_DATA } from './types';
+export type { CorporateCardsProps } from './types';
+export type { CorporateOfferProps } from './types';
+export type { CorporateAboutList } from './types';
+export type { CorporateAboutProps } from './types';
+export {CorporateOffer} from '../ui/CorporateOffer/CorporateOffer';
+export {CorporateCards} from '../ui/CorporateCards/CorporateCards';
+export {CorporateAbout} from '../ui/CorporateAbout/CorporateAbout';
