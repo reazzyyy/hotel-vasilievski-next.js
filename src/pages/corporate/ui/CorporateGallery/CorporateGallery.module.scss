@@ -1,3 +1,5 @@
+@use '../../../../shared/styles/mixins.scss' as *;
+
 .corporate {
   &-container {
     position: relative;
@@ -6,8 +8,18 @@
   &-gallery {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(850px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(565px, 1fr));
     gap: 20px;
+
+    @include bp(xlCustom) {
+      grid-template-columns: repeat(auto-fit, minmax(415px, 1fr));
+      gap: 8px;
+    }
+
+    @include bp(lg) {
+      display: flex;
+      flex-direction: column;
+    }
 
   
     &__item {
@@ -15,7 +27,13 @@
       border-radius: 12px;
   
       & img {
+        max-width: 100%;
+        max-height: 100%;
         border-radius: 12px;
+
+        @include bp(lg) {
+          min-width: 100%;
+        }
       }
   
 
@@ -26,16 +44,28 @@
   
       &:nth-child(4n+2) .corporate-gallery__text {
         inset: 24px 24px auto auto;
+
+        @include bp(lg) {
+          inset: 24px 0 0 24px;
+        }
       }
   
 
       &:nth-child(4n+3) .corporate-gallery__text {
         inset: auto auto 24px 24px;
+
+        @include bp(lg) {
+          inset: 24px 0 0 24px;
+        }
       }
   
 
       &:nth-child(4n+4) .corporate-gallery__text {
         inset: auto 24px 24px auto;
+
+        @include bp(lg) {
+          inset: 24px 0 0 24px;
+        }
       }
   
       &::after {
@@ -47,6 +77,10 @@
         border-radius: 12px 12px 0 0;
         background: linear-gradient(180deg, #222 0%, rgb(34 34 34 / 0%) 100%);
         content: '';
+      }
+
+      @include bp(md) {
+        height: 200px;
       }
     }
   
@@ -61,13 +95,24 @@
       font-weight: 400;
       line-height: 100%;
       color: #fff;
+
+      @include bp(xlCustom) {
+        max-width: 400px;
+      }
+
+      @include bp(md) {
+        max-width: 100%;
+        font-size: 28px;
+      }
+      
     }
   }
 
 
     &-special {
       position: absolute;
-      z-index: 2;      
+      z-index: 2;
+      right: 25%;      
       left: 25%;
       display: flex;
       max-width: 850px;
@@ -78,7 +123,22 @@
       flex-direction: column; 
       align-items: center;
       overflow: hidden;         
-      transform: translate(0%, 60%);
+      transform: translate(0%, 55%);
+
+      @include bp(md) {
+        height: 320px;
+        padding: 20px;
+        justify-content: space-between;
+      }
+
+      @include bp(lg) {
+        position: relative;
+        right: 0;      
+        left: 0;
+        max-width: 100%;
+        margin-bottom: 12px;
+        transform: unset;
+      }
 
       &::before {
         position: absolute;
@@ -102,6 +162,10 @@
         line-height: 90%;
         text-align: center;
         color: var(--color-text-white);
+
+        @include bp(md) {
+          font-size: 28px;
+        }
       }
   
       &__text {
@@ -119,6 +183,10 @@
   
         &:last-of-type {
           margin-bottom: 28px;
+
+          @include bp(md) {
+            margin-bottom: 16px;
+          }
         }
       }
     }

@@ -2,7 +2,10 @@
 
 .corporate {
   &__title {
+    margin-top: 24px;
+
     @include bp(md) {
+      margin-top: 16px;
       margin-bottom: 12px;
       text-align: start;
     }

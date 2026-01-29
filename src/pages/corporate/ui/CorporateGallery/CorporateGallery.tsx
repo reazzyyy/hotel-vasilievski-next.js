@@ -9,6 +9,7 @@ import clsx from 'clsx';
 export function CorporateGallery({images} : CorporateGalleryProps) {
   const cardsData = CORPORATE_GALLERY_DATA;
   return (
+      <section>
       <div className={clsx(styles['corporate-container'], 'container')}>
 
 
@@ -20,7 +21,7 @@ export function CorporateGallery({images} : CorporateGalleryProps) {
         </div>
 
         <div className={styles['corporate-gallery']}>
-    
+
         {cardsData.map(card => (
           <div key={card.id} className={styles['corporate-gallery__item']}>
             <p className={styles['corporate-gallery__text']}>{card.title}</p>
@@ -30,7 +31,8 @@ export function CorporateGallery({images} : CorporateGalleryProps) {
         ))}
 
         </div>
-      </div>
-  
+        </div>
+
+      </section>
   );
 }

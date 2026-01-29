@@ -9,16 +9,13 @@ export default function CorporatePage() {
     href: '/corporate',
   }];
   return (
-
-      <section className={styles.corporate}>
-        <div className='container'>
+          <>
           <Breadcrumbs items={breadcrumbs} />
           <h1 className={styles['corporate__title']}>Корпоративный отдых</h1>
           <p className={styles['corporate__description']}>Парк-Отель «Васильевский» - идеальное место для проведения корпоративного мероприятия Вашей компании</p>
 
           <CorporateCards cards={CORPORATE_CARDS_DATA} />
           <CorporateGallery images={CORPORATE_GALLERY_DATA}/>
-        </div>
-      </section>
-  );
+          </>
+  );  
 }

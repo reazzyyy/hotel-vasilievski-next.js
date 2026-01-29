@@ -7,7 +7,8 @@ import clsx from 'clsx';
 export function CorporateCards({cards} : CorporateCardsProps) {
   const cardsData = CORPORATE_CARDS_DATA;
   return (
-      <div className={clsx(styles['corporate-container'], 'container')}>
+    <section>
+        <div className={clsx(styles['corporate-container'], 'container')}>
         {cardsData.map(card => (
           <a key={card.id} className={styles['corporate-card']} href={`/corporate/${card.id}`}>
             <Image src={card.icon} alt='' width={48} height={48}></Image>
@@ -18,5 +19,6 @@ export function CorporateCards({cards} : CorporateCardsProps) {
           </a>
         ))}
       </div>
+    </section>
   );
 }
