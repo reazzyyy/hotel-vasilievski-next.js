@@ -3,12 +3,17 @@ import type { ServiceCardProps } from './model';
 import Image from 'next/image';
 import Link from 'next/link';
 
+
 import Button from '../button';
 
 import clsx from 'clsx';
 
+interface ServiceCardWithMobileProps extends ServiceCardProps {
+  isMobile: boolean;
+}
 
-export function ServiceCard(props: ServiceCardProps) {
+
+export function  ServiceCard({ isMobile, ...props }: ServiceCardWithMobileProps) {
   const content = (
     <>
       <div className={styles['service-card-top']}>
@@ -25,13 +30,19 @@ export function ServiceCard(props: ServiceCardProps) {
           </div>
         )}
       </div>
-
+      <div className={styles['service-image__wrapper']}>
       <Image className={styles['service-card-image']} src={'https://main.hotel-vasilevsky.ru' + props.images} alt={props.title} width={415} height={480} />
+      </div>
       <div className={styles.services__caption}>
       <h3 className={styles['service-card-bottom']}>{props.title}</h3>
-      <p className={styles.services__text}>{props.serviseText}</p>
-      {/* <p className={styles.services__text}>Прозрачная вода, очищенная безопасными методами, а также противоток, имитирующим прибой</p> */}
-      <Button variant="tertiary">Узнать подробнее</Button>
+      {/* <p className={styles.services__text}>{props.serviseText}</p> */}
+      <p className={styles.services__text}>Прозрачная вода, очищенная безопасными методами, а также противоток, имитирующим прибой</p>
+      {isMobile ? (
+          <Button variant="primary">Узнать подробнее</Button>
+        ) : (
+          <Button variant="tertiary">Узнать подробнее</Button>
+        )} 
+     
       </div>
     </>
   );
