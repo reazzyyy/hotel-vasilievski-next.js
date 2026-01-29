@@ -1,0 +1,106 @@
+@use '/src/shared/styles/mixins.scss' as *;
+
+.spa-detail {
+  & h1 {
+      margin-bottom: 32px;
+    }
+
+    &__description {
+      max-width: 870px;
+      margin: 0 auto;
+      margin-bottom: 24px;
+      line-height: 150%;
+      text-align: center;
+      color: var(--color-text-neutral-600);
+    }
+
+    &__card {
+      display: flex;
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid rgb(229 231 232 / 100%);
+      border-radius: 12px;
+      flex-flow: column wrap;
+      align-items: center;
+
+      @include bp(lg) {
+        align-items: normal;
+      }
+    }
+
+    &__wrapper {
+      display: flex;
+      padding: 20px 24px;
+      border-radius: 12px;
+      background-color: rgb(229 231 232 / 100%);
+
+      @include bp(lg) {
+        flex-direction: column;
+      }
+    }
+
+    &__item {
+      display: flex;
+
+      &:nth-child(1){
+        &::after {
+            display: block;
+            width: 1px;
+            height: 100%;
+            margin: 0 56px;
+            background-color: rgb(207 210 210);
+            content: "";
+
+            @include bp(lg) {
+              display: block;
+              width: 100%;
+              height: 1px;
+              margin: 12px 0;
+              content: "";
+            }
+        }
+      }
+
+      @include bp(lg) {
+        flex-direction: column;
+      }
+
+    }
+
+    &__subtext {
+      max-width: 474px;
+      margin: 10px auto;
+      font-family: var(--font-manrope);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 150%;
+      text-align: center;
+      color: var(--color-text-neutral-400);
+
+      @include bp(lg) {
+        margin: 10px 20px;
+      }
+    }
+
+    &__time {
+      margin-bottom: 12px;
+      font-family: var(--font-alice);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 100%;
+      color: rgb(34 34 34 / 100%);
+    }
+
+    &__text {
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+      color: var(--color-text-neutral-600);
+      text-wrap: nowrap;
+
+      @include bp(md) {
+        text-wrap: wrap;
+      }
+    }
+}
