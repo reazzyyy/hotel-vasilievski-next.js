@@ -11,12 +11,31 @@ export type CorporateGallery = {
   title: string;
 };
 
+export type CorporateAbout = {
+  id: string;
+  title: string;
+  description: string;
+  text: string;
+  list: CorporateAboutList[];
+  image: string;
+};
+
+export type CorporateAboutList = {
+  id: string;
+  icon: string;
+  text: string;
+}
+
 export type CorporateCardsProps = {
   cards: CorporateCard[];
 };
 
 export type CorporateGalleryProps = {
   images: CorporateGallery[];
+};
+
+export type CorporateAboutProps = {
+  props: CorporateAbout[];
 };
 
 export const CORPORATE_CARDS_DATA: CorporateCard[] = [
@@ -66,5 +85,42 @@ export const CORPORATE_GALLERY_DATA: CorporateGallery[] = [
     id: '4',
     title: 'Аренда конференц-зала в подарок',
     image: '/_static/room.png',
+  },
+];
+
+export const CORPORATE_ABOUT_DATA: CorporateAbout[] = [
+  {
+    id: '1',
+    title: 'Об отеле',
+    description: 'Инфраструктура парк-отеля позволяет проводить разные мероприятия для компаний. Вы с успехом можете организовать проведение семинаров, тренингов, в том числе с элементами командообразования, конференции, выставки, деловые встречи, спортивные соревнования, активные игры на свежем воздухе, а также отметить значимые важные события Вашей организации – праздники, юбилеи, дни рождения и другие значимые даты.',
+    text: 'Возможность вырваться из привычного круга обязанностей и вместе с тем выстроить отношения с коллегами «по цеху» - это то, что подразумевает корпоративный праздник в Самарской области.',
+    list: [
+      {
+        id: '1',
+        icon: '/_static/leisure/house.svg',
+        text: 'Номерной фонд - 87 номеров',
+      },
+      {
+        id: '2',
+        icon: '/_static/leisure/house.svg',
+        text: 'Большая территория – 30 Га',
+      },
+      {
+        id: '3',
+        icon: '/_static/leisure/house.svg',
+        text: 'Аква-зона с огромным бассейном с панорамными окнами 200 кв м и термальной зоной',
+      },
+      {
+        id: '4',
+        icon: '/_static/leisure/house.svg',
+        text: 'Развлечения (спортивные площадки, боулинг, бильярд, картинг, прокат)',
+      },
+      {
+        id: '5',
+        icon: '/_static/leisure/house.svg',
+        text: 'Ресторанный комплекс, банкетный зал',
+      },
+    ],
+    image: '/_static/room.png'
   },
 ];
