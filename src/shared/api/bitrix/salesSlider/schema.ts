@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const salesSlideSchema = z.object({
-  emoji: z.string(),
+  emoji: z.string().nullable().optional(),
   label: z.string(),
   title: z.string(),
   description: z.string(),

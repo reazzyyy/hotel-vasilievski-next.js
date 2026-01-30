@@ -19,6 +19,6 @@ export async function getSalesSlides(): Promise<SalesSlide[]> {
 
   return parsed.data.result.map((slide) => ({
     ...slide,
-    emoji: entityToEmoji(slide.emoji),
+    emoji: slide.emoji ? entityToEmoji(slide.emoji) : null,
   }));
 }
