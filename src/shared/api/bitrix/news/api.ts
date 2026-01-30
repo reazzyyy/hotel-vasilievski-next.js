@@ -1,6 +1,8 @@
 import { NewsResponseSchema, NewsDetailPage, NewsDetailPageResponseSchema, NewsResponse, NewsCard, NewsDetailPageResponse } from './schema';
 import { bitrixRequest } from '@/shared/api';
 
+const NEWS_LIMIT = 16;
+
 export async function getNews(): Promise<NewsCard> {
 
   const data = await bitrixRequest<NewsResponse>({
@@ -14,7 +16,7 @@ export async function getNews(): Promise<NewsCard> {
     return [];
   }
 
-  return parsed.data.result;
+  return parsed.data.result.slice(0, NEWS_LIMIT);
 }
 
 
