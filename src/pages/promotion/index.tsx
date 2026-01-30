@@ -24,10 +24,10 @@ export default async function PromotionPage({ searchParams }: { searchParams: Pr
         <h1>Акции</h1>
         <div className={clsx('container', styles['promotion__container'])}>
           {items.map((item) => (
-            <ServiceCard key={item.id} {...item} href={`/promotion/${item.id}`} />
+            <ServiceCard key={item.id} {...item} href={`/promotion/${item.slug ?? item.id}`} />
           ))}
 
-          <Pagination page={page} total={totalPages} />
+          <Pagination page={page} total={totalPages} path='/promotion' />
         </div>
       </section>
     </>
