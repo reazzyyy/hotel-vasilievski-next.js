@@ -117,7 +117,7 @@ export function Map({ children }: { children?: React.ReactNode; }) {
                 <YMapDefaultSchemeLayer />
                 <YMapDefaultFeaturesLayer />
                 <YMapMarker coordinates={MAP_MARKER_CENTER}>
-                  <img src="_static/map-bullet.svg" alt="Marker" width={85} height={128} />
+                  <img src="/_static/map-bullet.svg" alt="Marker" width={85} height={128} />
                 </YMapMarker>
               </YMap>
             );

@@ -5,17 +5,16 @@
   display: flex;
   height: 480px;
   padding: 0 20px 40px;
+  border-radius: 12px;
   flex-direction: column;
-  overflow: hidden;
   justify-content: space-between;
   overflow: hidden;
-  border-radius: 12px;
 
   @include bp(md) {
     height: 400px;
   }
 
-  
+
   &::before {
     position: absolute;
     top: 0;
@@ -34,11 +33,10 @@
     width: 100%;
     height: 100%;
     border-radius: 12px;
-    height: 100%;    
-    background: linear-gradient(180deg, rgba(34, 34, 34, 0.00) 0%, rgba(34, 34, 34, 0.60) 100%);
+    background: linear-gradient(180deg, rgb(34 34 34 / 0%) 0%, rgb(34 34 34 / 60%) 100%);
+    transform: translateY(50%);
+    transition: transform 0.3s ease, background 0.1s, backdrop-filter 0.1s;
     content: "";
-    transform: translateY(50%); 
-    transition: transform 0.3s ease, background 0.1s, backdrop-filter 0.1s ;
   }
 
 
@@ -111,22 +109,22 @@
 
   & .services__caption {
     position: absolute;
+    z-index: 2;
+    bottom: -30px;
     left: 0;
-    bottom: -30px;      
+    display: flex;
     width: 100%;
     padding: 15px 25px;
     border-radius: 12px;
-    display: flex;
     flex-direction: column;
     gap: 10px;
-    z-index: 2;
-  
+
     & .services__text {
-      color: var(--color-text-white);
+      max-height: 0;
       line-height: 140%;
-      max-height: 0;           
+      color: var(--color-text-white);
     }
-  
+
     p,
     button {
       opacity: 0;
@@ -135,12 +133,12 @@
     }
 
   }
-  
+
   &:hover {
     &::after {
-      transform: translateY(0);     
-      background: rgba(255,255,255,0.1);
+      background: rgb(255 255 255 / 10%);
       backdrop-filter: blur(28px);
+      transform: translateY(0);
     }
 
     & .services__caption {
@@ -151,20 +149,21 @@
       max-height: 100%;
     }
 
-    .services__caption{
+    .services__caption {
+
       & .services__text,
       & button {
         opacity: 1;
         transform: translateY(0);
       }
 
-    } 
+    }
 
     h3 {
       text-align: left;
     }
   }
-  
-  
-  
+
+
+
 }

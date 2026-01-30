@@ -4,13 +4,14 @@
 
   &__list {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 24px;
-
+    gap: 8px 24px;
   }
 
   &__item {
     position: relative;
+    text-align: center;
     color: var(--color-text-neutral-600);
 
     &:not(:last-child) {
