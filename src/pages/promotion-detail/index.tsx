@@ -33,7 +33,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
                     <p key={item}>{item}</p>
                   ))}
                   {promotion?.highlight && <p className={styles.promotion__content__highlight}>{promotion?.highlight}</p>}
-                  <Button variant="primary">Забронировать проживание</Button>
+                  <Button link="/booking" variant="primary">Забронировать проживание</Button>
                 </div>
 
                 <div className={styles.promotion__image}>
