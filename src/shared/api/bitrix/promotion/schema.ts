@@ -1,20 +1,21 @@
 import { z } from 'zod';
+import { ServiceCardSchema } from '@/shared/ui/serviceCard/model';
 
-export const PromotionSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  images: z.string(),
-  allInclusive: z
-    .object({
-      icon: z.string(),
-      text: z.string(),
-    })
-    .optional(),
-  dateNumber: z.object({
-    icon: z.string(),
-    text: z.string(),
-  }),
-});
+// export const PromotionSchema = z.object({
+//   id: z.string(),
+//   title: z.string(),
+//   images: z.string(),
+//   allInclusive: z
+//     .object({
+//       icon: z.string(),
+//       text: z.string(),
+//     })
+//     .optional(),
+//   dateNumber: z.object({
+//     icon: z.string(),
+//     text: z.string(),
+//   }),
+// });
 
 
 
@@ -31,7 +32,7 @@ export const PromotionDetailPageResponseSchema = z.object({
   result: PromotionDetailPageSchema,
 });
 
-export const PromotionListSchema = z.array(PromotionSchema);
+export const PromotionListSchema = z.array(ServiceCardSchema);
 
 export const PromotionResponseSchema = z.looseObject({
   result: z.object({
@@ -48,7 +49,7 @@ export const PromotionResponsePerPageSchema = z.looseObject({
   result: PromotionPerPageSchema,
 });
 
-export type Promotion = z.infer<typeof PromotionSchema>;
+export type Promotion = z.infer<typeof ServiceCardSchema>;
 export type PromotionList = z.infer<typeof PromotionListSchema>;
 export type PromotionResponse = z.infer<typeof PromotionResponseSchema>;
 export type PromotionDetailPage = z.infer<typeof PromotionDetailPageSchema>;

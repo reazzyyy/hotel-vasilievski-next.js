@@ -7,10 +7,10 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import styles from './Heroslider.module.scss';
 import Button from '@shared/ui/button';
-import type { Slide } from '../../../model/index';
+import type { SalesSlide } from '@shared/api/bitrix/salesSlider';
 
 type HeroSliderProps = {
-  slides: Slide[];
+  slides: SalesSlide[];
 };
 
 export default function HeroSlider({ slides }: HeroSliderProps) {
