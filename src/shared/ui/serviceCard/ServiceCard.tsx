@@ -9,7 +9,7 @@ import Button from '../button';
 import clsx from 'clsx';
 
 interface ServiceCardWithMobileProps extends ServiceCard {
-  isMobile: boolean;
+  isMobile?: boolean;
 }
 
 
