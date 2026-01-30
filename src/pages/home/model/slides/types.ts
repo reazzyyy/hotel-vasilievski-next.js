@@ -1,4 +1,6 @@
-import { SalesSlide } from '@shared/api/bitrix/salesSlider';
+import type { SalesSlide } from '@shared/api/bitrix/salesSlider';
+
+export type Slide = SalesSlide;
 
 export const SLIDES: SalesSlide[] = [
   {

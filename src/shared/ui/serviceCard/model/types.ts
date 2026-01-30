@@ -1,9 +1,6 @@
 import { z } from 'zod';
 
-// export interface ServiceCardBadge {
-//   icon: string;
-//   text: string;
-// }
+export type ServiceCardBadge = { icon: string; text: string };
 
 // export interface ServiceCardProps {
 //   id: string;
@@ -38,3 +35,4 @@ export const ServiceCardSchema = z.object({
 });
 
 export type ServiceCard = z.infer<typeof ServiceCardSchema>;
+export type ServiceCardProps = ServiceCard;

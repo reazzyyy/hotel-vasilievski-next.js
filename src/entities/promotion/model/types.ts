@@ -1,5 +1,5 @@
 import type { Promotion } from '@/shared/api/bitrix/promotion';
-import type { ServiceCard } from '@/shared/ui/serviceCard/model';
+import type { ServiceCardProps } from '@/shared/ui/serviceCard/model';
 
 /** Формат карточки акции с API (до маппинга в ServiceCardProps). */
 export type PromotionCardProps = Promotion;
@@ -11,7 +11,7 @@ export type PromotionSliderRef = {
 
 /** Слайдер принимает уже замапленные карточки — единый формат ServiceCard. */
 export interface PromotionSliderProps {
-  cards: ServiceCard[];
+  cards: ServiceCardProps[];
 }
 
 // export const PROMOTION_CARD_SM: ServiceCard[] = [
