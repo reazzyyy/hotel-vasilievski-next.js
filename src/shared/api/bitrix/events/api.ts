@@ -1,8 +1,6 @@
 import { bitrixRequest } from '@/shared/api';
 import {
-  Event,
   EventResponseSchema,
-  EventSchema,
   EventDetailPageSchema,
   EventResponsePerPageSchema,
   type EventList,
@@ -28,7 +26,7 @@ export async function getEvents(): Promise<EventList> {
 
 export async function getEventsPerPage(page: number, limit: number): Promise<EventPerPage> {
   const data = await bitrixRequest<unknown>({
-    path: `ozt1q2s403qu8s1w/mymenu.events.cards/?page=${page}&limit=${limit}`,
+    path: `ozt1q2s403qu8s1w/mymenu.events.list?page=${page}&limit=${limit}`,
     revalidate: 30,
   });
 
@@ -36,10 +34,10 @@ export async function getEventsPerPage(page: number, limit: number): Promise<Eve
 
   if (!parsed.success) {
     console.error('[getEventsPerPage] Failed to parse response:', parsed.error);
-    return { items: [] as EventList, total: 0 };
+    return { items: [], totalPages: 0 } as unknown as EventPerPage;
   }
 
-  return parsed.data?.result ?? { items: [], total: 0 };
+  return parsed.data?.result;
 }
 
 export async function getEventById(id: string): Promise<EventDetailPage | null> {
@@ -52,6 +50,22 @@ export async function getEventById(id: string): Promise<EventDetailPage | null> 
 
   if (!parsed.success) {
     console.error('[getEventById] Failed to parse response:', parsed.error);
+    return null;
+  }
+
+  return parsed.data ?? null;
+}
+
+export async function getEventBySlug(slug: string): Promise<EventDetailPage | null> {
+  const data = await bitrixRequest<unknown>({
+    path: `ozt1q2s403qu8s1w/mymenu.events.detail?slug=${slug}`,
+    revalidate: 30,
+  });
+
+  const parsed = EventDetailPageSchema.safeParse(data);
+
+  if (!parsed.success) {
+    console.error('[getEventBySlug] Failed to parse response:', parsed.error);
     return null;
   }
 
