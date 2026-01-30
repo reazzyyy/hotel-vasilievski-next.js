@@ -1,38 +1,53 @@
+import Button from '../button';
 import styles from './Accordion.module.scss';
 import type { AccordionItemProps } from './model';
 
 export function Accordion(props: AccordionItemProps) {
+  const { variant } = props;
   return (
-    <div className={styles.accordion}>
-      <div className={styles.item}>
-        <label className={styles.header}>
-          <input type="checkbox" className={styles.input} aria-hidden="false" />
-          <span className={styles.title}>{props.title}</span>
-
-          <div className={`${styles.content__mobile} ${styles.contentWrapper}`}>
-            <div className={`${styles.content}`}>{props.children}</div>
+    <div
+    className={`${styles.accordion} ${variant ? styles[`accordion--${variant}`] : ''}`}> 
+      <div className={styles['accordion__item']}>
+        <label className={styles['accordion__header']}>
+          <input type="checkbox" className={styles['accordion__input']} aria-hidden="false" />
+          <span className={styles['accordion__title']}>{props.title}{props.text && <span>{props.text}</span>}</span>
+          <div className={`${styles['accordion__mobile']} ${styles['accordion__wrapper']}`}>
+            <div className={`${styles['accordion__content']}`}>{props.children}</div>
           </div>
 
-          <span className={styles.icon}>
+          {variant === 'price-list' && (
+            <Button
+              variant="primary"
+              className={styles.button}
+              link={props.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Скачать прайс
+            </Button>
+          )}
+
+          <span className={styles['accordion__icon']}>
             <svg
               width="24"
               height="24"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className={styles.iconSvg}
+              className={styles['accordion__svg']}
               aria-hidden="true"
             >
-              <rect x="4" y="11" width="16" height="2" fill="currentColor" className={styles.horizontalLine} />
-              <rect x="11" y="4" width="2" height="16" fill="currentColor" className={styles.verticalLine} />
+              <rect x="4" y="11" width="16" height="2" fill="currentColor" className={styles['accordion__horizontal']} />
+              <rect x="11" y="4" width="2" height="16" fill="currentColor" className={styles['accordion__vertical']} />
             </svg>
           </span>
         </label>
 
-        <div className={`${styles.content__desktop} ${styles.contentWrapper}`}>
-          <div className={styles.content}>{props.children}</div>
+        <div className={`${styles['accordion__desktop']} ${styles['accordion__wrapper']}`}>
+          <div className={styles['accordion__content']}>{props.children}</div>
         </div>
       </div>
+
     </div>
   );
 }

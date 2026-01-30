@@ -29,7 +29,7 @@ export function RoomSlider({
   const sectorWidth = 100 / limitedImages.length;
 
   return (
-    <Link href={`/rent/${id}`}>
+    <Link href={`/booking?roomTypeId=${id}`}>
       <div className={styles['room-slider']}>
         {!isTouchDevice &&
           limitedImages.map((image, index) => (
@@ -67,7 +67,7 @@ export function RoomSlider({
             </Swiper>
           </div>
         )}
-        {isTouchDevice && <Image src={images[0]} alt={images[0]} fill priority={true} />}
+        {isTouchDevice && <Image src={'https://main.hotel-vasilevsky.ru/' + images[0]} alt={images[0]} fill priority={true} />}
       </div>
     </Link>
   );

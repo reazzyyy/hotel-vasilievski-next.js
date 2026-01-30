@@ -11,7 +11,7 @@ export type BitrixMenuItem = {
 // Схема для пункта меню с children (рекурсивная)
 // CHILDREN может быть [] (пустой массив) или объект { "2": {...}, "3": {...} }
 // SELECTED опционален (может отсутствовать в API)
-export const bitrixMenuItemSchema: z.ZodType<BitrixMenuItem> = z.object({
+export const bitrixMenuItemSchema: z.ZodType<BitrixMenuItem> = z.looseObject({
   TEXT: z.string(),
   LINK: z.string(),
   SELECTED: z.boolean().optional(),
@@ -19,12 +19,12 @@ export const bitrixMenuItemSchema: z.ZodType<BitrixMenuItem> = z.object({
     z.array(z.lazy(() => bitrixMenuItemSchema)),
     z.record(z.string(), z.lazy(() => bitrixMenuItemSchema)),
   ]),
-}).passthrough();
+});
 
 // Схема ответа от Bitrix API
-export const bitrixMenuResponseSchema = z.object({
+export const bitrixMenuResponseSchema = z.looseObject({
   result: z.array(bitrixMenuItemSchema),
-}).passthrough();
+});
 
 // Алиас для совместимости
 export const bitrixMenuSchema = bitrixMenuResponseSchema;
