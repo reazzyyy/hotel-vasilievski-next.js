@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { PaginationProps } from '../model';
 
 const PAGES_VISIBLE_LIMIT = 5;
-const BASE_PATH = '/promotion';
+// const BASE_PATH = '/promotion';
 
 
 function getVisiblePages(currentPage: number, totalPages: number): Array<number | 'ellipsis'> {
@@ -45,11 +45,11 @@ function getVisiblePages(currentPage: number, totalPages: number): Array<number 
   return pages;
 }
 
-function buildPageUrl(page: number): string {
-  return `${BASE_PATH}?page=${page}`;
+function buildPageUrl(page: number, path: string): string {
+  return `${path}?page=${page}`;
 }
 
-export function Pagination({ page, total }: PaginationProps) {
+export function Pagination({ page, total, path }: PaginationProps & { path: string; }) {
   if (total <= 1) {
     return null;
   }
@@ -63,7 +63,7 @@ export function Pagination({ page, total }: PaginationProps) {
       {hasPrevPage && (
         <Link
           className={clsx(styles['pagination__item'], styles['pagination__item--prev'])}
-          href={buildPageUrl(page - 1)}
+          href={buildPageUrl(page - 1, path)}
           aria-label="Предыдущая страница"
         >
           {'<'}
@@ -88,7 +88,7 @@ export function Pagination({ page, total }: PaginationProps) {
               styles['pagination__item'],
               isActive && styles['pagination__item--active']
             )}
-            href={buildPageUrl(pageNumber)}
+            href={buildPageUrl(pageNumber, path)}
             aria-label={`Страница ${pageNumber}`}
             aria-current={isActive ? 'page' : undefined}
           >
@@ -100,7 +100,7 @@ export function Pagination({ page, total }: PaginationProps) {
       {hasNextPage && (
         <Link
           className={clsx(styles['pagination__item'], styles['pagination__item--next'])}
-          href={buildPageUrl(page + 1)}
+          href={buildPageUrl(page + 1, path)}
           aria-label="Следующая страница"
         >
           {'>'}

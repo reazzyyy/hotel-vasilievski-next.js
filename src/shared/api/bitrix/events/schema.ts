@@ -1,27 +1,14 @@
 import { z } from 'zod';
 
-export const EventSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  images: z.string(),
-  allInclusive: z
-    .object({
-      icon: z.string(),
-      text: z.string(),
-    })
-    .optional(),
-  dateNumber: z.object({
-    icon: z.string(),
-    text: z.string(),
-  }),
-});
+import { InfoCardSchema } from '@shared/ui/InfoCard/model/types';
+
 
 export const EventDetailPageSchema = z.object({
   title: z.string(),
   images: z.array(z.string()),
 });
 
-export const EventListSchema = z.array(EventSchema);
+export const EventListSchema = z.array(InfoCardSchema);
 
 export const EventResponseSchema = z.looseObject({
   result: z.object({
@@ -31,14 +18,14 @@ export const EventResponseSchema = z.looseObject({
 
 export const EventPerPageSchema = z.object({
   items: EventListSchema,
-  total: z.number(),
+  totalPages: z.number(),
 });
 
 export const EventResponsePerPageSchema = z.looseObject({
   result: EventPerPageSchema,
 });
 
-export type Event = z.infer<typeof EventSchema>;
+export type Event = z.infer<typeof InfoCardSchema>;
 export type EventList = z.infer<typeof EventListSchema>;
 export type EventResponse = z.infer<typeof EventResponseSchema>;
 export type EventDetailPage = z.infer<typeof EventDetailPageSchema>;

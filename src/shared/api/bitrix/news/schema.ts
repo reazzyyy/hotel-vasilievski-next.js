@@ -18,10 +18,12 @@ export const NewsResponsePerPageSchema = z.object({
 });
 
 export const NewsDetailPageSchema = z.object({
+  id: z.string().optional(),
   title: z.string(),
   subtitle: z.string(),
-  description: z.array(z.string()),
+  description: z.array(z.string()).optional(),
   image: z.string(),
+  highlight: z.string().optional(),
 });
 
 export const NewsDetailPageResponseSchema = z.object({

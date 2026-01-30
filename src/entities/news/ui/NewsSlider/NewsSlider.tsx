@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import styles from './NewsSlider.module.scss';
 import { NewsSliderProps } from '@entities/news/model/types';
@@ -11,32 +11,30 @@ import { InfoCard } from '@shared/ui/InfoCard/InfoCard';
 export function NewsSlider({ cards }: NewsSliderProps) {
   const swiperRef = useRef<SwiperType | null>(null);
 
-  const [isBeginning, setIsBeginning] = useState(true);
-  const [isEnd, setIsEnd] = useState(false);
+  const slidePrev = () => {
+    swiperRef.current?.slidePrev();
+  };
+
+  const slideNext = () => {
+    swiperRef.current?.slideNext();
+  };
 
   return (
     <div className={styles['news-slider']}>
       <div className={styles.controls}>
-        <button onClick={() => swiperRef.current?.slidePrev()} aria-label="Предыдущий слайд" disabled={isBeginning}>
+        <button onClick={slidePrev} aria-label="Предыдущий слайд">
           {'<'}
         </button>
-        <button onClick={() => swiperRef.current?.slideNext()} aria-label="Следующий слайд" disabled={isEnd}>
+        <button onClick={slideNext} aria-label="Следующий слайд">
           {'>'}
         </button>
       </div>
 
       <Swiper
-        autoHeight={false}
         slidesPerView={1.2}
         spaceBetween={8}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
-          setIsBeginning(swiper.isBeginning);
-          setIsEnd(swiper.isEnd);
-        }}
-        onSlideChange={(swiper) => {
-          setIsBeginning(swiper.isBeginning);
-          setIsEnd(swiper.isEnd);
         }}
         breakpoints={{
           1720: {
@@ -49,7 +47,7 @@ export function NewsSlider({ cards }: NewsSliderProps) {
           },
           768: {
             slidesPerView: 2,
-            spaceBetween: 20,
+            spaceBetween: 8,
           },
         }}
       >

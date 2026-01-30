@@ -4,10 +4,10 @@ import clsx from 'clsx';
 import { InfoCardProps } from './model/';
 import styles from './InfoCard.module.scss';
 
-export function InfoCard({ id, images, title, date, className, newTab, path }: InfoCardProps & { newTab?: boolean; path: string; className?: string; }) {
+export function InfoCard({ id, slug, images, title, date, className, newTab, path }: InfoCardProps & { newTab?: boolean; path: string; className?: string; }) {
   return (
     <Link
-      href={path + '/' + id}
+      href={path + '/' + (slug || id)}
       className={clsx(styles.card__info, className)}
       target={newTab ? '_blank' : undefined}
       rel={newTab ? 'noopener noreferrer' : undefined}

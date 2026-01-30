@@ -1,18 +1,40 @@
-export interface ServiceCardBadge {
-  icon: string;
-  text: string;
-}
+import { z } from 'zod';
 
-export interface ServiceCardProps {
-  id: string;
-  title: string;
-  images: string;
-  href?: string;
+// export interface ServiceCardBadge {
+//   icon: string;
+//   text: string;
+// }
 
-  serviseText?: string;
+// export interface ServiceCardProps {
+//   id: string;
+//   title: string;
+//   images: string;
+//   href?: string;
 
-  className?: string;
+//   serviseText?: string;
 
-  topLeftBadge?: ServiceCardBadge;
-  topRightBadge?: ServiceCardBadge;
-}
+//   className?: string;
+
+//   topLeftBadge?: ServiceCardBadge;
+//   topRightBadge?: ServiceCardBadge;
+// }
+
+export const ServiceCardSchema = z.object({
+  id: z.string(),
+  slug: z.string().optional(),
+  title: z.string(),
+  images: z.string(),
+  href: z.string().optional(),
+  description: z.string().optional(),
+  className: z.string().optional(),
+  topLeftBadge: z.object({
+    icon: z.string(),
+    text: z.string(),
+  }).optional(),
+  topRightBadge: z.object({
+    icon: z.string(),
+    text: z.string(),
+  }).optional(),
+});
+
+export type ServiceCard = z.infer<typeof ServiceCardSchema>;

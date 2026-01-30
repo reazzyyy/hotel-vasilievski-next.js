@@ -1,11 +1,10 @@
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
-import { getEventById } from '@shared/api/bitrix/events';
 import Image from 'next/image';
+import { getEventBySlug } from '@shared/api/bitrix/events/api';
 
-export default async function EventPage({ params }: { params: Promise<{ id: string; }>; }) {
-  const { id } = await params;
-
-  const event = await getEventById(id);
+export default async function EventPage({ params }: { params: Promise<{ slug: string; }>; }) {
+  const { slug } = await params;
+  const event = await getEventBySlug(slug);
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
@@ -15,14 +14,15 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
     href: '/events',
   }, {
     label: event?.title ?? '',
-    href: `/events/${id}`,
+    href: `/events/${slug}`,
   }];
+
   return (<>
     <Breadcrumbs items={breadcrumbs} />
     <h1 className="title">{event?.title}</h1>
     <div>
       {event?.images.map((image) => (
-        <Image key={image} src={image} alt={event?.title ?? ''} width={100} height={100} />
+        <Image key={image} src={'https://main.hotel-vasilevsky.ru' + image} alt={event?.title ?? ''} width={100} height={100} />
       ))}
     </div>
   </>);

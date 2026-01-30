@@ -1,10 +1,10 @@
 import styles from './page.module.scss';
-import { getNews } from '@shared/api/bitrix/news';
 import { InfoCard } from '@shared/ui/InfoCard/InfoCard';
 import clsx from 'clsx';
 import { Pagination } from '@features/Pagination';
 import { cookies } from 'next/headers';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
+import { getNewsPerPage } from '@shared/api/bitrix/news';
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ page?: string; }>; }) {
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
@@ -14,10 +14,9 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   const { page: pageParam } = await searchParams;
   const isMobile = (await cookies()).get('isMobile')?.value === 'true';
-  const NEWS_CARDS = await getNews();
   const limit = isMobile ? 2 : 16;
   const page = Number(pageParam ?? 1);
-  const total = Math.ceil(NEWS_CARDS.length / limit);
+  const { items: NEWS_CARDS, totalPages } = await getNewsPerPage(page, limit);
 
 
   return (
@@ -31,8 +30,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           ))}
 
         </div>
-        <Pagination page={page} total={total} />
       </section>
+      <Pagination page={page} total={totalPages} path='/news' />
     </>
   );
 }
