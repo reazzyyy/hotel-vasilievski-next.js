@@ -2,24 +2,16 @@ import styles from './ServiceCard.module.scss';
 import type { ServiceCardProps } from './model';
 import Image from 'next/image';
 import Link from 'next/link';
-
-
 import Button from '../button';
-
 import clsx from 'clsx';
 
-interface ServiceCardWithMobileProps extends ServiceCardProps {
-  isMobile: boolean;
-}
-
-
-export function  ServiceCard({ isMobile, ...props }: ServiceCardWithMobileProps) {
+export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
   const content = (
     <>
       <div className={styles['service-card-top']}>
         {props.topLeftBadge && (
           <div className={styles['service-card-top__left']}>
-            <Image src={props.topLeftBadge.icon} alt={''} width={6} height={6} />
+            <Image src={props.topLeftBadge.icon} alt="" width={6} height={6} />
             <span>{props.topLeftBadge.text}</span>
           </div>
         )}
@@ -30,31 +22,43 @@ export function  ServiceCard({ isMobile, ...props }: ServiceCardWithMobileProps)
           </div>
         )}
       </div>
+
       <div className={styles['service-image__wrapper']}>
-      <Image className={styles['service-card-image']} src={'https://main.hotel-vasilevsky.ru' + props.images} alt={props.title} width={415} height={480} />
+        <Image
+          className={styles['service-card-image']}
+          src={'https://main.hotel-vasilevsky.ru' + props.images}
+          alt={props.title}
+          width={415}
+          height={480}
+        />
       </div>
+
       <div className={styles.services__caption}>
-      <h3 className={styles['service-card-bottom']}>{props.title}</h3>
-      {/* <p className={styles.services__text}>{props.serviseText}</p> */}
-      <p className={styles.services__text}>Прозрачная вода, очищенная безопасными методами, а также противоток, имитирующим прибой</p>
-      {isMobile ? (
-          <Button variant="primary">Узнать подробнее</Button>
-        ) : (
-          <Button variant="tertiary">Узнать подробнее</Button>
-        )} 
-     
+        <h3 className={styles['service-card-bottom']}>{props.title}</h3>
+        <p className={styles.services__text}>
+       {props.serviseText}
+        </p>
+
+        {variant !== 'slider-card' && (
+          isMobile ? (
+            <Button variant="primary">Узнать подробнее</Button>
+          ) : (
+            <Button variant="tertiary">Узнать подробнее</Button>
+          )
+        )}
       </div>
     </>
   );
 
+  const cardClass = clsx(
+    styles['service-card'],
+    variant && styles[variant],
+    props.className && props.className
+  );
+
   if (props.href) {
-    return (
-      
-      <Link href={props.href} className={clsx(styles['service-card'], props.className && props.className)}>
-        {content}
-      </Link>
-    );
+    return <Link href={props.href} className={cardClass}>{content}</Link>;
   }
 
-  return <div className={clsx(styles['service-card'], props.className && props.className)}>{content}</div>;
+  return <div className={cardClass}>{content}</div>;
 }

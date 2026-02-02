@@ -55,6 +55,7 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
               href={`/promotion/${card.id}`}
               topLeftBadge={card.allInclusive}
               topRightBadge={card.dateNumber}
+              variant="slider-card"
             />
           </SwiperSlide>
         ))}
