@@ -25,7 +25,7 @@
     @include bp-min(md) {
       @include bp(lg) {
         grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(10, 120px);
+        grid-template-rows: repeat(9, 120px);
       }
     }
   
@@ -43,6 +43,10 @@
     }
   
     &__group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
       &:nth-of-type(1) {
         @include bp-min(md) {
           @include bp(lg) {
@@ -52,7 +56,7 @@
   
         @include bp-min(lg) {
           @include bp(xxxlCustom) {
-            grid-area: 1 / 2 / 3 / 1;
+            grid-area: 1 / 2 / 4 / 1;
           }
         }
   
@@ -71,8 +75,7 @@
   
         @include bp-min(lg) {
           @include bp(xxxlCustom) {
-            padding-top: 20px;
-            grid-area: 3 / 1 / 5 / 1;
+            grid-area: 4 / 1 / 5 / 1;
           }
         }
   
@@ -121,6 +124,7 @@
       &:nth-of-type(5) {
         @include bp-min(md) {
           @include bp(lg) {
+            margin-top: 20px;
             grid-area: 3 / 1 / 6 / 1;
           }
         }
@@ -139,6 +143,7 @@
       &:nth-of-type(6) {
         @include bp-min(md) {
           @include bp(lg) {
+            margin-top: 20px;
             grid-area: 4 / 3 / 6 / 4;
           }
         }
@@ -175,10 +180,13 @@
       }
   
       &:nth-of-type(8) {
+        display: flex;
+        flex-direction: column;
+
         @include bp-min(md) {
           @include bp(lg) {
             grid-area: 9 / 1 / 10 / 4;
-  
+
             button {
               min-width: 100%;
             }
@@ -210,11 +218,38 @@
             }
           }
         }
+
+        & a {
+          font-family: var(--font-alice);
+          font-size: 32px;
+          font-weight: 400;
+          line-height: 100%;
+        }
+      }
+
+      &--wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        @include bp(lg) {
+          flex-direction: unset;
+          justify-content: space-between;
+        }
+
+        @include bp(md) {
+          flex-direction: column;
+
+          & a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+        }
       }
     }
   
     &__title {
-      margin-bottom: 20px;
       font-family: var(--font-alice);
       font-size: 32px;
       font-weight: 400;
@@ -235,20 +270,10 @@
       font-family: var(--font-manrope);
       font-size: 16px;
       font-weight: 500;
-      line-height: 100%;
-  
-      a,
-      span {
-        margin-left: 8px;
-      }
+      line-height: 100%;  
     }
   
-    &__link {
-      font-family: var(--font-alice);
-      font-size: 32px;
-      font-weight: 400;
-      line-height: 100%;
-    }
+
   
     &__icon_mr4 {
       margin-left: 4px;
@@ -289,9 +314,10 @@
   }
 
   &__button {
-    margin-top: 45px;
+    max-width: 100%;
+    margin-top: 25px;
     text-wrap: nowrap;
-  
+
     @include bp(md) {
       min-width: 100%;
     }
@@ -302,7 +328,7 @@
     margin: 48px 0 0;
     border: 1px solid #4c5152;
   
-    @include bp-min(xxxlCustom) {
+    @include bp-min(lg) {
       margin: 0;
     }
   }

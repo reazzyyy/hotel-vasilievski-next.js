@@ -7,18 +7,20 @@ import relevantIcon from '/public/_static/relevant.svg';
 import Button from '@shared/ui/button';
 
 export function Footer() {
+  const blocks = FOOTER_DATA.sections.filter(section => section.blockLinks);
+  const specialLinks = FOOTER_DATA.sections.filter(section => !section.blockLinks);
+
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles['footer-grid']}>
-          {FOOTER_DATA.sections.map(section => (
+          {blocks.map(section => (
             <div key={section.id} className={styles['footer-grid__group']}>
 
-              {typeof section.title === 'string' && (
-                <h3 className={styles['footer-grid__title']}>{section.title}</h3>
-              )}
+              <a href={section.titleHref} className={styles['footer-grid__title']}>{section.title}</a>
+          
 
-              {section.text && (
+              {section.blockLinks && (
                 <ul
                   className={
                     section.title === 'Контакты'
@@ -26,7 +28,7 @@ export function Footer() {
                       : styles['footer-grid__items']
                   }
                 >
-                  {section.text.map(item => (
+                  {section.blockLinks.map(item => (
                     <li key={item.id} className={styles['footer-grid__item']}>
                       {item.icon && (
                         <Image
@@ -37,17 +39,13 @@ export function Footer() {
                         />
                       )}
 
-                      {item.href ? (
-                        item.href.startsWith('http') ||
-                        item.href.startsWith('mailto') ||
-                        item.href.startsWith('tel') ? (
-                          <a href={item.href}>{item.text}</a>
+                        {item.href ? (
+                          <Link href={item.href} className={styles['footer-grid__link']}>
+                            {item.text}
+                          </Link>
                         ) : (
-                          <Link href={item.href}>{item.text}</Link>
-                        )
-                      ) : (
-                        <span>{item.text}</span>
-                      )}
+                          <span>{item.text}</span>
+                        )}
 
                       {item.prevIcon && (
                         <Image
@@ -62,41 +60,40 @@ export function Footer() {
                   ))}
                 </ul>
               )}
-
-              {Array.isArray(section.title) && (
-                <ul className={styles['footer-grid__special']}>
-                  {section.title.map(link => (
-                    <li key={link.id} className={styles['footer-grid__item']}>
-                      <Link
-                        href={link.href ?? '#'}
-                        className={styles['footer-grid__link']}
-                      >
-                        {link.text}
-                      </Link>
-                      {link.icon && (
-                        <Image
-                          src={link.icon}
-                          alt=""
-                          width={20}
-                          height={20}
-                          className={styles['footer-grid__icon_mr12']}
-                        />
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {section.id === '8' && (
-                <Button
-                  className={`${styles.footer__button} ${styles['footer-grid__button_fw']}`}
-                  variant="tertiary"
-                >
-                  Забронировать проживание
-                </Button>
-              )}
             </div>
           ))}
+
+          {specialLinks.length > 0 && (
+            <div className={styles['footer-grid__group']}>
+              <div className={styles['footer-grid__group--wrap']}>
+                {specialLinks.map(section => (
+                  <Link
+                    key={section.id}
+                    href={section.titleHref ?? '#'}
+                    className={styles['footer-grid__link']}
+                  >
+                    {section.title}
+                    {section.titleIcon && (
+                      <Image
+                        src={section.titleIcon}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className={styles['footer-grid__icon_mr12']}
+                      />
+                    )}
+                  </Link>
+                ))}
+              </div>
+
+              <Button
+                className={`${styles.footer__button} ${styles['footer-grid__button_fw']}`}
+                variant="tertiary"
+              >
+                Забронировать проживание
+              </Button>
+            </div>
+          )}
         </div>
 
         <hr className={styles['footer-line']} />
@@ -112,7 +109,7 @@ export function Footer() {
             alt="Васильевский парк отель"
           />
 
-          <Link href="#" className={styles['footer-bottom__link']}>
+          <Link href="https://relevant.ru" className={styles['footer-bottom__link']}>
             <p>Разработка и продвижение сайта</p>
             <Image src={relevantIcon} alt="Relevant" />
           </Link>

@@ -6,15 +6,16 @@ export type FooterLink = {
   prevIcon?: string;
 };
 
-export type FooterSection = {
+export type FooterBlock = {
   id: string;
-  title?: string | FooterLink[];
-  text?: FooterLink[];
-  href?: string;
+  title?: string;
+  titleIcon?: string;
+  titleHref?: string;
+  blockLinks?: FooterLink[];
 };
 
 export type FooterDataProps = {
-  sections: FooterSection[];
+  sections: FooterBlock[];
 };
 
 
@@ -23,33 +24,39 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: '1',
       title: 'Об отеле',
-      text: [ {
+      blockLinks: [ 
+      {
         id: '1',
         text: 'О нас',
         href: '/about',
       },
       {
         id: '2',
+        text: 'События',
+        href: '/news',
+      },
+      {
+        id: '3',
         text: 'Галерея',
         href: '/gallery',
       },
       {
-        id: '3',
+        id: '4',
         text: 'Отзывы',
         href: '/reviews',
       },
       {
-        id: '4',
+        id: '5',
         text: 'Ответы на вопросы',
         href: '/reviews',
       },
       ],
-      href: '/about',
+      titleHref: '/about',
     },
     {
       id: '2',
       title: 'Ресторанный комплекс',
-      text: [ {
+      blockLinks: [ {
         id: '1',
         text: 'О ресторане',
         href: '/restaurant',
@@ -70,12 +77,12 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/menu',
       },
       ],
-      href: '/complex',
+      titleHref: '/complex',
     },
     {
       id: '3',
       title: 'Номера',
-      text: [ {
+      blockLinks: [ {
         id: '1',
         text: 'Сюит Вилла',
         href: '/catalog/rooms/villa',
@@ -131,12 +138,12 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/catalog/rooms/i-kategoriya-komfort-dlya-lyudey-s-ogranichennymi-vozmozhnostyami',
       },
       ],
-      href: '/rent',
+      titleHref: '/rent',
     },
     {
       id: '4',
       title: 'Досуг',
-      text: [ {
+      blockLinks: [ {
         id: '1',
         text: 'Варианты досуга',
         href: '/leisure',
@@ -177,12 +184,12 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/leisure',
       },
       ],
-      href: '/leisure',
+      titleHref: '/leisure',
     },
     {
       id: '5',
       title: 'Спа-центр',
-      text: [ {
+      blockLinks: [ {
         id: '1',
         text: 'О спа-центре',
         href: '/spa',
@@ -223,12 +230,12 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/spa',
       },
       ],
-      href: '/spa',
+      titleHref: '/spa',
     },
     {
       id: '6',
       title: 'Прайс-лист',
-      text: [ {
+      blockLinks: [ {
         id: '1',
         text: 'Зимний отдых',
         href: '/price',
@@ -249,12 +256,12 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/price',
       },
       ],
-      href: '/price',
+      titleHref: '/price',
     },
     {
       id: '7',
       title: 'Контакты',
-      text: [
+      blockLinks: [
         {
           id: '1',
           text: 'Самарская обл., Безенчукский р-н, северо-западнее села Владимировка',
@@ -287,30 +294,25 @@ export const FOOTER_DATA: FooterDataProps = {
           icon: '/_static/tg.svg',
           },
       ],
-      href: '/contacts',
+      titleHref: '/contacts',
     },
     {
       id: '8',
-      title: [
-        {
-          id: '1',
-          text: 'Корпоративы',
-          href: '/corporate',
-          icon: '/_static/arrow-right.svg',
-        },
-        {
-          id: '2',
-          text: 'Новости',
-          href: '/news',
-          icon: '/_static/arrow-right.svg',
-        },
-        {
-          id: '3',
-          text: 'Акции',
-          href: '/promotions',
-          icon: '/_static/arrow-right.svg',
-        },
-      ],
+      title: 'Корпоративы',
+      titleHref: '/corporate',
+      titleIcon: '/_static/arrow-right.svg',
+    },
+    {
+      id: '9',
+      title: 'Новости',
+      titleHref: '/news',
+      titleIcon: '/_static/arrow-right.svg',
+    },
+    {
+      id: '10',
+      title: 'Акции',
+      titleHref: '/promotions',
+      titleIcon: '/_static/arrow-right.svg',
     },
   ],
 };
