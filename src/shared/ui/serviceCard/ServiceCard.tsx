@@ -10,22 +10,22 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
     <>
       <div className={styles['service-card-top']}>
         {props.topLeftBadge && (
-          <div className={styles['service-card-top__left']}>
+          <div className={styles['service-card-top__badge']}>
             <Image src={props.topLeftBadge.icon} alt="" width={6} height={6} />
             <span>{props.topLeftBadge.text}</span>
           </div>
         )}
         {props.topRightBadge && (
-          <div className={styles['service-card-top__right']}>
+          <div className={styles['service-card-top__date']}>
             <Image src={props.topRightBadge.icon} alt={props.topRightBadge.text} width={24} height={24} />
             <span>{props.topRightBadge.text}</span>
           </div>
         )}
       </div>
 
-      <div className={styles['service-image__wrapper']}>
+      <div className={styles['service-card__image_wrapper']}>
         <Image
-          className={styles['service-card-image']}
+          className={styles['service-card__image']}
           src={'https://main.hotel-vasilevsky.ru' + props.images}
           alt={props.title}
           width={415}
@@ -33,9 +33,9 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
         />
       </div>
 
-      <div className={styles.services__caption}>
-        <h3 className={styles['service-card-bottom']}>{props.title}</h3>
-        <p className={styles.services__text}>
+      <div className={styles['service-card__caption']}>
+        <h3 className={styles['service-card__bottom']}>{props.title}</h3>
+        <p className={styles['service-card__text']}>
        {props.serviseText}
         </p>
 
