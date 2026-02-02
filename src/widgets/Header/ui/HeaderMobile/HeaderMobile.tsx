@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useLayoutEffect } from 'react';
+import { useState, useRef, useLayoutEffect,useCallback } from 'react';
 import Image from 'next/image';
 import clsx from 'clsx';
 
@@ -28,6 +28,12 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
   const [headerHeight, setHeaderHeight] = useState(0);
 
   const headerRef = useRef<HTMLElement>(null);
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    setActiveDropdown(null);
+  }, []);
+  
 
   useLayoutEffect(() => {
     if (!headerRef.current) return;
@@ -102,13 +108,13 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                         <ul className={clsx(styles.dropdown, isOpen && styles.open)}>
                           {item.children.map((child) => (
                             <li key={child.link}>
-                              <NavItem label={child.text} href={child.link} />
+                              <NavItem label={child.text} href={child.link} onClick={closeMenu}/>
                             </li>
                           ))}
                         </ul>
                       </>
                     ) : (
-                      <NavItem label={item.text} href={item.link} className={styles['item-header']} />
+                      <NavItem label={item.text} href={item.link} className={styles['item-header']} onClick={closeMenu}/>
                     )}
                   </li>
                 );
