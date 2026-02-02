@@ -23,30 +23,34 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
         )}
       </div>
 
-      <div className={styles['service-card__image_wrapper']}>
-        <Image
-          className={styles['service-card__image']}
-          src={'https://main.hotel-vasilevsky.ru' + props.images}
-          alt={props.title}
-          width={415}
-          height={480}
-        />
-      </div>
+      {/* <div className={styles['service-card__image_wrapper']}> */}
+      <Image
+        className={styles['service-card__image']}
+        src={'https://main.hotel-vasilevsky.ru' + props.images}
+        alt={props.title}
+        width={415}
+        height={480}
+      />
+      {/* </div> */}
 
-      <div className={styles['service-card__caption']}>
-        <h3 className={styles['service-card__bottom']}>{props.title}</h3>
-        <p className={styles['service-card__text']}>
-       {props.serviseText}
+      {variant && <h3 className={styles['service-card__title']}>{props.title}</h3>}
+
+      {!variant && <div className={styles['service-card__caption']}>
+        <h3 className={styles['service-card__title']}>{props.title}</h3>
+        <p className={styles['service-card__description']}>
+          {props.serviseText}
         </p>
 
-        {variant !== 'slider-card' && (
+        {
           isMobile ? (
             <Button variant="primary">Узнать подробнее</Button>
           ) : (
             <Button variant="tertiary">Узнать подробнее</Button>
           )
-        )}
+        }
+
       </div>
+      }
     </>
   );
 
