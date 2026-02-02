@@ -31,7 +31,7 @@ export const spaDetailPageSchema = z.object({
   id: z.string().optional(),
   slug: z.string().optional(),
   title: z.string(),
-  subtitle: z.string().optional(),
+  description: z.string().optional(),
   card: z.array(z.object({
     time: z.string().optional(),
     subtitle: z.string().optional(),
