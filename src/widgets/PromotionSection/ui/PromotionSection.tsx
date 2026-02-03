@@ -4,7 +4,7 @@ import { Button } from '@shared/ui';
 import { getPromotions } from '@shared/api/bitrix/promotion';
 
 export async function PromotionSection() {
-  const PROMOTION_CARDS = await getPromotions();
+  const promotions = await getPromotions();
 
   return (
     <section className={styles.promotion}>
@@ -12,7 +12,7 @@ export async function PromotionSection() {
         <div className={styles.header}>
           <h2 className={styles.title}>Акции</h2>
         </div>
-        <PromotionSlider cards={PROMOTION_CARDS} />
+        <PromotionSlider cards={promotions} />
         <Button className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
           Смотреть все акции
         </Button>

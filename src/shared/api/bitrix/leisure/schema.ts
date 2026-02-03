@@ -8,3 +8,5 @@ export const LeisureDetailPageSchema = z.object({
   description: z.string(),
   images: z.array(z.string()),
 });
+
+export type LeisureDetailPage = z.infer<typeof LeisureDetailPageSchema>;

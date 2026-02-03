@@ -1,12 +1,8 @@
-export type Slide = {
-  emoji: string;
-  label: string;
-  title: string;
-  description: string;
-  link: string;
-};
+import type { SalesSlide } from '@shared/api/bitrix/salesSlider';
 
-export const SLIDES: Slide[] = [
+export type Slide = SalesSlide;
+
+export const SLIDES: SalesSlide[] = [
   {
     emoji: '🔥',
     label: 'Акция',

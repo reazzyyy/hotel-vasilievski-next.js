@@ -17,7 +17,7 @@ export default function InfoCardSection({ cards, title, searchParams, path, clas
           ))}
         </div>
 
-        <Pagination page={Number(searchParams?.page ?? 1)} total={cards.length} />
+        <Pagination page={Number(searchParams?.page ?? 1)} total={cards.length} path={path} />
       </div>
     </section>
   );

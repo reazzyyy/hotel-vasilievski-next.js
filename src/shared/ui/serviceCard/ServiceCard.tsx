@@ -1,11 +1,15 @@
 import styles from './ServiceCard.module.scss';
-import type { ServiceCardProps } from './model';
+import type { ServiceCard } from './model';
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '../button';
 import clsx from 'clsx';
+interface ServiceCardWithMobileProps extends ServiceCard {
+  isMobile?: boolean;
+  variant?: 'slider-card';
+}
 
-export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
+export function ServiceCard({ isMobile,variant, ...props }: ServiceCardWithMobileProps) {
   const content = (
     <>
       <div className={styles['service-card-top']}>
@@ -36,16 +40,12 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
       {!variant && <div className={styles['service-card__caption']}>
         <h3 className={styles['service-card__title']}>{props.title}</h3>
         <p className={styles['service-card__description']}>
-          {props.serviseText}
+          {props.description}
         </p>
 
-        {
-          isMobile ? (
-            <Button variant="primary">Узнать подробнее</Button>
-          ) : (
-            <Button variant="tertiary">Узнать подробнее</Button>
-          )
-        }
+        <Button variant={isMobile ? 'primary' : 'tertiary'} link={props.href}>
+            Узнать подробнее
+        </Button>
 
       </div>
       }
