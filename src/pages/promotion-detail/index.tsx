@@ -26,6 +26,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
           <div className={styles.promotion__wrapper}>
             {promotion && (
               <>
+                {(promotion?.subtitle || promotion?.description?.[0]) && (
                 <div className={styles.promotion__content}>
                   {promotion.subtitle && <h3>{promotion?.subtitle}</h3>}
 
@@ -35,18 +36,19 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
                   {promotion?.highlight && <p className={styles.promotion__content__highlight}>{promotion?.highlight}</p>}
                   <Button link="/booking" variant="primary">Забронировать проживание</Button>
                 </div>
-
+                )}
+                {promotion?.image && (
                 <div className={styles.promotion__image}>
-                  {promotion?.image && (
+                    {promotion.image && (
                     <Image
                       src={'https://main.hotel-vasilevsky.ru/' + promotion?.image}
-                      alt={promotion?.title || ''}
+                        alt={promotion?.title}
                       width={850}
                       height={400}
                     />
                   )}
                 </div>
-
+                )}
               </>
             )}
           </div>
