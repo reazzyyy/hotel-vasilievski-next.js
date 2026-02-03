@@ -13,7 +13,7 @@ export async function PromotionSection() {
           <h2 className={styles.title}>Акции</h2>
         </div>
         <PromotionSlider cards={promotions} />
-        <Button className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
+        <Button link="/promotion" className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
           Смотреть все акции
         </Button>
       </div>

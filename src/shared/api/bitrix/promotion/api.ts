@@ -53,3 +53,16 @@ export async function getPromotionById(id: string): Promise<PromotionDetailPage 
 
   return parsed.data.result ?? null;
 }
+
+export async function getPromotionBySlug(slug: string): Promise<PromotionDetailPage | null> {
+  const data = await bitrixRequest<PromotionDetailPageResponse>({
+    path: `ozt1q2s403qu8s1w/mymenu.promotions.detail?slug=${slug}`,
+    revalidate: 30,
+  });
+  const parsed = PromotionDetailPageResponseSchema.safeParse(data);
+  if (!parsed.success) {
+    console.error('[getPromotionBySlug] Failed to parse response:', parsed.error);
+    return null;
+  }
+  return parsed.data.result ?? null;
+}
