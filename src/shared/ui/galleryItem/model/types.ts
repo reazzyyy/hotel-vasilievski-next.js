@@ -1,14 +1,10 @@
+import type { GalleryItem } from '@shared/api/bitrix/gallerey/';
 import { ReactNode } from 'react';
 
-export type GalleryItemProps = {
-  id: string;
-  image: string;
-  alt?: string;
-  category?: string;
-};
+export type GalleryItemProps = GalleryItem;
 
 export type GalleryItemsList = {
-  images: GalleryItemProps[];
+  images: GalleryItem[];
   children?: ReactNode;
   className?: string;
 };

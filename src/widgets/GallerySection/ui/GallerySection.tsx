@@ -1,12 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import { GALLERY_TABS } from '../model/types';
 import type { GalleryItemsList } from '@shared/ui/galleryItem/model';
 import styles from './GallerySection.module.scss';
 import { Tabs } from '@features/Tabs';
 import { useState } from 'react';
 import clsx from 'clsx';
+import { Gallery } from './Gallery';
 
 export function GallerySection({ images, children, className }: GalleryItemsList & { className?: string; }) {
   const [activeTab, setActiveTab] = useState<string>('all');
@@ -27,18 +27,8 @@ export function GallerySection({ images, children, className }: GalleryItemsList
       <div className="container">
         <h2 className={styles['gallery__title']}>Фотогалерея</h2>
         <Tabs tabs={GALLERY_TABS} activeTab={activeTab} onTabChange={onTabChange} variant={'white'} />
-        <div className={styles['gallery__wrapper']}>
-          {filteredImages.map((card) => (
-            <Image
-              key={card.id}
-              className={styles['gallery__image']}
-              src={card.image}
-              alt={'Изображение из галлереи отеля'}
-              height={300}
-              width={415}
-            />
-          ))}
-        </div>
+
+        <Gallery images={filteredImages} />
 
         {children}
       </div>
