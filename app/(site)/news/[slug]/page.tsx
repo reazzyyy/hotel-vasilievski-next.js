@@ -25,19 +25,23 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
       <section className={styles['news-detail']}>
         <div className="container">
           <h1 className={styles['news-detail__title']}>{news?.title}</h1>
+
           <div className={styles['news-detail__wrapper']}>
-            <div className={styles['news-detail__content']}>
+            {(news?.description?.[0] || news?.subtitle) && (
+              <div className={styles['news-detail__content']}>
 
-              <h3>{news?.subtitle}</h3>
+                <h3>{news?.subtitle}</h3>
 
-              {news?.description?.map((item) => (
-                <div className={styles['news-detail__info']} key={item}>{item}</div>
-              ))}
+                {news?.description?.map((item) => (
+                  <div className={styles['news-detail__info']} key={item}>{item}</div>
+                ))}
 
-            </div>
+              </div>
+            )}
 
-          <Image className={styles['news-detail__image']} src={'https://main.hotel-vasilevsky.ru' + news?.image || ''} alt={news?.title || ''} width={850} height={400} />
-
+            {news?.image && (
+              <Image className={styles['news-detail__image']} src={'https://main.hotel-vasilevsky.ru' + news?.image} alt={news?.title} width={850} height={400} />
+            )}
           </div>
         </div>
       </section>
@@ -45,7 +49,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
       <section className={styles['similar']}>
         <div className="container">
           <h2 className={styles['similar__title']}>Похожие новости</h2>
-          <InfoCardsSlider cards = {SIMILAR_NEWS} href = '/news'/>
+          <InfoCardsSlider cards={SIMILAR_NEWS} href='/news' />
         </div>
       </section>
     </>
