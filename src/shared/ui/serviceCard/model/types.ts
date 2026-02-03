@@ -34,5 +34,10 @@ export const ServiceCardSchema = z.object({
   }).optional(),
 });
 
+export const ServiceCardsListSchema = z.array(ServiceCardSchema);
+
 export type ServiceCard = z.infer<typeof ServiceCardSchema>;
+export type ServiceCardsList = z.infer<typeof ServiceCardsListSchema>;
+
+
 export type ServiceCardProps = ServiceCard;
