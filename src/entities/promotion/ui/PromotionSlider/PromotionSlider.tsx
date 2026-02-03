@@ -30,19 +30,19 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
         </button>
       </div>
       <Swiper
-        slidesPerView={1.2} // <- показываем 1.5 слайда на малых экранах (<768)
+        slidesPerView={1.2} 
         spaceBetween={12}
         onSwiper={(swiper) => (swiperRef.current = swiper)}
         breakpoints={{
           768: {
-            slidesPerView: 2, // от 768px и выше — 2 слайда
+            slidesPerView: 2, 
             spaceBetween: 20,
           },
           1368: {
-            slidesPerView: 3, // от 1024px и выше — 3 слайда
+            slidesPerView: 3,
           },
           1700: {
-            slidesPerView: 4, // и т.д.
+            slidesPerView: 4, 
           },
         }}
       >

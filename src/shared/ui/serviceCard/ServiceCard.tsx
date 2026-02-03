@@ -43,7 +43,7 @@ export function ServiceCard({ isMobile,variant, ...props }: ServiceCardWithMobil
           {props.description}
         </p>
 
-        <Button variant={isMobile ? 'primary' : 'tertiary'} link={props.href}>
+        <Button variant={isMobile ? 'primary' : 'tertiary'}>
             Узнать подробнее
         </Button>
 
