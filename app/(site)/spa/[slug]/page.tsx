@@ -1,13 +1,14 @@
-import { SPA_DETAIL_DATA } from '@/pages/spa/model';
+// import { SPA_DETAIL_DATA } from '@/pages/spa/model';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { GallerySection } from '@/widgets/GallerySection';
 import { GALLERY_ITEMS } from '@/widgets/GallerySection';
 import styles from './Page.module.scss';
+import { getSpaBySlug } from '@/shared/api/bitrix/spa';
 
-
-export default async function SpaDetailPage({ params }: { params: Promise<{ id: string; }>; }) {
-  const { id } = await params;
-  const DATA = SPA_DETAIL_DATA.find(item => item.id === id);
+export default async function SpaDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
+  const { slug } = await params;
+  // const DATA = SPA_DETAIL_DATA.find(item => item.id === slug);
+  const DATA = await getSpaBySlug(slug);
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Спа-центр',
@@ -16,12 +17,10 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ id: 
 
   breadcrumbs.push({
     label: DATA?.title || '',
-    href: `/spa/${id}`,
+    href: `/spa/${slug}`,
   });
 
   return (
-    <>
-      {DATA && (
         <section className={styles['spa-detail']}>
           <Breadcrumbs items={breadcrumbs} />
           <div className="container">
@@ -29,7 +28,7 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ id: 
             <p className={styles['spa-detail__description']}>{DATA?.description}</p>
             <div className={styles['spa-detail__card']}>
               <div className={styles['spa-detail__wrapper']}>
-                {DATA.card.map((item, index) => (
+                {DATA?.card.map((item, index) => (
                   item.time && item.subtitle && (
                     <div key={index} className={styles['spa-detail__item']}>
                       <div>
@@ -42,7 +41,7 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ id: 
               </div>
 
               <p className={styles['spa-detail__subtext']}>
-                {DATA.subtext}
+                {DATA?.subtext}
               </p>
             </div>
 
@@ -50,7 +49,5 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ id: 
 
           <GallerySection images={GALLERY_ITEMS} ></GallerySection>
         </section>
-      )}
-    </>
   );
 }
