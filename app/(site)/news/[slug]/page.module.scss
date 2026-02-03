@@ -1,0 +1,87 @@
+@use '../../../../src/shared/styles/mixins.scss' as *;
+
+.news-detail {
+  &__title {
+    @include bp(md) {
+      text-align: start;
+    }
+  }
+
+  &__wrapper {
+    display: flex;
+    gap: 20px;
+
+    @include bp(lg) {
+      flex-direction: column;
+    }
+  }
+
+  &__content {
+    max-width: 850px;
+    height: auto;
+    padding: 40px;
+    border-radius: 12px;
+    background-color: #fff;
+
+    @include bp(md) {
+      padding: 20px;
+    }
+
+    & h3 {
+      margin-bottom: 20px;
+
+      @include bp(md) {
+        margin-bottom: 12px;
+      }
+    }
+
+  }
+
+  &__image {
+    border-radius: 12px;
+    object-fit: cover;
+
+    @include bp(lg) {
+      width: 100%;
+      order: -1;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    & p {
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+    }
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+
+      & li {
+        font-family: var(--font-manrope);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 150%;
+        list-style-type: disc;
+      }
+    }
+  }
+}
+
+.similar {
+  &__title {
+    margin-bottom: 40px;
+    text-align: center;
+  
+    @include bp(md) {
+      margin-bottom: 28px;
+      text-align: unset;
+    }
+  }
+}

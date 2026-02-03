@@ -1,11 +1,16 @@
 import Image from 'next/image';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { getNewsItemById, getNewsItemBySlug } from '@shared/api/bitrix/news';
+import styles from './page.module.scss';
+import { NewsSlider } from '@/entities/news/ui/NewsSlider/NewsSlider';
+import { getNews } from '@/shared/api/bitrix/news';
+import { InfoCardsSlider } from '@shared/ui';
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
   const { slug } = await params;
   const news = await getNewsItemBySlug(slug);
 
+  const SIMILAR_NEWS = await getNews();
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Новости',
@@ -17,24 +22,30 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <section className="news-detail">
+      <section className={styles['news-detail']}>
         <div className="container">
-          <h1>{news?.title}</h1>
-          <div className="news-detail__wrapper">
-            <div className="news-detail__content">
+          <h1 className={styles['news-detail__title']}>{news?.title}</h1>
+          <div className={styles['news-detail__wrapper']}>
+            <div className={styles['news-detail__content']}>
 
-              <h2>{news?.subtitle}</h2>
+              <h3>{news?.subtitle}</h3>
 
               {news?.description?.map((item) => (
-                <p key={item}>{item}</p>
+                <div className={styles['news-detail__info']} key={item}>{item}</div>
               ))}
 
             </div>
+
+          <Image className={styles['news-detail__image']} src={'https://main.hotel-vasilevsky.ru' + news?.image || ''} alt={news?.title || ''} width={850} height={400} />
+
           </div>
+        </div>
+      </section>
 
-
-          <Image src={'https://main.hotel-vasilevsky.ru' + news?.image || ''} alt={news?.title || ''} width={415} height={300} />
-
+      <section className={styles['similar']}>
+        <div className="container">
+          <h2 className={styles['similar__title']}>Похожие новости</h2>
+          <InfoCardsSlider cards = {SIMILAR_NEWS} href = '/news'/>
         </div>
       </section>
     </>
