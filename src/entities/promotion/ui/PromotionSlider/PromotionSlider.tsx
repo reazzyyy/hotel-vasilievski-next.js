@@ -30,25 +30,25 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
         </button>
       </div>
       <Swiper
-        slidesPerView={1.2} 
+        slidesPerView={1.2}
         spaceBetween={12}
         onSwiper={(swiper) => (swiperRef.current = swiper)}
         breakpoints={{
           768: {
-            slidesPerView: 2, 
+            slidesPerView: 2,
             spaceBetween: 20,
           },
           1368: {
             slidesPerView: 3,
           },
           1700: {
-            slidesPerView: 4, 
+            slidesPerView: 4,
           },
         }}
       >
         {cards.map((card) => (
           <SwiperSlide key={card.id}>
-            <ServiceCard {...card} variant="slider-card" />
+            <ServiceCard {...card} variant="slider-card" href={`/promotion/${card.slug}`} />
           </SwiperSlide>
         ))}
       </Swiper>

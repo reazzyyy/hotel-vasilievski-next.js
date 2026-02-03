@@ -66,7 +66,7 @@ export function RoomsSection({ rooms, isTouchDevice }: { rooms: RoomList; isTouc
           </div>
         )}
 
-        <Button variant="primary" link="/rent" className={styles['rooms-button']}>
+        <Button variant="primary" link="/booking" className={styles['rooms-button']}>
           Смотреть все номера
         </Button>
       </div>

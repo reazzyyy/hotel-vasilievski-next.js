@@ -55,11 +55,11 @@ export function NewsSlider({ cards }: NewsSliderProps) {
           <SwiperSlide className={styles['news-slide']} key={card.id}>
             <InfoCard
               id={card.id}
+              slug={card.slug}
               images={card.images}
               title={card.title}
               date={card.date}
-              newTab={true}
-              path='/news/'
+              path='/news'
             />
           </SwiperSlide>
         ))}

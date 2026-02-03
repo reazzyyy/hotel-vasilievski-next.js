@@ -10,7 +10,7 @@ export function ReviewsSection() {
       <div className={clsx('container', styles['reviews-container'])}>
         <h2 className={styles['reviews__title']}>Отзывы</h2>
         <ReviewCardSlider />
-        <Button className={styles['reviews__button']} variant="tertiary" link={'/reviews'}>
+        <Button className={styles['reviews__button']} variant="tertiary" target={true} link={'https://yandex.ru/maps/org/park_otel_vasilyevskiy/1097053052/reviews/?ll=49.338631%2C53.127916&tab=reviews&z=14.62'}>
           Смотреть все отзывы
         </Button>
       </div>

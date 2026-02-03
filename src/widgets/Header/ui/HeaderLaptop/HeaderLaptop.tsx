@@ -59,7 +59,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               </div>
 
               <div className={styles['right-item']}>
-                <Button>Забронировать</Button>
+                <Button link="/booking">Забронировать</Button>
               </div>
               <div className={styles['right-item']}>
                 <Button variant="icon">
