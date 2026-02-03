@@ -16,7 +16,7 @@
 
 
     @include bp(lg) {
-      flex-direction: column;
+      grid-template-columns: 1fr;
     }
 
     &:not(:has(.news-detail__content)) {
@@ -26,14 +26,18 @@
   }
 
   &__content {
-    max-width: 850px;
+    display: flex;
     height: fit-content;
     padding: 40px;
-    border-radius: 12px;
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 20px;
     background-color: #fff;
 
-    @include bp(md) {
+
+    @include bp(lg) {
       padding: 20px;
+
     }
 
     & h3 {
@@ -47,6 +51,7 @@
   }
 
   &__image {
+    width: 100%;
     height: 100%;
     border-radius: 12px;
     object-fit: cover;
