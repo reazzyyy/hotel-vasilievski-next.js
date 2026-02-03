@@ -6,7 +6,7 @@ export function Accordion(props: AccordionItemProps) {
   const { variant } = props;
   return (
     <div
-    className={`${styles.accordion} ${variant ? styles[`accordion--${variant}`] : ''}`}> 
+      className={`${styles.accordion} ${variant ? styles[`accordion--${variant}`] : ''}`}>
       <div className={styles['accordion__item']}>
         <label className={styles['accordion__header']}>
           <input type="checkbox" className={styles['accordion__input']} aria-hidden="false" />
@@ -19,7 +19,7 @@ export function Accordion(props: AccordionItemProps) {
             <Button
               variant="primary"
               className={styles.button}
-              link={props.pdf}
+              link={props.pdf ?? ''}
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -4,7 +4,7 @@ export const GalleryItemSchema = z.object({
   id: z.string(),
   image: z.string(),
   alt: z.string(),
-  category: z.string(),
+  category: z.string().nullable().optional(),
 });
 
 export const GalleryTabsSchema = z.object({
