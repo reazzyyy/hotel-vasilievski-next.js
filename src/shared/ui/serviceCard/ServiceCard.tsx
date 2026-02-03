@@ -23,7 +23,6 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
         )}
       </div>
 
-      {/* <div className={styles['service-card__image_wrapper']}> */}
       <Image
         className={styles['service-card__image']}
         src={'https://main.hotel-vasilevsky.ru' + props.images}
@@ -31,7 +30,6 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardProps) {
         width={415}
         height={480}
       />
-      {/* </div> */}
 
       {variant && <h3 className={styles['service-card__title']}>{props.title}</h3>}
 
