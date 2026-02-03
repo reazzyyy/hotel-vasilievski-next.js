@@ -17,7 +17,7 @@ export async function FaqSection() {
             </Accordion>
           ))}
         </div>
-        <Button variant="primary" link="#" className={styles['faq-section__button']}>
+        <Button variant="primary" link="/faq" className={styles['faq-section__button']}>
           Смотреть все ответы на вопросы
         </Button>
       </div>

@@ -1,1 +1,1 @@
-export type { InfoCardProps } from './types';
+export type { InfoCardProps, InfoCardsList } from './types';

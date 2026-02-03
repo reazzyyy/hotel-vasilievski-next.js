@@ -2,7 +2,7 @@ import type { ReviewCardProps } from '@shared/api/bitrix/reviews';
 
 export const REVIEWS_DATA: ReviewCardProps[] = [
   {
-    id: 1,
+    id: '1',
     images: ['/_static/review-1.png', '/_static/review-2.png', '/_static/review-3.png', '/_static/review-4.png', '/_static/review.png'],
     title: 'Рекомендуем всем знакомым',
     description:
@@ -14,7 +14,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 2,
+    id: '2',
     title: 'В номерах чисто и уютно',
     description:
       'Отличное место для отдыха. Великолепная природа, большое количество разных деревьев создают прекрасный внешний вид и разнообразие запахов. Тихо.спокойно. не хватает немного улыбок персонала ( но все очень вежливые и отзывчивые) В номерах чисто и уютно. Понравился бассейн, финская сауна. Питание вкусное. Кормят на убой, особенно шведский стол.Что не хватает - лавочек и урн.Рекомендую. Спасибо за отдых',
@@ -25,7 +25,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 3,
+    id: '3',
     images: ['/_static/review-3.png', '/_static/review-4.png'],
     title: 'Отличное место для отдыха',
     description:
@@ -37,7 +37,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 4,
+    id: '4',
     images: ['/_static/review-1.png', '/_static/review-2.png', '/_static/review-3.png', '/_static/review-4.png', '/_static/review.png'],
     title: 'Рекомендуем всем знакомым',
     description:
@@ -49,7 +49,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 5,
+    id: '5',
     title: 'В номерах чисто и уютно',
     description:
       'Отличное место для отдыха. Великолепная природа, большое количество разных деревьев создают прекрасный внешний вид и разнообразие запахов. Тихо.спокойно. не хватает немного улыбок персонала ( но все очень вежливые и отзывчивые) В номерах чисто и уютно. Понравился бассейн, финская сауна. Питание вкусное. Кормят на убой, особенно шведский стол.Что не хватает - лавочек и урн.Рекомендую. Спасибо за отдых',
@@ -60,7 +60,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 6,
+    id: '6',
     images: ['/_static/review-3.png', '/_static/review-4.png'],
     title: 'Отличное место для отдыха',
     description:
@@ -72,7 +72,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 7,
+    id: '7',
     images: ['/_static/review-1.png', '/_static/review-2.png', '/_static/review-3.png', '/_static/review-4.png', '/_static/review.png'],
     title: 'Рекомендуем всем знакомым',
     description:
@@ -84,7 +84,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 8,
+    id: '8',
     title: 'В номерах чисто и уютно',
     description:
       'Отличное место для отдыха. Великолепная природа, большое количество разных деревьев создают прекрасный внешний вид и разнообразие запахов. Тихо.спокойно. не хватает немного улыбок персонала ( но все очень вежливые и отзывчивые) В номерах чисто и уютно. Понравился бассейн, финская сауна. Питание вкусное. Кормят на убой, особенно шведский стол.Что не хватает - лавочек и урн.Рекомендую. Спасибо за отдых',
@@ -95,7 +95,7 @@ export const REVIEWS_DATA: ReviewCardProps[] = [
     link: '#',
   },
   {
-    id: 9,
+    id: '9',
     images: ['/_static/review-3.png', '/_static/review-4.png'],
     title: 'Отличное место для отдыха',
     description:

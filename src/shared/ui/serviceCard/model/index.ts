@@ -1,2 +1,2 @@
-export type { ServiceCard, ServiceCardProps, ServiceCardBadge } from './types';
-export { ServiceCardSchema } from './types';
+export type { ServiceCard, ServiceCardProps, ServiceCardBadge, ServiceCardsList } from './types';
+export { ServiceCardSchema, ServiceCardsListSchema } from './types';

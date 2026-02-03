@@ -24,6 +24,7 @@ export default function SiteLayout({
         title="Всё готово!"
         description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
         variant="textarea"
+        id="fos2"
       />
 
       <Map>

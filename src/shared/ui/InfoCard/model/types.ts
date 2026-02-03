@@ -8,5 +8,9 @@ export const InfoCardSchema = z.object({
   date: z.string().optional(),
 });
 
+export const InfoCardsListSchema = z.array(InfoCardSchema);
+
+
 
 export type InfoCardProps = z.infer<typeof InfoCardSchema>;
+export type InfoCardsList = z.infer<typeof InfoCardsListSchema>;

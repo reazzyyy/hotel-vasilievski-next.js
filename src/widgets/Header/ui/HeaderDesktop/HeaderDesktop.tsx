@@ -99,11 +99,11 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                   <span>Бронирование круглосуточно</span>
                 </div>
                 <div className={styles['right-item']}>
-                  <Button>Забронировать</Button>
+                  <Button link="/booking">Забронировать</Button>
                 </div>
                 <div className={styles['right-item']}>
-                  <Button variant="icon">
-                    <Image src="/_static/arrow-right.svg" alt="arrow-right" width={16} height={16} />
+                  <Button variant="icon-secondary" link='#fos2'>
+                    <Image src="/_static/pen-line.svg" alt="pen-line" width={24} height={24} />
                   </Button>
                 </div>
               </div>

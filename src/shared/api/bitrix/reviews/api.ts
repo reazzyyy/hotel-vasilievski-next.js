@@ -4,7 +4,7 @@ import { ReviewCardResponseSchema, type ReviewCardProps, type ReviewCardResponse
 
 export async function getReviews(): Promise<ReviewCardProps[]> {
   const data = await bitrixRequest<ReviewCardResponse>({
-    path: 'ozt1q2s403qu8s1w/mymenu.reviews.list',
+    path: 't7cb2t5zkmm04yzc/mymenu.reviews.list',
   });
   const parsed = ReviewCardResponseSchema.safeParse(data);
   if (!parsed.success) {

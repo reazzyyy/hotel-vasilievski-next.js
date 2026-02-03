@@ -8,12 +8,14 @@ export const EventDetailPageSchema = z.object({
   images: z.array(z.string()),
 });
 
+export const EventDetailPageResponseSchema = z.looseObject({
+  result: EventDetailPageSchema,
+});
+
 export const EventListSchema = z.array(InfoCardSchema);
 
 export const EventResponseSchema = z.looseObject({
-  result: z.object({
-    items: EventListSchema,
-  }),
+  result: EventListSchema
 });
 
 export const EventPerPageSchema = z.object({

@@ -10,7 +10,7 @@ import styles from './Callback.module.scss';
 import { CallbackProps, FormState, ValidationErrors } from '../model';
 
 
-export function Callback(props: CallbackProps) {
+export function Callback({ id, ...props }: CallbackProps & { id?: string; }) {
   const formId = useId();
   const [isPending, setIsPending] = useState(false);
   const [state, setState] = useState<FormState>({});
@@ -177,7 +177,7 @@ export function Callback(props: CallbackProps) {
   }
 
   return (
-    <section className={styles.callback}>
+    <section id={id ? id : undefined} className={styles.callback} >
       <div className={clsx('container', styles['callback-container'])}>
         <div className={styles['callback-content']}>
           <h2>{props.title}</h2>
@@ -249,6 +249,6 @@ export function Callback(props: CallbackProps) {
           </form>
         </div>
       </div>
-    </section>
+    </section >
   );
 }

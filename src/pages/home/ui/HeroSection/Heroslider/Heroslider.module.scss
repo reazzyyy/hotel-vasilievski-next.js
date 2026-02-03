@@ -56,6 +56,10 @@
     text-align: center;
     color: #fff;
   }
+
+  &__button {
+    padding: 8px 24px;
+  }
 }
 
 @include bp(md) {

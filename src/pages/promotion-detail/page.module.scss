@@ -15,6 +15,11 @@
     @include bp(xl) {
       grid-template-columns: 1fr;
     }
+
+    &:not(:has(.promotion__content)) {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
   }
 
   &__content {
@@ -51,6 +56,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+  }
+}
+
+.similar {
+  &__title {
+    margin-bottom: 40px;
+    text-align: center;
+
+    @include bp(md) {
+      margin-bottom: 28px;
+      text-align: unset;
     }
   }
 }
