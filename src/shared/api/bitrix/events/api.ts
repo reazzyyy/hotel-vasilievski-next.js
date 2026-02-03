@@ -6,6 +6,7 @@ import {
   type EventList,
   type EventDetailPage,
   type EventPerPage,
+  EventDetailPageResponseSchema,
 } from './schema';
 
 export async function getEvents(): Promise<EventList> {
@@ -21,7 +22,7 @@ export async function getEvents(): Promise<EventList> {
     return [];
   }
 
-  return parsed.data.result.items;
+  return parsed.data.result;
 }
 
 export async function getEventsPerPage(page: number, limit: number): Promise<EventPerPage> {
@@ -46,14 +47,14 @@ export async function getEventById(id: string): Promise<EventDetailPage | null> 
     revalidate: 30,
   });
 
-  const parsed = EventDetailPageSchema.safeParse(data);
+  const parsed = EventDetailPageResponseSchema.safeParse(data);
 
   if (!parsed.success) {
     console.error('[getEventById] Failed to parse response:', parsed.error);
     return null;
   }
 
-  return parsed.data ?? null;
+  return parsed.data.result;
 }
 
 export async function getEventBySlug(slug: string): Promise<EventDetailPage | null> {
@@ -62,12 +63,12 @@ export async function getEventBySlug(slug: string): Promise<EventDetailPage | nu
     revalidate: 30,
   });
 
-  const parsed = EventDetailPageSchema.safeParse(data);
+  const parsed = EventDetailPageResponseSchema.safeParse(data);
 
   if (!parsed.success) {
     console.error('[getEventBySlug] Failed to parse response:', parsed.error);
     return null;
   }
 
-  return parsed.data ?? null;
+  return parsed.data.result;
 }
