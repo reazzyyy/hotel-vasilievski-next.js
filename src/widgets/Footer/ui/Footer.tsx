@@ -1,38 +1,42 @@
 import styles from './Footer.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FOOTER_DATA } from '../model/types';
+// import { FOOTER_DATA } from '../model/types';
 import vasilievskyIcon from '/public/_static/logo-grey.svg';
 import relevantIcon from '/public/_static/relevant.svg';
 import Button from '@shared/ui/button';
+import { getFooter } from '@shared/api/bitrix/footer';
 
-export function Footer() {
-  const blocks = FOOTER_DATA.sections.filter(section => section.blockLinks);
-  const specialLinks = FOOTER_DATA.sections.filter(section => !section.blockLinks);
+export async function Footer() {
+
+  const FOOTER_DATA = await getFooter();
+    
+  const blocks = FOOTER_DATA?.filter(block => block.blockLinks);
+  const specialLinks = FOOTER_DATA?.filter(block => !block.blockLinks);
 
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles['footer-grid']}>
-          {blocks.map(section => (
-            <div key={section.id} className={styles['footer-grid__group']}>
+          {blocks?.map(block => (
+            <div key={block.id} className={styles['footer-grid__group']}>
 
-              <a href={section.titleHref} className={styles['footer-grid__title']}>{section.title}</a>
+              <a href={block.href} className={styles['footer-grid__title']}>{block.text}</a>
           
 
-              {section.blockLinks && (
+              {block.blockLinks && (
                 <ul
                   className={
-                    section.title === 'Контакты'
+                    block.text === 'Контакты'
                       ? styles['footer-grid__special']
                       : styles['footer-grid__items']
                   }
                 >
-                  {section.blockLinks.map(item => (
-                    <li key={item.id} className={styles['footer-grid__item']}>
+                  {block.blockLinks.map(item => (
+                    <li key={item.id || Math.random()} className={styles['footer-grid__item']}>
                       {item.icon && (
                         <Image
-                          src={item.icon}
+                          src={String(item.icon)}
                           alt=""
                           width={24}
                           height={24}
@@ -63,19 +67,19 @@ export function Footer() {
             </div>
           ))}
 
-          {specialLinks.length > 0 && (
+          {specialLinks?.[0] && (
             <div className={styles['footer-grid__group']}>
               <div className={styles['footer-grid__group--wrap']}>
-                {specialLinks.map(section => (
+                {specialLinks?.map(block => (
                   <Link
-                    key={section.id}
-                    href={section.titleHref ?? '#'}
+                    key={block.id}
+                    href={block.href ?? 'javascript:void(0)'}
                     className={styles['footer-grid__link']}
                   >
-                    {section.title}
-                    {section.titleIcon && (
+                    {block.text}
+                    {block.icon && (
                       <Image
-                        src={section.titleIcon}
+                        src={block.icon} 
                         alt=""
                         width={20}
                         height={20}

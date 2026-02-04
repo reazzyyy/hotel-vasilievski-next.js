@@ -1,18 +1,4 @@
-export type FooterLink = {
-  id: string;
-  text: string;
-  href?: string;
-  icon?: string;
-  prevIcon?: string;
-};
-
-export type FooterBlock = {
-  id: string;
-  title?: string;
-  titleIcon?: string;
-  titleHref?: string;
-  blockLinks?: FooterLink[];
-};
+import type { FooterBlock } from '@/shared/api/bitrix/footer';
 
 export type FooterDataProps = {
   sections: FooterBlock[];
@@ -23,7 +9,7 @@ export const FOOTER_DATA: FooterDataProps = {
   sections: [
     {
       id: '1',
-      title: 'Об отеле',
+      text: 'Об отеле',
       blockLinks: [ 
       {
         id: '1',
@@ -51,11 +37,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/reviews',
       },
       ],
-      titleHref: '/about',
+      href: '/about',
     },
     {
       id: '2',
-      title: 'Ресторанный комплекс',
+      text: 'Ресторанный комплекс',
       blockLinks: [ {
         id: '1',
         text: 'О ресторане',
@@ -77,11 +63,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/menu',
       },
       ],
-      titleHref: '/complex',
+      href: '/complex',
     },
     {
       id: '3',
-      title: 'Номера',
+      text: 'Номера',
       blockLinks: [ {
         id: '1',
         text: 'Сюит Вилла',
@@ -138,11 +124,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/catalog/rooms/i-kategoriya-komfort-dlya-lyudey-s-ogranichennymi-vozmozhnostyami',
       },
       ],
-      titleHref: '/rent',
+      href: '/rent',
     },
     {
       id: '4',
-      title: 'Досуг',
+      text: 'Досуг',
       blockLinks: [ {
         id: '1',
         text: 'Варианты досуга',
@@ -184,11 +170,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/leisure',
       },
       ],
-      titleHref: '/leisure',
+      href: '/leisure',
     },
     {
       id: '5',
-      title: 'Спа-центр',
+      text: 'Спа-центр',
       blockLinks: [ {
         id: '1',
         text: 'О спа-центре',
@@ -230,11 +216,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/spa',
       },
       ],
-      titleHref: '/spa',
+      href: '/spa',
     },
     {
       id: '6',
-      title: 'Прайс-лист',
+      text: 'Прайс-лист',
       blockLinks: [ {
         id: '1',
         text: 'Зимний отдых',
@@ -256,11 +242,11 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/price',
       },
       ],
-      titleHref: '/price',
+      href: '/price',
     },
     {
       id: '7',
-      title: 'Контакты',
+      text: 'Контакты',
       blockLinks: [
         {
           id: '1',
@@ -294,25 +280,25 @@ export const FOOTER_DATA: FooterDataProps = {
           icon: '/_static/tg.svg',
           },
       ],
-      titleHref: '/contacts',
+      href: '/contacts',
     },
     {
       id: '8',
-      title: 'Корпоративы',
-      titleHref: '/corporate',
-      titleIcon: '/_static/arrow-right.svg',
+      text: 'Корпоративы',
+      href: '/corporate',
+      icon: '/_static/arrow-right.svg',
     },
     {
       id: '9',
-      title: 'Новости',
-      titleHref: '/news',
-      titleIcon: '/_static/arrow-right.svg',
+      text: 'Новости',
+      href: '/news',
+      icon: '/_static/arrow-right.svg',
     },
     {
       id: '10',
-      title: 'Акции',
-      titleHref: '/promotions',
-      titleIcon: '/_static/arrow-right.svg',
+      text: 'Акции',
+      href: '/promotions',
+      icon: '/_static/arrow-right.svg',
     },
   ],
 };
