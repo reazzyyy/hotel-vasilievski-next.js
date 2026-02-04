@@ -5,6 +5,7 @@ export type ButtonAsButton = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: string;
   link?: never;
   target?: never;
+  fullWidth?: boolean;
 };
 
 export type ButtonAsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'target'> & {
@@ -12,6 +13,7 @@ export type ButtonAsLink = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'target
   icon?: string;
   link: string;
   target?: boolean | string;
+  fullWidth?: boolean; 
 };
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;

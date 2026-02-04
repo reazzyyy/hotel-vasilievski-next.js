@@ -7,10 +7,12 @@ import type { ButtonProps } from './model';
 
 import styles from './Button.module.scss';
 
-export default function Button({ children, className, variant = 'primary', icon = '', link, target, ...rest }: ButtonProps) {
+export default function Button({ children, className, variant = 'primary', icon = '', link, target,fullWidth = false, ...rest  }: ButtonProps) {
+  const classes = clsx(styles.button, styles[variant], className, fullWidth && fullWidth && styles['full-width'] );
+
   return link ? (
     <Link
-      className={clsx(styles.button, styles[variant], className)}
+      className={classes}
       {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
       href={link}
       target={target ? '_blank' : undefined}
@@ -19,7 +21,7 @@ export default function Button({ children, className, variant = 'primary', icon 
     </Link>
   ) : (
     <button
-      className={clsx(styles.button, styles[variant], className)}
+      className={classes}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
       {children}

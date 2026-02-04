@@ -99,7 +99,7 @@
     align-items: center;
     gap: 15px;
 
-    @include bp(lg) {
+    @include bp(xl) {
       justify-content: end;
     }
 

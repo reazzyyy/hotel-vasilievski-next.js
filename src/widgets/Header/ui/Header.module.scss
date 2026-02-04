@@ -12,7 +12,7 @@
 .laptop {
   display: none;
 
-  @media (width >= 1130px) and (width <= 1699px) {
+  @media (width >= 1161px) and (width <= 1699px) {
     display: block;
   }
 }
@@ -20,7 +20,7 @@
 .tablet {
   display: none;
 
-  @media (width >= 768px) and (width <= 1129px) {
+  @media (width >= 768px) and (width <= 1160px) {
     display: block;
   }
 }

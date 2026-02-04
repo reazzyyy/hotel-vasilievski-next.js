@@ -61,10 +61,10 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
 
   return (
     <>
-      <header ref={headerRef} className={clsx(styles.header, menuOpen && styles['header-open'])}>
+      <header ref={headerRef} className={clsx(styles['header-mobile'], menuOpen && styles['header-mobile_open'])}>
         <div className="container">
-          <div className={styles.bar}>
-            <Button variant="icon-secondary" className={styles.burger} onClick={toggleMenu}>
+          <div className={styles['header-mobile__bar']}>
+            <Button variant="icon-secondary" className={styles['header-mobile__burger']} onClick={toggleMenu}>
               <Image
                 src={menuOpen ? CloseIcon : BurgerIcon}
                 alt={menuOpen ? 'Закрыть меню' : 'Меню'}
@@ -72,40 +72,39 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                 height={24}
               />
             </Button>
-            <Link href="/" className={menuOpen ? styles.logoOpen : styles.logo}>
+            <Link href="/" className={menuOpen ? styles['header-mobile__logo_open'] : styles['header-mobile__logo']}>
               <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
             </Link>
-            <Button variant="icon" className={styles['phone-button']}>
+            <Button variant="icon" className={styles['header-mobile__phone-button']}>
               <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
             </Button>
           </div>
         </div>
       </header>
 
-      <aside className={clsx(styles.panel, menuOpen && styles.open)} style={{ paddingTop: (headerHeight || 60) + 45 }}>
+      <aside className={clsx(styles['aside-panel'], menuOpen && styles['aside-panel_open'])} style={{ paddingTop: (headerHeight || 60) + 45 }}>
         <div className="container">
-          {/* <Input placeholder="поиск" /> */}
-          <nav className={styles.menu}>
-            <ul>
+          <nav>
+            <ul className={styles['aside-panel__menu']}>
               {menu.map((item) => {
                 const hasChildren = item.children.length > 0;
                 const isOpen = activeDropdown === item.text;
 
                 return (
-                  <li key={item.link} className={clsx(styles['menu-item'], isOpen && styles.open)}>
+                  <li key={item.link} className={clsx(styles['aside-panel__menu-item'], isOpen && styles.open)}>
                     {hasChildren ? (
                       <>
-                        <div className={styles['item-header']} onClick={() => toggleDropdown(item.text)}>
+                        <div className={styles['aside-panel__item-header']} onClick={() => toggleDropdown(item.text)}>
                           <span>{item.text}</span>
                           <Image
                             src={ArrowIcon}
                             alt=""
                             width={24}
                             height={24}
-                            className={clsx(isOpen && styles.rotated)}
+                            className={clsx(isOpen && styles['aside-panel__arrow_rotated'])}
                           />
                         </div>
-                        <ul className={clsx(styles.dropdown, isOpen && styles.open)}>
+                        <ul className={clsx( styles['aside-panel__dropdown'],isOpen && styles ['aside-panel__dropdown_open'])}>
                           {item.children.map((child) => (
                             <li key={child.link}>
                               <NavItem label={child.text} href={child.link} onClick={closeMenu} />
@@ -114,22 +113,27 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                         </ul>
                       </>
                     ) : (
-                      <NavItem label={item.text} href={item.link} className={styles['item-header']} onClick={closeMenu} />
+                      <NavItem label={item.text} href={item.link} className={styles['aside-panel__item-header']} onClick={closeMenu} />
                     )}
                   </li>
                 );
               })}
             </ul>
 
-            <div className={styles.footer}>
-              <div className={styles['footer-phone']}>
-                <a href="tel:+78469226737" className={styles.phone}>
+            <div className={styles['aside-panel__footer']}>
+              <div className={styles['aside-panel__footer-phone']}>
+                <a href="tel:+78469226737" className={styles['aside-panel__phone']}>
                   +7 (846) 922-67-37
                 </a>
                 <span>Бронирование круглосуточно</span>
               </div>
 
-              <Button link="/booking" variant="tertiary" className={styles['footer-button']}>
+              <Button
+                link="/booking"
+                variant="tertiary"
+                className={styles['aside-panel__footer-button']}
+                fullWidth
+              >
                 Забронировать
               </Button>
             </div>
