@@ -29,7 +29,6 @@ export default async function LeisureDetailPage({ params }: { params: Promise<{ 
     id: `img-${index}`,
     image: `https://main.hotel-vasilevsky.ru/${img}`,
     alt: `${LEISURE_DETAIL_DATA?.title}`,
-    category: 'all',
   })) || [];
   
   
