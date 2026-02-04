@@ -79,6 +79,10 @@
     justify-content: space-between;
     list-style: none;
 
+    @include bp(lg) {
+      margin: 0 20px;
+    }
+
     &-item {
       padding: 10px 12px;
   
@@ -94,6 +98,10 @@
     display: flex;
     align-items: center;
     gap: 15px;
+
+    @include bp(lg) {
+      justify-content: end;
+    }
 
    &-item {
     display: flex;
