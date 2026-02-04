@@ -2,14 +2,16 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import clsx from 'clsx';
+import Link from 'next/link';
+
 import { NavItem } from '@/shared/ui/navItem';
+import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Button from '@/shared/ui/button';
+
 import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/_static/logo.svg';
 import ArrowIcon from '/public/_static/chevron-down.svg';
-import clsx from 'clsx';
-import Button from '@/shared/ui/button';
-import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
-import Link from 'next/link';
 
 type HeaderDesktopProps = {
   menu: MenuItem[] | null;

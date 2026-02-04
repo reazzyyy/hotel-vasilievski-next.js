@@ -27,9 +27,9 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
 
   return (
     <header className={clsx('header-tablet', styles.header)}>
-      <div className={clsx('container', styles['header-container'])}>
-        <div className={styles['header-wrapper']}>
-          <nav className={styles.nav}>
+      <div className={clsx('container', styles['header__container'])}>
+        <div className={styles['header__wrapper']}>
+          <nav className={styles['header__nav']}>
             <Button
               variant="icon-secondary"
               className={style['button-menu']}
@@ -44,7 +44,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
             </Button>
             {/* <Input placeholder="Поиск" className={styles['header-input']} /> */}
 
-            <Link href="/" className={clsx(styles['logo-wrapper'], style['logo-wrapper-tablet'])}>
+            <Link href="/" className={clsx(styles['header__logo'], style['logo-wrapper-tablet'])}>
               <Image
                 src={vasilievskyLogo}
                 className={styles.logo}
