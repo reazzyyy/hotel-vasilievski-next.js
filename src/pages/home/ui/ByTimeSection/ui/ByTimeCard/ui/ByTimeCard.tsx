@@ -27,12 +27,12 @@ export function ByTimeCard(props: ByTimeProps) {
           <p className={styles.description}>{props.description}</p>
 
           <div className={styles.buttons}>
-            <Button link={`/rent/${props.id}`} variant="primary">
-              {props.buttonsText}
-            </Button>
-            <Button link={`/rent/${props.id}`} variant="secondary">
-              Подробнее о мероприятиях
-            </Button>
+            {props.links.map((link, index) => (
+              <Button key={index} link={link.link} variant={link.variant}>
+                {link.text}
+              </Button>
+            ))}
+
           </div>
         </div>
       </div>

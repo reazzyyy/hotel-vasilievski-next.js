@@ -117,8 +117,8 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
                 </div>
 
                 <div className={styles['header__right-item']}>
-                  <Button variant="icon">
-                    <Image src="/_static/arrow-right.svg" alt="" width={16} height={16} />
+                  <Button variant="icon" link='#fos2'>
+                    <Image src="_static/pen-line.svg" alt="pen-line" width={24} height={24} />
                   </Button>
                 </div>
               </div>

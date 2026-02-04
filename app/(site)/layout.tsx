@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import '../globals.scss';
 
-import { Callback } from '@features/Callback';
+import { CallbackWithReset } from '@features/Callback';
 import { Map } from '@widgets/Map';
 import { ContactInfo } from '@widgets/Map/ui/ContactInfo';
 
@@ -20,10 +20,11 @@ export default function SiteLayout({
     <>
       {children}
 
-      <Callback
+      <CallbackWithReset
         title="Всё готово!"
         description="Ждём только вас, оставьте ваш номер, и мы свяжемся с вами"
         variant="textarea"
+        id="fos2"
       />
 
       <Map>

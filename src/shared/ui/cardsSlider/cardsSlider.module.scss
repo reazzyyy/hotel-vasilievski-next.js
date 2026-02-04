@@ -1,0 +1,44 @@
+@use "../../../shared/styles/mixins.scss" as *;
+
+.news-slider {
+  position: relative;
+
+  :global(.swiper) {
+    height: auto;
+  }
+
+  :global(.swiper-wrapper) {
+    align-items: stretch;
+  }
+
+  :global(.swiper-slide) {
+    height: auto;
+  }
+}
+
+.controls {
+  position: absolute;
+  top: -94px;
+  right: 0;
+  display: flex;
+  gap: 12px;
+
+  @include bp(md) {
+    display: none;
+  }
+
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    background-color: var(--color-secondary);
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+
+    &[disabled] {
+      opacity: 0.5;
+    }
+  }
+}

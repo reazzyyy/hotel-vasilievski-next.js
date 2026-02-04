@@ -3,6 +3,10 @@
 .callback {
   display: flex;
 
+  @include bp(md) {
+    scroll-margin-top: 90px;
+  }
+
   &-content {
     position: relative;
     padding: 80px 20px;

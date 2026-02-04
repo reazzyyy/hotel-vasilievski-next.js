@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 
 export const ReviewCardSchema = z.object({
-  id: z.number(),
+  id: z.string(),
   images: z.array(z.string()).optional(),
   title: z.string().optional(),
   description: z.string().optional(),

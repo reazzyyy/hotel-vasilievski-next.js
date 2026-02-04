@@ -75,8 +75,8 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
             <Link href="/" className={menuOpen ? styles['header-mobile__logo_open'] : styles['header-mobile__logo']}>
               <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
             </Link>
-            <Button variant="icon" className={styles['header-mobile__phone-button']}>
-              <Image src={PhoneIcon} alt="Позвонить" width={24} height={24} />
+            <Button variant="icon" link='#fos2' className={styles['header-mobile__phone-button']}>
+              <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
             </Button>
           </div>
         </div>

@@ -2,13 +2,13 @@
 
 import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 
 // Отслеживаем, был ли виджет уже инициализирован в этой сессии.
 // При повторном переходе по клиентской навигации делаем полную перезагрузку.
 let widgetInitialized = false;
 
-export default function BookingPage() {
+function BookingContent() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -54,5 +54,13 @@ export default function BookingPage() {
         }}
       />
     </>
+  );
+}
+
+export default function BookingPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: '600px', width: '100%', padding: '20px' }} />}>
+      <BookingContent />
+    </Suspense>
   );
 }

@@ -10,22 +10,26 @@ import styles from './Callback.module.scss';
 import { CallbackProps, FormState, ValidationErrors } from '../model';
 
 
-export function Callback(props: CallbackProps) {
+const initialFormData = {
+  name: '',
+  phone: '',
+  message: '',
+  privacyPolicy: false,
+};
+
+const initialTouched = {
+  name: false,
+  phone: false,
+  message: false,
+  privacyPolicy: false,
+};
+
+export function Callback({ id, ...props }: CallbackProps & { id?: string; }) {
   const formId = useId();
   const [isPending, setIsPending] = useState(false);
   const [state, setState] = useState<FormState>({});
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    message: '',
-    privacyPolicy: false,
-  });
-  const [touched, setTouched] = useState({
-    name: false,
-    phone: false,
-    message: false,
-    privacyPolicy: false,
-  });
+  const [formData, setFormData] = useState(initialFormData);
+  const [touched, setTouched] = useState(initialTouched);
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
 
   // Функция валидации полей
@@ -99,18 +103,8 @@ export function Callback(props: CallbackProps) {
 
   useEffect(() => {
     if (state.success) {
-      setFormData({
-        name: '',
-        phone: '',
-        message: '',
-        privacyPolicy: false,
-      });
-      setTouched({
-        name: false,
-        phone: false,
-        message: false,
-        privacyPolicy: false,
-      });
+      setFormData(initialFormData);
+      setTouched(initialTouched);
       setValidationErrors({});
     }
   }, [state.success]);
@@ -151,8 +145,9 @@ export function Callback(props: CallbackProps) {
 
       const result = await response.json();
 
-      if (!response.ok) {
-        setState(result);
+
+      if (!result.success) {
+        setState({ error: result.error });
       } else {
         setState({ success: true });
       }
@@ -177,7 +172,7 @@ export function Callback(props: CallbackProps) {
   }
 
   return (
-    <section className={styles.callback}>
+    <section id={id ? id : undefined} className={styles.callback} >
       <div className={clsx('container', styles['callback-container'])}>
         <div className={styles['callback-content']}>
           <h2>{props.title}</h2>
@@ -249,6 +244,6 @@ export function Callback(props: CallbackProps) {
           </form>
         </div>
       </div>
-    </section>
+    </section >
   );
 }

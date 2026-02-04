@@ -45,7 +45,7 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
               </div>
             </div>
 
-            <Button variant="transparent" link={rating.link} className={styles['rating-button']}>
+            <Button variant="transparent" target={true} link={'https://yandex.ru/maps/org/park_otel_vasilyevskiy/1097053052/reviews/?ll=49.338631%2C53.127916&tab=reviews&z=14.62'} className={styles['rating-button']}>
               {rating.buttonLabel}
             </Button>
           </div>

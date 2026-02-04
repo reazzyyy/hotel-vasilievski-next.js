@@ -1,0 +1,21 @@
+@use '../../../../src/shared/styles/mixins.scss' as *;
+
+.event {
+  padding-top: 24px;
+
+  &__title {
+    margin-bottom: 24px;
+  }
+}
+
+.similar {
+  &__title {
+    margin-bottom: 40px;
+    text-align: center;
+
+    @include bp(md) {
+      margin-bottom: 28px;
+      text-align: unset;
+    }
+  }
+}
