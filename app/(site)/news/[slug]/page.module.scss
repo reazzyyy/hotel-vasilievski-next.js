@@ -1,6 +1,8 @@
 @use '../../../../src/shared/styles/mixins.scss' as *;
 
 .news-detail {
+  padding-top: 24px;
+
   &__title {
     @include bp(md) {
       text-align: start;
@@ -8,23 +10,34 @@
   }
 
   &__wrapper {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 
+
     @include bp(lg) {
-      flex-direction: column;
+      grid-template-columns: 1fr;
+    }
+
+    &:not(:has(.news-detail__content)) {
+      grid-template-columns: 1fr;
+      justify-items: center;
     }
   }
 
   &__content {
-    max-width: 850px;
-    height: auto;
+    display: flex;
+    height: fit-content;
     padding: 40px;
-    border-radius: 12px;
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 20px;
     background-color: #fff;
 
-    @include bp(md) {
+
+    @include bp(lg) {
       padding: 20px;
+
     }
 
     & h3 {
@@ -38,6 +51,8 @@
   }
 
   &__image {
+    width: 100%;
+    height: 100%;
     border-radius: 12px;
     object-fit: cover;
 
@@ -78,7 +93,7 @@
   &__title {
     margin-bottom: 40px;
     text-align: center;
-  
+
     @include bp(md) {
       margin-bottom: 28px;
       text-align: unset;
