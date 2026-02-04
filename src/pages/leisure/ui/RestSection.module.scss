@@ -1,6 +1,12 @@
 @use '../../../shared/styles/mixins.scss' as *;
 
 .rest {
+  &-cards {
+    &__item {
+      max-width: 415px;
+    }
+  }
+
   &__content {
     position: relative;
     display: flex;
