@@ -2,12 +2,15 @@ import styles from './HeroSection.module.scss';
 import { WEDDINGS_IMAGES_DATA } from '../model';
 import { Slider } from '@shared/ui/slider';
 import { Button } from '@shared/ui';
+import { Gallery } from '@widgets/GallerySection';
+import { WEDDINGS_IMAGES_DATA_ALL } from '../model';
 
 export function HeroSection() {
 
 
   return (
-    <section className={styles.weddings}>
+    <>
+      <section className={styles.weddings}>
       <div className="container">
         <h2 className='title'>Свадьбы</h2>
         <div className={styles.content}>
@@ -58,5 +61,14 @@ export function HeroSection() {
         </div>
       </div>
     </section>
+
+    <section>
+        <div className="container">
+        <h2 className={'title'}>Фотогаллерея</h2>
+          <Gallery images={WEDDINGS_IMAGES_DATA_ALL} />
+        </div>
+    </section>
+    
+    </>
   );
 }

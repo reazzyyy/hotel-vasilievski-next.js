@@ -158,4 +158,9 @@
   }
 }
 
+.photogallery {
+  @include bp(md) {
+    text-align: start;
+  }
+}
 

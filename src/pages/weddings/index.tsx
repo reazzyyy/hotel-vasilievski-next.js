@@ -1,7 +1,9 @@
 import { HeroSection } from './ui/HeroSection';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
+
 export function WeddingsPage() {
+
   const breadcrumbs = [...BREADCRUMBS_ITEMS,
   {
     label: 'Ресторанный комплекс',
