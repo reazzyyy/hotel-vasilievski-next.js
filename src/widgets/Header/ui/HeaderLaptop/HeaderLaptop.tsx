@@ -29,10 +29,10 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
 
   return (
     <header className={clsx(stylesHeaderDesktop.header, style['header-laptop'])}>
-      <div className={clsx("container",  stylesHeaderDesktop['header__container'])}>
+      <div className={clsx('container', stylesHeaderDesktop['header__container'])}>
         <div className={stylesHeaderDesktop['header__wrapper']}>
           <nav className={stylesHeaderDesktop['header__nav']}>
-            <Button variant="secondary" onClick={() => setMenuOpen((prev) => !prev)}>
+            <Button variant='secondary' onClick={() => setMenuOpen((prev) => !prev)}>
               <Image
                 src={menuOpen ? '/_static/close.svg' : '/_static/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
@@ -72,7 +72,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
 
         {menuOpen && (
           <div
-          className={clsx(style['header-laptop__menu-wrapper'], style['is-menu-open'])}
+            className={clsx(style['header-laptop__menu-wrapper'], style['is-menu-open'])}
             onMouseLeave={() => setActiveDropdown(null)}
           >
             <ul className={clsx(stylesHeaderDesktop['header__menu'], style['header-laptop__menu'])}>
@@ -84,16 +84,16 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                   if (!hasChildren) return;
                   setActiveDropdown((prev) => (prev === item.text ? null : item.text));
                 };
-                
+
                 return (
                   <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
                     {hasChildren ? (
-                      <div className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={handleDropdownClick}>
+                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={handleDropdownClick}>
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
                         </div>
-                      </div>
+                      </Link>
                     ) : (
                       <NavItem label={item.text} href={item.link} />
                     )}
