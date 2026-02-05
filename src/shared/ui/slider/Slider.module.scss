@@ -8,10 +8,17 @@
   max-height: 560px;
 
 
+  @include bp(xxlCustom) {
+    min-width: 100%;
+  }
 
   img {
     border-radius: 12px;
     object-fit: cover;
+
+    @include bp(xxlCustom) {
+      min-width: 100%;
+    }
   }
 
   @include bp(md) {
