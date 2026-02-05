@@ -74,7 +74,7 @@ export const COMPLEX_CARD_DATA: ServiceCardProps[] = [
     id: '2',
     title: 'Банкеты',
     images: '/_static/complex/card-2.png',
-    href: '/complex/weddings',
+    href: '/complex/banquet',
     topRightBadge: {
       icon: '/_static/complex/users-2.svg',
       text: 'Вместимость 150 человек',
