@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const GalleryItemSchema = z.object({
   id: z.string(),
   image: z.string(),
-  alt: z.string(),
+  alt: z.string().optional(),
   category: z.string().nullable().optional(),
 });
 
@@ -21,6 +21,9 @@ export const GalleryResponseSchema = z.object({
   result: GallerySchema,
 });
 
+export const GalleryItemsListSchema = z.array(GalleryItemSchema);
+
+export type GalleryItemsList = z.infer<typeof GalleryItemsListSchema>
 export type GalleryItem = z.infer<typeof GalleryItemSchema>;
 export type GalleryTabs = z.infer<typeof GalleryTabsSchema>;
 export type Gallery = z.infer<typeof GallerySchema>;

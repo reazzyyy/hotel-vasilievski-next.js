@@ -1,4 +1,4 @@
-import type { GalleryItem } from '@shared/api/bitrix/gallerey/';
+import type { GalleryItem } from '@shared/api/bitrix/gallery';
 
 export const GALLERY_ITEMS_ALL: GalleryItem[] = [
   {

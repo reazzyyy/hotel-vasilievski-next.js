@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import type { Tab } from '@features/Tabs/model';
-import type { GalleryItem } from '@shared/api/bitrix/gallerey/';
+import type { GalleryItem } from '@shared/api/bitrix/gallery';
 
 
 export const GALLERY_TABS: Tab[] = [
