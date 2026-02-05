@@ -7,6 +7,7 @@ import relevantIcon from '/public/_static/relevant.svg';
 import Button from '@shared/ui/button';
 import { getFooter } from '@shared/api/bitrix/footer';
 
+
 export async function Footer() {
 
   const FOOTER_DATA = await getFooter();
