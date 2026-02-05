@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import clsx from 'clsx';
+import Link from 'next/link';
+
 import { NavItem } from '@/shared/ui/navItem';
+import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
+import Button from '@/shared/ui/button';
+
 import styles from './HeaderDesktop.module.scss';
 import vasilievskyLogo from '/public/_static/logo.svg';
 import ArrowIcon from '/public/_static/chevron-down.svg';
-import clsx from 'clsx';
-// import { Input } from '@/shared/ui/input';
-import Button from '@/shared/ui/button';
-import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
-import Link from 'next/link';
 
 type HeaderDesktopProps = {
   menu: MenuItem[] | null;
@@ -30,13 +31,25 @@ function MenuItems({
     const isOpen = activeDropdown === item.text;
 
     return (
-      <li key={item.link} onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}>
+      <li
+        key={item.link}
+        className={clsx(
+          styles['header__menu-item'],
+          hasChildren && styles['has-children']
+        )}
+        onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}
+      >
         {hasChildren ? (
-          <div className={styles['dropdown-trigger']}>
+          <div className={styles['header__dropdown-trigger']}>
             {item.text}
-            <div className={`${styles['icon-wrapper']} ${isOpen ? styles['icon-open'] : ''}`}>
+            <span
+              className={clsx(
+                styles['header__icon'],
+                isOpen && styles['is-icon-open']
+              )}
+            >
               <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
-            </div>
+            </span>
           </div>
         ) : (
           <NavItem label={item.text} href={item.link} />
@@ -47,19 +60,22 @@ function MenuItems({
 }
 
 export function HeaderDesktop({ menu }: HeaderDesktopProps) {
+  
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  const activeItem = menu?.find((item) => item.text === activeDropdown && item.children.length > 0);
+  const activeItem = menu?.find(
+    (item) => item.text === activeDropdown && item.children.length > 0
+  );
 
   if (!menu) return null;
 
   return (
-    <header className={styles['header']} onMouseLeave={() => setActiveDropdown(null)}>
-      <div className={clsx('container', styles['header-container'])}>
-        <div className={styles['header-wrapper']}>
-          <nav className={styles.nav}>
-            <div className={styles['nav-left']}>
-              <ul className={styles.menu}>
+    <header className={styles.header} onMouseLeave={() => setActiveDropdown(null)}>
+      <div className={clsx('container', styles['header__container'])}>
+        <div className={styles['header__wrapper']}>
+          <nav className={styles['header__nav']}>
+            <div className={styles['header__nav-left']}>
+              <ul className={styles['header__menu']}>
                 <MenuItems
                   items={menu.slice(0, -1)}
                   activeDropdown={activeDropdown}
@@ -68,11 +84,10 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
               </ul>
             </div>
 
-            <div className={styles['nav-center']}>
-              <Link href="/" className={styles['logo-wrapper']}>
+            <div className={styles['header__nav-center']}>
+              <Link href="/" className={styles['header__logo']}>
                 <Image
                   src={vasilievskyLogo}
-                  className={styles.logo}
                   alt="Васильевский парк отель"
                   width={172}
                   height={83}
@@ -80,30 +95,30 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
               </Link>
             </div>
 
-            <div className={styles['nav-right']}>
-              <ul className={styles.menu}>
+            <div className={styles['header__nav-right']}>
+              <ul className={styles['header__menu']}>
                 <MenuItems
                   items={menu.slice(-1)}
                   activeDropdown={activeDropdown}
                   setActiveDropdown={setActiveDropdown}
                 />
               </ul>
-              <div className={styles.right}>
-                {/* <div className={styles['right-item']}>
-                  <Input placeholder="Поиск" className={styles['header-input']} />
-                </div> */}
-                <div className={styles['right-item']}>
-                  <a className={styles.phone} href="tel:+78469226737">
+
+              <div className={styles['header__right']}>
+                <div className={styles['header__right-item']}>
+                  <a className={styles['header__phone']} href="tel:+78469226737">
                     +7 (846) 922-67-37
                   </a>
                   <span>Бронирование круглосуточно</span>
                 </div>
-                <div className={styles['right-item']}>
+
+                <div className={styles['header__right-item']}>
                   <Button link="/booking">Забронировать</Button>
                 </div>
-                <div className={styles['right-item']}>
-                  <Button variant="icon-secondary" link='#fos2'>
-                    <Image src="/_static/pen-line.svg" alt="pen-line" width={24} height={24} />
+
+                <div className={styles['header__right-item']}>
+                  <Button variant="icon" link='#fos2'>
+                    <Image src="_static/pen-line.svg" alt="pen-line" width={24} height={24} />
                   </Button>
                 </div>
               </div>
@@ -112,9 +127,14 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
         </div>
       </div>
 
-      <div className={clsx(styles['dropdown-panel'], activeItem ? styles['panel-open'] : '')}>
+      <div
+        className={clsx(
+          styles['header__dropdown'],
+          activeItem && styles['is-dropdown-open']
+        )}
+      >
         <div className="container">
-          <div className={styles['dropdown-content']}>
+          <div className={styles['header__dropdown-content']}>
             {activeItem?.children.map((child) => (
               <NavItem key={child.link} label={child.text} href={child.link} />
             ))}
