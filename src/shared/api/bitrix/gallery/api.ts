@@ -1,5 +1,5 @@
 import { bitrixRequest } from '@/shared/api';
-import { Gallery, GalleryResponseSchema } from './shema';
+import { Gallery, GalleryResponseSchema } from './schema';
 
 export async function getGallery(): Promise<Gallery | null> {
   const data = await bitrixRequest<unknown>({

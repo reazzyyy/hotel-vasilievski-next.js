@@ -1,0 +1,98 @@
+@use '../../../shared/styles/mixins.scss' as *;
+
+.wine-cellar {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+
+  &__title {
+    @include bp(md) {
+      text-align: start;
+    }
+  }
+
+  &__content {
+    display: flex;
+    gap: 40px;
+  
+    @include bp(xlCustom) {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    @include bp(lg) {
+      align-items: unset;
+    }
+
+  }
+
+  &__gallery {
+    display: flex;
+    flex-direction: column;
+
+    
+  }
+
+  &__button {
+    min-width: 100%;
+    margin-top: 24px;
+
+    @include bp(lg) {
+      margin-top: 12px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    max-width: 850px;
+    padding: 40px;
+    border-radius: 12px;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fff;
+
+    @include bp(xlCustom) {
+      order: 1;
+    }
+
+    @include bp(md) {
+      padding: 20px;
+    }
+
+    & h3 {
+      font-family: var(--font-alice);
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 90%;
+      color: var(--color-text-neutral-600);
+    }
+
+    & p:first-of-type {
+      font-family: var(--font-manrope);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 150%;
+      color: var(--color-text-neutral-600);
+
+      &>span {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-text-brend);
+      }
+
+    }
+
+    & p {
+      font-family: var(--font-manrope);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 150%;
+      color: var(--color-text-neutral-600);
+    }
+  }
+
+}
+
+

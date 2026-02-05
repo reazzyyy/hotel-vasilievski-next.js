@@ -30,7 +30,7 @@
   color: var(--color-text-primary);
   background-color: var(--color-secondary);
 
-  &:hover:not(:disabled):not(:focus) {
+  &:hover:not(:disabled, :focus) {
     background-color: var(--color-secondary-hover);
   }
 
@@ -69,4 +69,8 @@
   color: #fff;
   background-color: rgb(255 255 255 / 10%);
   backdrop-filter: blur(56px);
+}
+
+.full-width {
+  width: 100%;
 }

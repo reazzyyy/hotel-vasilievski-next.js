@@ -4,7 +4,7 @@ import { ServiceCard } from '@/shared/ui/serviceCard/model';
 
 export async function getSpa(): Promise<ServiceCard[]> {
   const data = await bitrixRequest<unknown>({
-    path: 'ozt1q2s403qu8s1w/mymenu.spa.preview/',
+    path: 'ozt1q2s403qu8s1w/mymenu.spa.list',
   });
 
   const parsed = spaResponseSchema.safeParse(data);
@@ -19,7 +19,7 @@ export async function getSpa(): Promise<ServiceCard[]> {
 
 export async function getSpaBySlug(slug: string): Promise<SpaDetailPage | null> {
   const data = await bitrixRequest<unknown>({
-    path: `ozt1q2s403qu8s1w/mymenu.spa.preview/slug=${slug}`,
+    path: `ozt1q2s403qu8s1w/mymenu.spa.detail?slug=${slug}`,
   });
 
   const parsed = spaDetailPageResponseSchema.safeParse(data);

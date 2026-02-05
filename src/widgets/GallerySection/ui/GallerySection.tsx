@@ -1,14 +1,14 @@
 'use client';
 
 import { GALLERY_TABS } from '../model/types';
-import type { GalleryItemsList } from '@shared/ui/galleryItem/model';
+import type { GallerySectionProps } from '@shared/ui/galleryItem/model';
 import styles from './GallerySection.module.scss';
 import { Tabs } from '@features/Tabs';
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Gallery } from './Gallery';
 
-export function GallerySection({ images, children, className }: GalleryItemsList & { className?: string; }) {
+export function GallerySection({ images, children, className }: GallerySectionProps & { className?: string; }) {
   const [activeTab, setActiveTab] = useState<string>('all');
 
   const onTabChange = (tab: string) => {

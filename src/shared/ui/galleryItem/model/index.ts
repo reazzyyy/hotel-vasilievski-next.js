@@ -1,1 +1,1 @@
-export type { GalleryItemsList } from './types';
+export type { GallerySectionProps } from './types';
