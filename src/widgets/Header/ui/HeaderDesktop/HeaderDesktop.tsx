@@ -40,7 +40,7 @@ function MenuItems({
         onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}
       >
         {hasChildren ? (
-          <div className={styles['header__dropdown-trigger']}>
+          <Link href={item.link} className={styles['header__dropdown-trigger']}>
             {item.text}
             <span
               className={clsx(
@@ -50,7 +50,7 @@ function MenuItems({
             >
               <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
             </span>
-          </div>
+          </Link>
         ) : (
           <NavItem label={item.text} href={item.link} />
         )}
