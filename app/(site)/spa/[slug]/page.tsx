@@ -1,7 +1,6 @@
 // import { SPA_DETAIL_DATA } from '@/pages/spa/model';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
-import { GallerySection } from '@/widgets/GallerySection';
-import { GALLERY_ITEMS } from '@/widgets/GallerySection';
+import { Gallery } from '@widgets/GallerySection';
 import styles from './Page.module.scss';
 import { getSpaBySlug } from '@/shared/api/bitrix/spa';
 
@@ -9,6 +8,8 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   // const DATA = SPA_DETAIL_DATA.find(item => item.id === slug);
   const DATA = await getSpaBySlug(slug);
+
+  const SPA_DETAIL_IMAGES = DATA?.images;
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Спа-центр',
@@ -26,28 +27,34 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ slug
           <div className="container">
             <h1>{DATA?.title}</h1>
             <p className={styles['spa-detail__description']}>{DATA?.description}</p>
-            <div className={styles['spa-detail__card']}>
-              <div className={styles['spa-detail__wrapper']}>
-                {DATA?.card.map((item, index) => (
-                  item.time && item.subtitle && (
-                    <div key={index} className={styles['spa-detail__item']}>
-                      <div>
-                        <p className={styles['spa-detail__time']}>{item.time}</p>
-                        <p className={styles['spa-detail__text']}>{item.subtitle}</p>
+            {DATA?.card?.[0] ? (
+              <div className={styles['spa-detail__card']}>
+                <div className={styles['spa-detail__wrapper']}>
+                  {DATA.card.map((item, index) =>
+                    item.time && item.subtitle ? (
+                      <div key={index} className={styles['spa-detail__item']}>
+                        <div>
+                          <p className={styles['spa-detail__time']}>{item.time}</p>
+                          <p className={styles['spa-detail__text']}>{item.subtitle}</p>
+                        </div>
                       </div>
-                    </div>
-                  )
-                ))}
+                    ) : null
+                  )}
+                </div>
+
+                {DATA.subtext && (
+                  <p className={styles['spa-detail__subtext']}>
+                    {DATA.subtext}
+                  </p>
+                )}
               </div>
-
-              <p className={styles['spa-detail__subtext']}>
-                {DATA?.subtext}
-              </p>
-            </div>
-
+            ) : null}
           </div>
 
-          <GallerySection images={GALLERY_ITEMS} ></GallerySection>
+          {DATA?.images && (
+            <Gallery {...SPA_DETAIL_IMAGES}/>
+          )}
+          
         </section>
   );
 }

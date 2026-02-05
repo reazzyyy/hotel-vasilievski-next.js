@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import styles from './GallerySection.module.scss';
-import { GalleryItemsList } from '@shared/ui/galleryItem/model';
+import type { GalleryItemsList } from '@shared/api/bitrix/gallery';
 
-export function Gallery({ images }: GalleryItemsList) {
+export function Gallery( images: GalleryItemsList ) {
   return (
     <div className={styles['gallery__wrapper']}>
       {images.map((image) => (
