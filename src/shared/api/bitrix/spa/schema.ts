@@ -18,7 +18,7 @@ export const spaDetailPageSchema = z.object({
     subtitle: z.string().optional(),
   })).optional(),
   subtext: z.string().optional(),
-  images: GalleryItemsListSchema,
+  images: GalleryItemsListSchema.nullish(),
 });
 
 export const spaDetailPageResponseSchema = z.object({
