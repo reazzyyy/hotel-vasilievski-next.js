@@ -1,2 +1,2 @@
 export * from './api';
-export * from './shema';
+export * from './schema';

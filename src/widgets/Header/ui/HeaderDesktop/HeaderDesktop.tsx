@@ -60,7 +60,7 @@ function MenuItems({
 }
 
 export function HeaderDesktop({ menu }: HeaderDesktopProps) {
-  
+
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   const activeItem = menu?.find(
@@ -118,7 +118,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
 
                 <div className={styles['header__right-item']}>
                   <Button variant="icon" link='#fos2'>
-                    <Image src="https://main.hotel-vasilevsky.ru/_static/pen-line.svg" alt="pen-line" width={24} height={24} />
+                    <Image src="/_static/pen-line.svg" alt="pen-line" width={24} height={24} />
                   </Button>
                 </div>
               </div>
