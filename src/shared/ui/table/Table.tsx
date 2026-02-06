@@ -2,6 +2,8 @@ import styles from './Table.module.scss';
 import type { TableProps } from './model';
 
 
+
+
 export async function Table(props: TableProps) {
   const { columns, data, header } = props;
 

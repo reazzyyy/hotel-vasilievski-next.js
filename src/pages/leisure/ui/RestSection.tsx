@@ -13,7 +13,8 @@ export async function RestSection() {
     <>
     <section className={styles['rest-cards']}>
       <div className='container'>
-      <h1 className={`title ${styles['rest__title']}`}>Досуг</h1>
+      <h1 className={`title ${styles['rest-cards__title']}`}>Досуг</h1>
+      <div className={styles['rest-cards__group']}>
       {LEISURE_CARDS_DATA?.map(item => (
         <ServiceCard
           key={item.id}
@@ -24,6 +25,7 @@ export async function RestSection() {
           className={styles['rest-cards__item']}
         />
       ))}  
+      </div>
       </div>
     </section>
 
