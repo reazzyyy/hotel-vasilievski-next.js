@@ -9,7 +9,7 @@ export const LeisureCardSchema = z.object({
 });
 
 export const TableSchema = z.object({
-  TEXT: z.string(),    
+  TEXT: z.string().nullish(),    
   TYPE: z.string().optional()
 });
 
@@ -17,9 +17,9 @@ export const LeisureCardListSchema = z.array(LeisureCardSchema);
 
 export const LeisureDetailPageSchema = z.object({
   title: z.string(),
-  subtitle: z.string().nullable(),
-  table: TableSchema,
-  description: z.string(),
+  subtitle: z.string().nullish(),
+  table: TableSchema.nullish(),
+  description: z.string().nullish(),
   images: z.array(z.string()),
 });
 
