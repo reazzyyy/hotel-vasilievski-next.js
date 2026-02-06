@@ -1,6 +1,7 @@
 export { CORPORATE_CARDS_DATA } from './types';
 export { CORPORATE_OFFER_DATA } from './types';
 export { CORPORATE_ABOUT_DATA } from './types';
+export { CORPORATE_IMAGES_DATA_ALL } from './types';
 export type { CorporateCardsProps } from './types';
 export type { CorporateOfferProps } from './types';
 export type { CorporateAboutList } from './types';

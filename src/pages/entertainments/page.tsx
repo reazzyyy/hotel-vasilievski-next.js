@@ -1,6 +1,6 @@
 import { HeroSection } from './ui/HeroSection/HeroSection';
-import { GallerySection } from '@widgets/GallerySection';
-import { GALLERY_ITEMS } from '@/widgets/GallerySection';
+import { Gallery } from '@widgets/GallerySection';
+import { HERO_IMAGES_DATA_ALL } from './model';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
 export function EntertainmentsPage() {
@@ -13,11 +13,17 @@ export function EntertainmentsPage() {
     label: 'Мероприятия ',
     href: '/entertainments',
   }];
+
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
       <HeroSection />
-      <GallerySection images={GALLERY_ITEMS} />
+      <section>
+        <div className='container'>
+        <h2 className={'title'}>Фотогаллерея</h2>
+        <Gallery images={HERO_IMAGES_DATA_ALL} />
+        </div>
+      </section>
     </>
   );
 }
