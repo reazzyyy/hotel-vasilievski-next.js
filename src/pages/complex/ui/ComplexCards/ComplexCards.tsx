@@ -30,7 +30,7 @@ export function ComplexCards() {
                 А еще у нас можно праздновать <span>свадьбы и мероприятия!</span>
               </h3>
               <p className={styles['composition-more__text']}>Узнайте больше об уникальных условиях и выгодных предложениях</p>
-              <Link href="/wedding">
+              <Link href="/complex/weddings">
                 <Button variant="primary">
                   <div>
                     <Image
@@ -44,7 +44,7 @@ export function ComplexCards() {
                   </div>
                 </Button>
               </Link>
-              <Link href="/sevents">
+              <Link href="/complex/events">
                 <Button variant="primary">
                   <div>
                     <Image
