@@ -6,12 +6,38 @@
     }
 
     &__description {
+      display: flex;
       max-width: 870px;
       margin: 0 auto;
       margin-bottom: 24px;
+      flex-direction: column;
+      gap: 12px;
       line-height: 150%;
       text-align: center;
       color: var(--color-text-neutral-600);
+
+      & table {
+        width: 100%;
+        border-radius: 8px;
+        border-collapse: collapse;
+      
+        th, td {
+          padding: 16px 24px;
+          border: 1px solid var(--color-secondary-light);
+          vertical-align: top;
+          font-family: var(--font-manrope);
+          font-size: 18px;
+          font-weight: 600;
+          line-height: 100%;
+          text-align: left;
+        }
+      
+        th {
+          border: 1px solid var(--color-secondary-light);
+          font-weight: 500;
+          background: var(--color-secondary-light);
+        }
+      }
     }
 
     &__card {

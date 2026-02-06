@@ -26,7 +26,7 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ slug
       <Breadcrumbs items={breadcrumbs} />
       <div className="container">
         <h1>{DATA?.title}</h1>
-        <p className={styles['spa-detail__description']}>{DATA?.description}</p>
+        <div className={styles['spa-detail__description']} dangerouslySetInnerHTML={{__html:String(DATA?.description)}}></div>
         {DATA?.card?.[0] ? (
           <div className={styles['spa-detail__card']}>
             <div className={styles['spa-detail__wrapper']}>
