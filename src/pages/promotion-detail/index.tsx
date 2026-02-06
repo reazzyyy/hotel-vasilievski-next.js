@@ -23,24 +23,22 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
       <Breadcrumbs items={breadcrumbs} />
       <section className={styles.promotion}>
         <div className={clsx('container', styles.promotion__container)}>
-          <h1>{promotion?.title}</h1>
+          <h1><div dangerouslySetInnerHTML={{__html:String(promotion?.title)}}></div></h1>
           <div className={styles.promotion__wrapper}>
-            {promotion && (
-              <>
-                {(promotion?.subtitle || promotion?.description?.[0]) && (
-                  <div className={styles.promotion__content}>
-                    {promotion.subtitle && <h3>{promotion?.subtitle}</h3>}
 
-                    {promotion?.description.map((item) => (
-                      <p key={item}>{item}</p>
-                    ))}
-                    {promotion?.highlight && <p className={styles.promotion__content__highlight}>{promotion?.highlight}</p>}
-                    <Button link="/booking" variant="primary">Забронировать проживание</Button>
+          
+              {promotion?.description?.[0].trim() && (
+                <div className={styles.promotion__content}>
+                  {promotion.description?.[0] && (
+                    <div dangerouslySetInnerHTML={{__html:String(promotion?.description)}}>
                   </div>
-                )}
-                {promotion?.image && (
+                  )}
+                  <Button link="/booking" variant="primary">Забронировать проживание</Button>
+                </div>
+              )}
+                
                   <div className={styles.promotion__image}>
-                    {promotion.image && (
+                    {promotion?.image && (
                       <Image
                         src={'https://main.hotel-vasilevsky.ru/' + promotion?.image}
                         alt={promotion?.title}
@@ -49,9 +47,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
                       />
                     )}
                   </div>
-                )}
-              </>
-            )}
+        
           </div>
         </div>
       </section>

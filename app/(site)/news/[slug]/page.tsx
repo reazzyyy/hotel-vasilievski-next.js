@@ -32,9 +32,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
                 <h3>{news?.subtitle}</h3>
 
-                {news?.description?.map((item) => (
-                  <div className={styles['news-detail__info']} key={item}>{item}</div>
-                ))}
+    
+                  <div className={styles['news-detail__info']} dangerouslySetInnerHTML={{__html:String(news?.description)}}></div>
+
 
               </div>
             )}

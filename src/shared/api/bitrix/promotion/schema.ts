@@ -22,7 +22,7 @@ import { ServiceCardSchema } from '@/shared/ui/serviceCard/model';
 export const PromotionDetailPageSchema = z.looseObject({
   title: z.string(),
   subtitle: z.string().nullable(),
-  description: z.array(z.string()),
+  description: z.array(z.string()).nullish(),
   highlight: z.string().optional().nullable(),
   image: z.string(),
 });
