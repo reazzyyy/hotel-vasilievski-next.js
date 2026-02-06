@@ -88,12 +88,12 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                 return (
                   <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
                     {hasChildren ? (
-                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={handleDropdownClick}>
+                      <div className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={handleDropdownClick}>
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
                         </div>
-                      </Link>
+                      </div>
                     ) : (
                       <NavItem label={item.text} href={item.link} />
                     )}
