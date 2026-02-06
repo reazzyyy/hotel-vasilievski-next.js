@@ -113,6 +113,12 @@
 
       @include fluid-size(font-size, 12px, 12px);
     }
+
+    &:last-of-type {
+      & a {
+        padding: 10px;
+      }
+    }
   } 
   }
 
