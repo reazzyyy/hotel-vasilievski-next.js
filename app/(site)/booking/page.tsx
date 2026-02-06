@@ -1,11 +1,19 @@
 'use client';
 
 import Script from 'next/script';
-import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function BookingPage() {
   const router = useRouter();
-  router.replace(router.pathname);
+  const pathname = usePathname();
+
+  // Нельзя дергать router во время render (и `next/router` не работает в app router).
+  // Если нужно "почистить" URL/сбросить состояние — делаем это только на клиенте.
+  useEffect(() => {
+    if (!pathname) return;
+    router.replace(pathname);
+  }, [router, pathname]);
   return (
     <>
       <Script src="https://pms.frontdesk24.ru/onlineWidget/bookWidget.js" />
