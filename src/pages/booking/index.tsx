@@ -1,31 +1,35 @@
 'use client';
 
-import { useEffect } from 'react';
 import Script from 'next/script';
 import { useSearchParams } from 'next/navigation';
+import { useEffect, useRef } from 'react';
 
-export default function BookingPage() {
+declare global {
+  interface Window {
+    FD24BookWidget?: any;
+  }
+}
+
+export default function BookingWidget() {
   const searchParams = useSearchParams();
-  const roomTypeId = searchParams?.get('roomTypeId'); // <-- optional chaining
+  const roomTypeId = searchParams?.get('roomTypeId');
+
+  const initializedRef = useRef(false);
 
   useEffect(() => {
+    if (!window.FD24BookWidget) return;
+
     const container = document.getElementById('book-widget');
     if (!container) return;
 
+    // 💣 полностью сбрасываем DOM виджета
     container.innerHTML = '';
 
-    if ((window as any).FD24BookWidget) {
-      try {
-        (window as any).FD24BookWidget.createWidget(
-          'book-widget',
-          '772F0121-1678-4D12-8844-1AE6393E6F0C',
-          { roomTypeId }
-        );
-        console.log('✅ FD24BookWidget реинициализирован, roomTypeId:', roomTypeId);
-      } catch (error) {
-        console.error('❌ Ошибка при реинициализации FD24BookWidget:', error);
-      }
-    }
+    window.FD24BookWidget.createWidget(
+      'book-widget',
+      '772F0121-1678-4D12-8844-1AE6393E6F0C'
+    );
+
   }, [roomTypeId]);
 
   return (
@@ -36,19 +40,17 @@ export default function BookingPage() {
         src="https://pms.frontdesk24.ru/onlineWidget/bookWidget.js"
         strategy="afterInteractive"
         onLoad={() => {
-          const container = document.getElementById('book-widget');
-          if (!container) return;
+          if (!window.FD24BookWidget) return;
+          if (initializedRef.current) return;
 
-          try {
-            (window as any).FD24BookWidget.createWidget(
-              'book-widget',
-              '772F0121-1678-4D12-8844-1AE6393E6F0C',
-              { roomTypeId }
-            );
-            console.log('✅ FD24BookWidget успешно инициализирован после загрузки скрипта, roomTypeId:', roomTypeId);
-          } catch (error) {
-            console.error('❌ Ошибка при инициализации FD24BookWidget после загрузки скрипта:', error);
-          }
+          initializedRef.current = true;
+
+          window.FD24BookWidget.createWidget(
+            'book-widget',
+            '772F0121-1678-4D12-8844-1AE6393E6F0C',
+            undefined
+          );
+
         }}
       />
     </>
