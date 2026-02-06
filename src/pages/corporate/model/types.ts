@@ -6,6 +6,12 @@ export type CorporateCard = {
   href: string;
 };
 
+export type CorporateGalleryProps = {
+  id: string;
+  image: string;
+  alt?: string;
+};
+
 export type CorporateOffer = {
   id: string;
   image: string;
@@ -74,22 +80,45 @@ export const CORPORATE_OFFER_DATA: CorporateOffer[] = [
   {
     id: '1',
     title: 'Скидка 15% на проживание',
-    image: '/_static/room.png',
+    image: '/_static/corporate/corporate-1.png',
   },
   {
     id: '2',
     title: 'Номер для организаторов в подарок',
-    image: '/_static/room.png',
+    image: '/_static/corporate/corporate-2.png',
   },
   {
     id: '3',
     title: 'Банкетный зал в подарок',
-    image: '/_static/room.png',
+    image: '/_static/corporate/corporate-3.png',
   },
   {
     id: '4',
     title: 'Аренда конференц-зала в подарок',
-    image: '/_static/room.png',
+    image: '/_static/corporate/corporate-4.png',
+  },
+];
+
+export const CORPORATE_IMAGES_DATA_ALL: CorporateGalleryProps[] = [
+  {
+    id: '1',
+    image: '/_static/corporate/conferenz-1.png',
+    alt: 'Зал',
+  },
+  {
+    id: '2',
+    image: '/_static/corporate/conferenz-2.png',
+    alt: 'Зал',
+  },
+  {
+    id: '3',
+    image: '/_static/corporate/conferenz-3.png',
+    alt: 'Зал',
+  },
+  {
+    id: '4',
+    image: '/_static/corporate/conferenz-4.png',
+    alt: 'Зал',
   },
 ];
 

@@ -1,6 +1,6 @@
 
-import { GallerySection } from '@/widgets/GallerySection';
-import { GALLERY_ITEMS } from '@/widgets/GallerySection/model';
+import { Gallery } from '@/widgets/GallerySection';
+import { BANQUET_IMAGES_DATA_ALL } from './model';
 import { HeroSection } from './ui';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
@@ -16,7 +16,12 @@ export function BanquetPage() {
     <>
       <Breadcrumbs items={breadcrumbs} />
       <HeroSection />
-      <GallerySection images={GALLERY_ITEMS} />
+      <section>
+        <div className='container'>
+        <h2 className={'title'}>Фотогаллерея</h2>
+        <Gallery images={BANQUET_IMAGES_DATA_ALL} />
+        </div>
+      </section>
     </>
   );
 }
