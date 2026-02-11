@@ -27,7 +27,9 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     title: 'Парк-Отель «Васильевский»',
-  }
+  },
+  manifest: 'https://main.hotel-vasilevsky.ru/public/_static/meta/manifest.json',
+
 };
 
 export default function RootLayout({
