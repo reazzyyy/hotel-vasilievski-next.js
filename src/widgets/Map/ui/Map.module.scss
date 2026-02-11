@@ -4,8 +4,12 @@
   height: 520px;
 }
 
-@media (width <= 768px) {
+@media (width <=768px) {
   .map {
     height: 590px;
   }
+}
+
+.marker {
+  transform: translate(-50%, -75%);
 }

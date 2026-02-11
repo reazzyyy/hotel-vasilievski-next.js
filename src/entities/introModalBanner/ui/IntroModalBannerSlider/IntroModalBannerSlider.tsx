@@ -10,7 +10,7 @@ import { IntroModalBannerCard } from '../introModalBannerCard';
 import { Pagination } from 'swiper/modules';
 import { Button } from '@shared/ui';
 
-export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
+export function IntroModalBannerSlider({ cards, onHandleClose }: IntroModalBannerSliderProps & { onHandleClose: () => void; }) {
   const swiperRef = useRef<SwiperType | null>(null);
   const paginationRef = useRef<HTMLDivElement>(null);
   const [isBeginning, setIsBeginning] = useState(true);
@@ -67,7 +67,7 @@ export function IntroModalBannerSlider({ cards }: IntroModalBannerSliderProps) {
         >
           {cards.map((card) => (
             <SwiperSlide key={card.id}>
-              <IntroModalBannerCard {...card} />
+              <IntroModalBannerCard {...card} onHandleClose={onHandleClose} />
             </SwiperSlide>
           ))}
         </Swiper>
