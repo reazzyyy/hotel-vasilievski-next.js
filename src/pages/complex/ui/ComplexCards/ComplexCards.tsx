@@ -44,7 +44,7 @@ export function ComplexCards() {
                   </div>
                 </Button>
               </Link>
-              <Link href="/complex/events">
+              <Link href="/complex/entertainments">
                 <Button variant="primary">
                   <div>
                     <Image
