@@ -20,8 +20,8 @@ export function EntertainmentsPage() {
       <HeroSection />
       <section>
         <div className='container'>
-        <h2 className={'title'}>Фотогаллерея</h2>
-        <Gallery images={HERO_IMAGES_DATA_ALL} />
+          <h2 className={'title'}>Фотогалерея</h2>
+          <Gallery images={HERO_IMAGES_DATA_ALL} />
         </div>
       </section>
     </>

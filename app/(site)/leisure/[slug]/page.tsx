@@ -18,7 +18,7 @@ export default async function LeisureDetailPage({ params }: { params: Promise<{ 
 
   const TABLE_DATA = table && TableSchema.parse(table);
 
-  const breadcrumbs = [...BREADCRUMBS_ITEMS,  {
+  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Досуг',
     href: '/leisure',
   }, {
@@ -31,15 +31,15 @@ export default async function LeisureDetailPage({ params }: { params: Promise<{ 
     image: `https://main.hotel-vasilevsky.ru/${img}`,
     alt: `${LEISURE_DETAIL_DATA?.title}`,
   })) || [];
-  
+
   return (
     <>
       <section className={styles['leisure-detail']}>
-      <Breadcrumbs items={breadcrumbs} />
-      <div className='container'>
-        <h1 className={styles['leisure-detail__title']}>{LEISURE_DETAIL_DATA?.title}</h1>
+        <Breadcrumbs items={breadcrumbs} />
+        <div className='container'>
+          <h1 className={styles['leisure-detail__title']}>{LEISURE_DETAIL_DATA?.title}</h1>
 
-        <div className={styles['leisure-detail__description']} dangerouslySetInnerHTML={{__html:String(LEISURE_DETAIL_DATA?.description)}}></div>
+          <div className={styles['leisure-detail__description']} dangerouslySetInnerHTML={{ __html: String(LEISURE_DETAIL_DATA?.description) }}></div>
 
           {TABLE_DATA && <Table {...TABLE_DATA} />}
 
@@ -48,11 +48,11 @@ export default async function LeisureDetailPage({ params }: { params: Promise<{ 
       </section>
 
       <section className={styles['leisure-detail-gallery']}>
-        <div className='container'> 
+        <div className='container'>
 
-          <h2 className={styles['leisure-detail-gallery__subtitle']}>Фотогаллерея</h2>
+          <h2 className={styles['leisure-detail-gallery__subtitle']}>Фотогалерея</h2>
           <Gallery images={images}></Gallery>
-          
+
         </div>
       </section>
     </>
