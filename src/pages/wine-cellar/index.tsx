@@ -18,8 +18,8 @@ export function WineCellarPage() {
       <HeroSection />
       <section>
         <div className='container'>
-        <h2 className={'title'}>Фотогаллерея</h2>
-        <Gallery images={WINE_CELLAR_IMAGES_DATA_ALL} />
+          <h2 className={'title'}>Фотогалерея</h2>
+          <Gallery images={WINE_CELLAR_IMAGES_DATA_ALL} />
         </div>
       </section>
     </>

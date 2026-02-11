@@ -12,6 +12,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@yandex/ymaps3-default-ui-theme": "^0.0.24",
     "cheerio": "^1.2.0",
     "html-entities": "^2.6.0",
     "modern-normalize": "^3.0.1",

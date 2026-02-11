@@ -7,6 +7,16 @@ export type LeisureProps = {
 
 export const LEISURE_IMAGES_DATA: LeisureProps[] = [
   {
+    id: '0',
+    src: '/_static/about-hotel/about-card.webp',
+    alt: 'Описание ресторана',
+  },
+  {
+    id: '01',
+    src: '/_static/about-hotel/about-card-new.webp',
+    alt: 'Описание ресторана',
+  },
+  {
     id: '1',
     src: '/_static/about-hotel/about-card-1.png',
     alt: 'Описание ресторана',
@@ -26,9 +36,5 @@ export const LEISURE_IMAGES_DATA: LeisureProps[] = [
     src: '/_static/about-hotel/about-card-4.png',
     alt: 'Описание ресторана',
   },
-  {
-    id: '5',
-    src: '/_static/about-hotel/about-card-5.png',
-    alt: 'Описание ресторана',
-  },
+
 ];

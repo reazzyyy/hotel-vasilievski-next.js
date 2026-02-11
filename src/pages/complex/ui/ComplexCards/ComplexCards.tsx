@@ -4,8 +4,12 @@ import styles from './ComplexCards.module.scss';
 import Button from '@shared/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 
-export function ComplexCards() {
+
+export async function ComplexCards() {
+  const isMobile = (await cookies()).get('isMobile')?.value === 'true';
+
   const items = COMPLEX_CARD_DATA;
   return (
     <>
@@ -23,6 +27,7 @@ export function ComplexCards() {
                 topRightBadge={item.topRightBadge}
                 href={item.href}
                 className={styles['composition__card']}
+                isMobile={isMobile}
               />
             ))}
             <div className={`${styles['composition-more']} ${styles['composition__card']}`}>
@@ -44,7 +49,7 @@ export function ComplexCards() {
                   </div>
                 </Button>
               </Link>
-              <Link href="/complex/events">
+              <Link href="/complex/entertainments">
                 <Button variant="primary">
                   <div>
                     <Image

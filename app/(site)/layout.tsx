@@ -30,6 +30,7 @@ export default function SiteLayout({
       <Map>
         <ContactInfo />
       </Map>
+
     </>
   );
 }

@@ -11,7 +11,7 @@ import { getFooter } from '@shared/api/bitrix/footer';
 export async function Footer() {
 
   const FOOTER_DATA = await getFooter();
-    
+
   const blocks = FOOTER_DATA?.filter(block => block.blockLinks);
   const specialLinks = FOOTER_DATA?.filter(block => !block.blockLinks);
 
@@ -23,7 +23,7 @@ export async function Footer() {
             <div key={block.id} className={styles['footer-grid__group']}>
 
               <a href={block.href} className={styles['footer-grid__title']}>{block.text}</a>
-          
+
 
               {block.blockLinks && (
                 <ul
@@ -44,13 +44,13 @@ export async function Footer() {
                         />
                       )}
 
-                        {item.href ? (
-                          <Link href={item.href} className={styles['footer-grid__link']}>
-                            {item.text}
-                          </Link>
-                        ) : (
-                          <span>{item.text}</span>
-                        )}
+                      {item.href ? (
+                        <Link href={item.href} className={styles['footer-grid__link']}>
+                          {item.text}
+                        </Link>
+                      ) : (
+                        <span>{item.text}</span>
+                      )}
 
                       {item.prevIcon && (
                         <Image
@@ -80,7 +80,7 @@ export async function Footer() {
                     {block.text}
                     {block.icon && (
                       <Image
-                        src={block.icon} 
+                        src={block.icon}
                         alt=""
                         width={20}
                         height={20}
@@ -94,6 +94,7 @@ export async function Footer() {
               <Button
                 className={`${styles.footer__button} ${styles['footer-grid__button_fw']}`}
                 variant="tertiary"
+                link='/booking'
               >
                 Забронировать проживание
               </Button>

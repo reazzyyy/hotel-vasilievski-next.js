@@ -1,0 +1,9 @@
+@use '../../../src/shared/styles/mixins.scss' as *;
+
+.booking {
+  padding-top: 24px;
+
+  @include bp(md) {
+    padding-top: 16px;
+  }
+}

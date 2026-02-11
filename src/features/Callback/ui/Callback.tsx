@@ -229,7 +229,7 @@ export function Callback({ id, ...props }: CallbackProps & { id?: string; }) {
                   }));
                 }}
               />
-              <Link className={styles['callback__link']} href="/privacy-policy">
+              <Link className={styles['callback__link']} href="/policy">
                 {' '}
                 Политикой конфиденциальности
               </Link>

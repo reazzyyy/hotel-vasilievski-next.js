@@ -88,14 +88,14 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                 return (
                   <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
                     {hasChildren ? (
-                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={handleDropdownClick}>
+                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={() => setMenuOpen(false)} onMouseEnter={handleDropdownClick}>
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
                           <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
                         </div>
                       </Link>
                     ) : (
-                      <NavItem label={item.text} href={item.link} />
+                      <NavItem label={item.text} href={item.link} onClick={() => setMenuOpen(false)} />
                     )}
                   </li>
                 );
@@ -111,7 +111,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
             >
               <div className={stylesHeaderDesktop['header__dropdown-content']}>
                 {activeItem?.children.map((child) => (
-                  <NavItem key={child.link} label={child.text} href={child.link} />
+                  <NavItem key={child.link} label={child.text} href={child.link} onClick={() => setMenuOpen(false)} />
                 ))}
               </div>
             </div>

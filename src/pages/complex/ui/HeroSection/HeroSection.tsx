@@ -42,7 +42,7 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
                 ))}
               </ul>
 
-              <Button variant="primary" link="/menu">
+              <Button variant="primary" target={true} link="/_static/menu.pdf">
                 Смотреть меню ресторана
               </Button>
 

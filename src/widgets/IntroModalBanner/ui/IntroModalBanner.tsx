@@ -29,7 +29,7 @@ export function IntroModalBanner({ cards }: { cards: IntroModalBannerSliderProps
       <div className={styles.overlay} onClick={handleClose}></div>
       <div className="container">
         <div className={styles['intro-modal-banner']}>
-          <IntroModalBannerSlider cards={cards} />
+          <IntroModalBannerSlider cards={cards} onHandleClose={handleClose} />
           <Button variant="icon" className={styles.modal__close} onClick={handleClose}>
             <Image src={'/_static/x-mark.svg'} alt="Закрыть" width={24} height={24} />
           </Button>

@@ -14,7 +14,7 @@ export const GalleryTabsSchema = z.object({
 
 export const GallerySchema = z.object({
   items: z.array(GalleryItemSchema),
-  tabs: z.array(GalleryTabsSchema),
+  tabs: z.array(GalleryTabsSchema).optional(),
 });
 
 export const GalleryResponseSchema = z.object({
@@ -23,7 +23,7 @@ export const GalleryResponseSchema = z.object({
 
 export const GalleryItemsListSchema = z.array(GalleryItemSchema);
 
-export type GalleryItemsList = z.infer<typeof GalleryItemsListSchema>
+export type GalleryItemsList = z.infer<typeof GalleryItemsListSchema>;
 export type GalleryItem = z.infer<typeof GalleryItemSchema>;
 export type GalleryTabs = z.infer<typeof GalleryTabsSchema>;
 export type Gallery = z.infer<typeof GallerySchema>;

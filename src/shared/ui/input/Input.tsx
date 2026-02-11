@@ -5,13 +5,13 @@ import type { InputProps } from './model';
 
 import styles from './Input.module.scss';
 
-export default function Input({ className, variant = null, label = null, error, id, ...rest }: InputProps) {
+export default function Input({ className, label = null, error, id, ...rest }: InputProps) {
   const generatedId = useId();
   const inputId = id || generatedId;
   const hasError = error && error.length > 0;
 
   return (
-    <div className={styles['input__wrapper']}>
+    <div className={clsx(styles['input__wrapper'], className)}>
       {label && (
         <label htmlFor={inputId} className={styles.label}>
           {label}

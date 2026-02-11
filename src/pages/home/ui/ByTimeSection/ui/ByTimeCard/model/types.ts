@@ -20,7 +20,7 @@ export const BY_TIME_SM: ByTimeProps[] = [
       'Банкетные предложения с индивидуальным подходом, изысканным меню и идеальной организацией торжества в современном пространстве с панорамными видами. Возможность организации от камерного мероприятия в "Витражном" зале ресторана, до масштабного торжества в основном зале ресторана или летней веранде.',
     images: ['/_static/by-time/wending-first.webp', '/_static/by-time/wending-second.webp'],
     buttonsText: 'Забронировать свадьбу',
-    links: [{ text: 'Забронировать свадьбу', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о свадьбах', link: '/wedding', variant: 'secondary' }],
+    links: [{ text: 'Забронировать свадьбу', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о свадьбах', link: 'complex/weddings', variant: 'secondary' }],
   },
   {
     id: '2',
@@ -31,7 +31,7 @@ export const BY_TIME_SM: ByTimeProps[] = [
     ],
     description:
       'Парк-Отель "Васильевский" идеально подходит для бизнес-мероприятий и корпоративных праздников, предлагая современные конференц-залы от 100 до 200 человек и уникальные возможности для проведения тимбилдингов на огромной территории.',
-    images: ['/_static/by-time/corporat-first.webp', '/_static/by-time/corporat-second.webp'],
+    images: ['/_static/by-time/corporate-first.webp', '/_static/by-time/corporate-second.webp'],
     buttonsText: 'Забронировать корпоратив',
     links: [{ text: 'Забронировать корпоратив', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о корпоративном отдыхе', link: '/corporate', variant: 'secondary' }],
   },

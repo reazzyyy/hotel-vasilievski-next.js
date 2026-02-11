@@ -11,17 +11,17 @@ export default function CorporatePage() {
     href: '/corporate',
   }];
   return (
-          <>
-          <Breadcrumbs items={breadcrumbs} />
-          <CorporateCards cards={CORPORATE_CARDS_DATA} />
-          <CorporateOffer images={CORPORATE_OFFER_DATA}/>
-          <CorporateAbout props={CORPORATE_ABOUT_DATA}/>
-          <section>
-            <div className='container'>
-            <h2 className={'title'}>Фотогаллерея</h2>
-            <Gallery images={CORPORATE_IMAGES_DATA_ALL} />
-            </div>
-          </section>
-          </>
-  );  
+    <>
+      <Breadcrumbs items={breadcrumbs} />
+      <CorporateCards cards={CORPORATE_CARDS_DATA} />
+      <CorporateOffer images={CORPORATE_OFFER_DATA} />
+      <CorporateAbout props={CORPORATE_ABOUT_DATA} />
+      <section>
+        <div className='container'>
+          <h2 className={'title'}>Фотогалерея</h2>
+          <Gallery images={CORPORATE_IMAGES_DATA_ALL} />
+        </div>
+      </section>
+    </>
+  );
 }
