@@ -8,9 +8,14 @@
   margin-bottom: 28px;
   padding: 4px;
   border-radius: 8px;
-  overflow-x: scroll;
+  overflow-x: auto;
   background-color: #e5e7e8;
 
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-color: transparent;
 
   @include bp(md) {
     display: none;
