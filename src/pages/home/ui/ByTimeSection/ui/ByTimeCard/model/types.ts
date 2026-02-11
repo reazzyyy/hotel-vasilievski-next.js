@@ -31,7 +31,7 @@ export const BY_TIME_SM: ByTimeProps[] = [
     ],
     description:
       'Парк-Отель "Васильевский" идеально подходит для бизнес-мероприятий и корпоративных праздников, предлагая современные конференц-залы от 100 до 200 человек и уникальные возможности для проведения тимбилдингов на огромной территории.',
-    images: ['/_static/by-time/corporat-first.webp', '/_static/by-time/corporat-second.webp'],
+    images: ['/_static/by-time/corporate-first.webp', '/_static/by-time/corporate-second.webp'],
     buttonsText: 'Забронировать корпоратив',
     links: [{ text: 'Забронировать корпоратив', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о корпоративном отдыхе', link: '/corporate', variant: 'secondary' }],
   },
