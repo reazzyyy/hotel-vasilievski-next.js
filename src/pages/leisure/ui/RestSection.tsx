@@ -6,6 +6,8 @@ import { ServiceCard } from '@shared/ui';
 import { getLeisureCards } from '@shared/api/bitrix/leisure';
 
 export async function RestSection() {
+  const isMobile = (await cookies()).get('isMobile')?.value === 'true';
+
 
   const LEISURE_CARDS_DATA = await getLeisureCards();
 
@@ -23,6 +25,7 @@ export async function RestSection() {
           images={item.images}
           href={item.href}
           className={styles['rest-cards__item']}
+                isMobile={isMobile}
         />
       ))}  
       </div>

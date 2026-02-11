@@ -9,7 +9,7 @@ interface ServiceCardWithMobileProps extends ServiceCard {
   variant?: 'slider-card';
 }
 
-export function ServiceCard({ isMobile,variant, ...props }: ServiceCardWithMobileProps) {
+export function ServiceCard({ isMobile, variant, ...props }: ServiceCardWithMobileProps) {
   const content = (
     <>
       <div className={styles['service-card-top']}>
@@ -44,7 +44,7 @@ export function ServiceCard({ isMobile,variant, ...props }: ServiceCardWithMobil
         </p>
 
         <Button variant={isMobile ? 'primary' : 'tertiary'}>
-            Узнать подробнее
+          Узнать подробнее
         </Button>
 
       </div>
