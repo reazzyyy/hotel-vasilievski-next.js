@@ -11,15 +11,15 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://main.hotel-vasilevsky.ru/'),
   title: 'Парк-Отель «Васильевский»',
   description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
   openGraph: {
     title: 'Гостиница Парк-Отель «Васильевский» — загородный ресторанно-гостиничный комплекс в Самаре',
     description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
-    url: '/',
+    url: 'https://main.hotel-vasilevsky.ru/',
     type: 'article',
     images: '/app/icon0.svg',
-
   },
   icons: {
     icon: '/app/icon1.png',
