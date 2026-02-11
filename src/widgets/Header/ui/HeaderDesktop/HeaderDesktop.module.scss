@@ -2,7 +2,7 @@
 
 .header {
   position: relative;
-  z-index: 3;
+  z-index: 99;
   margin-bottom: 24px;
   padding-top: 20px;
 
@@ -85,7 +85,7 @@
 
     &-item {
       padding: 10px 12px;
-  
+
       @include fluid-size(font-size, 16px, 16px);
     }
   }
@@ -103,25 +103,25 @@
       justify-content: end;
     }
 
-  &-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    &-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
 
-    span {
-      color: var(--color-text-neutral-400);
+      span {
+        color: var(--color-text-neutral-400);
 
-      @include fluid-size(font-size, 12px, 12px);
-    }
+        @include fluid-size(font-size, 12px, 12px);
+      }
 
-    &:last-of-type {
-      & a {
-        width: 44px;
-        height: 44px;
-        padding: 10px;
+      &:last-of-type {
+        & a {
+          width: 44px;
+          height: 44px;
+          padding: 10px;
+        }
       }
     }
-  } 
   }
 
 
@@ -156,7 +156,7 @@
       display: flex;
       margin: 0 28px;
       flex-direction: column;
-  
+
       a {
         padding: 10px 12px;
       }
@@ -178,4 +178,3 @@
 .has-children {
   cursor: pointer;
 }
-

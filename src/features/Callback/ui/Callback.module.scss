@@ -71,10 +71,17 @@
 
   &__inputs {
     display: flex;
+    width: 100%;
     border: none;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
+  }
+
+  &__input {
+    @include bp(md) {
+      max-width: 100%;
+    }
   }
 
   &__link {

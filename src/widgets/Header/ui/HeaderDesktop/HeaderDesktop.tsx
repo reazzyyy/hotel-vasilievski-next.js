@@ -24,7 +24,7 @@ function MenuItems({
 }: {
   items: MenuItem[];
   activeDropdown: string | null;
-  setActiveDropdown: (text: string) => void;
+  setActiveDropdown: (text: string | null) => void;
 }) {
   return items.map((item) => {
     const hasChildren = item.children.length > 0;
@@ -40,7 +40,7 @@ function MenuItems({
         onMouseEnter={() => hasChildren && setActiveDropdown(item.text)}
       >
         {hasChildren ? (
-          <Link href={item.link} className={styles['header__dropdown-trigger']}>
+          <Link href={item.link} className={styles['header__dropdown-trigger']} onClick={() => setActiveDropdown(null)}>
             {item.text}
             <span
               className={clsx(
@@ -52,7 +52,7 @@ function MenuItems({
             </span>
           </Link>
         ) : (
-          <NavItem label={item.text} href={item.link} />
+          <NavItem label={item.text} href={item.link} onClick={() => setActiveDropdown(null)} />
         )}
       </li>
     );
@@ -77,7 +77,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
             <div className={styles['header__nav-left']}>
               <ul className={styles['header__menu']}>
                 <MenuItems
-                  items={menu.slice(0, -1)}
+                  items={menu.slice(0, -2)}
                   activeDropdown={activeDropdown}
                   setActiveDropdown={setActiveDropdown}
                 />
@@ -98,7 +98,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
             <div className={styles['header__nav-right']}>
               <ul className={styles['header__menu']}>
                 <MenuItems
-                  items={menu.slice(-1)}
+                  items={menu.slice(-2)}
                   activeDropdown={activeDropdown}
                   setActiveDropdown={setActiveDropdown}
                 />
@@ -136,7 +136,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
         <div className="container">
           <div className={styles['header__dropdown-content']}>
             {activeItem?.children.map((child) => (
-              <NavItem key={child.link} label={child.text} href={child.link} />
+              <NavItem key={child.link} label={child.text} href={child.link} onClick={() => setActiveDropdown(null)} />
             ))}
           </div>
         </div>

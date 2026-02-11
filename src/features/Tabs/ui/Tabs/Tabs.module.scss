@@ -4,10 +4,13 @@
 .tabs {
   display: flex;
   width: fit-content;
+  max-width: 100%;
   margin-bottom: 28px;
   padding: 4px;
   border-radius: 8px;
+  overflow-x: scroll;
   background-color: #e5e7e8;
+
 
   @include bp(md) {
     display: none;
@@ -16,6 +19,7 @@
   &__tab {
     padding: 8px 20px;
     border-radius: 4px;
+    white-space: nowrap;
     transition: background-color 0.3s ease;
     cursor: pointer;
 
