@@ -1,0 +1,14 @@
+.policy {
+  padding-top: 24px;
+
+
+  & h2,
+  & h3,
+  & p {
+    margin-bottom: 16px;
+  }
+
+  a {
+    color: var(--color-primary);
+  }
+}
