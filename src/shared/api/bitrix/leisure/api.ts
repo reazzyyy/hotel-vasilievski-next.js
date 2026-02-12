@@ -1,6 +1,8 @@
 import { bitrixRequest } from '@/shared/api';
-import { LeisureCardsResponseSchema, type LeisureCardList} from './schema';
+import { LeisureCardsResponseSchema, type LeisureCardList } from './schema';
 import { LeisureDetailResponseSchema, type LeisureDetailPage } from './schema';
+import { mapEventsImagePath, mapImagesInArray } from '@shared/lib/mappers';
+
 
 export async function getLeisureCards(): Promise<LeisureCardList | null> {
   const LEISURE_CARD_DATA = await bitrixRequest<unknown>({
@@ -19,7 +21,7 @@ export async function getLeisureCards(): Promise<LeisureCardList | null> {
 
 export async function getLeisureItemsBySlug(slug: string): Promise<LeisureDetailPage | null> {
   const LEISURE_DETAIL_DATA = await bitrixRequest<unknown>({
-    path: 'ozt1q2s403qu8s1w/mymenu.dosug.detail?slug='+ slug,
+    path: 'ozt1q2s403qu8s1w/mymenu.dosug.detail?slug=' + slug,
   });
 
   console.log('RAW DETAIL DATA:', LEISURE_DETAIL_DATA);
@@ -34,5 +36,5 @@ export async function getLeisureItemsBySlug(slug: string): Promise<LeisureDetail
     return null;
   }
 
-  return parsed.data.result;
+  return { ...parsed.data.result, images: mapImagesInArray(parsed.data.result.images) };
 }
