@@ -11,13 +11,13 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`${process.env.NEXT_PUBLIC_SITE_BASE_URL}`),
+  metadataBase: new URL('https://main.hotel-vasilevsky.ru/'),
   title: 'Парк-Отель «Васильевский»',
   description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
   openGraph: {
     title: 'Гостиница Парк-Отель «Васильевский» — загородный ресторанно-гостиничный комплекс в Самаре',
     description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
-    url: process.env.NEXT_PUBLIC_SITE_BASE_URL,
+    url: 'https://main.hotel-vasilevsky.ru/',
     type: 'article',
     images: '/app/icon0.svg',
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     title: 'Парк-Отель «Васильевский»',
   },
-  manifest: `${process.env.NEXT_PUBLIC_SITE_BASE_URL}public/_static/meta/manifest.json`,
+  manifest: 'https://main.hotel-vasilevsky.ru/public/_static/meta/manifest.json',
 
 };
 
