@@ -1,14 +1,12 @@
 import { bitrixRequest } from '@/shared/api';
 import {
   RoomResponseSchema,
-  RoomList,
-
-  type Room,
+  type Rooms,
 } from './schema';
 
-export async function getRooms(): Promise<RoomList> {
+export async function getRooms(): Promise<Rooms> {
   const data = await bitrixRequest<unknown>({
-    path: 'ozt1q2s403qu8s1w/mymenu.rooms.preview/',
+    path: 'ozt1q2s403qu8s1w/mymenu.rooms.preview.additional',
   });
 
   // Парсим ответ API
@@ -16,25 +14,8 @@ export async function getRooms(): Promise<RoomList> {
 
   if (!parsed.success) {
     console.error('[getBitrixRooms] Failed to parse response:', parsed.error);
-    return [];
+    return { items: [], tabs: [] };
   }
   // Трансформируем сырые данные в нормализованный формат
   return parsed.data.result;
 }
-
-// Получить один номер по ID
-export async function getRoomById(id: string): Promise<Room | null> {
-  const data = await bitrixRequest<unknown>({
-    path: `ozt1q2s403qu8s1w/mymenu.rooms.preview/id=${id}`,
-
-  });
-  const parsed = RoomResponseSchema.safeParse(data);
-
-  if (!parsed.success) {
-    console.error('[getBitrixRoomById] Failed to parse response:', parsed.error);
-    return null;
-  }
-
-  return parsed.data.result[0];
-}
-
