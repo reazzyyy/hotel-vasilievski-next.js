@@ -11,7 +11,7 @@ export function IntroModalBannerCard(props: IntroModalBannerProps & { onHandleCl
       <div className={styles['backup-card__image_wrapper']}>
         <Image
           key={props.id}
-          src={`https://main.hotel-vasilevsky.ru/${props.image}`}
+          src={process.env.NEXT_PUBLIC_SITE_BASE_URL + props.image}
           alt=""
           fill
         ></Image>
@@ -21,7 +21,7 @@ export function IntroModalBannerCard(props: IntroModalBannerProps & { onHandleCl
         <h2 className={styles.title}>{props.title}</h2>
 
         <div className={styles.date}>
-          <Image src={`https://main.hotel-vasilevsky.ru/${props.date.icon}`} alt="" width={24} height={24} />
+          <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + props.date.icon} alt="" width={24} height={24} />
           <p className={styles.date__text}>{props.date.text}</p>
         </div>
 
@@ -30,7 +30,7 @@ export function IntroModalBannerCard(props: IntroModalBannerProps & { onHandleCl
         <div className={styles.advantages}>
           {props.advantages.map((item: { icon: string; text: string; }, index: number) => (
             <div key={index} className={styles.advantages__item}>
-              <Image src={`https://main.hotel-vasilevsky.ru/${item.icon}`} alt={item.text} width={24} height={24} />
+              <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + item.icon} alt={item.text} width={24} height={24} />
               <p className={styles.advantages__item_text}>{item.text}</p>
             </div>
           ))}

@@ -26,9 +26,9 @@ export default async function LeisureDetailPage({ params }: { params: Promise<{ 
     href: `/leisure-detail/${slug}`,
   }];
 
-  const images = LEISURE_DETAIL_DATA?.images?.map((img, index) => ({
-    id: `img-${index}`,
-    image: `https://main.hotel-vasilevsky.ru/${img}`,
+  const images = LEISURE_DETAIL_DATA?.images?.map((image, index) => ({
+    id: index,
+    image,
     alt: `${LEISURE_DETAIL_DATA?.title}`,
   })) || [];
 
