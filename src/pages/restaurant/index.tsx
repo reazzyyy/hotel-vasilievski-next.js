@@ -1,10 +1,12 @@
 
 import { Gallery } from '@/widgets/GallerySection';
-import { RESTAURANT_IMAGES_DATA_ALL } from './model';
 import { HeroSection } from './ui/HeroSection';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
+import { getRestaurantPageGallery } from '@shared/api/bitrix/gallery';
 
-export function RestaurantPage() {
+export async function RestaurantPage() {
+  const GALLERY = await getRestaurantPageGallery();
+
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
     href: '/complex',
@@ -19,7 +21,10 @@ export function RestaurantPage() {
       <section>
         <div className='container'>
           <h2 className={'title'}>Фотогалерея</h2>
-          <Gallery images={RESTAURANT_IMAGES_DATA_ALL} />
+          {GALLERY ?
+            <Gallery images={GALLERY.items} />
+            : <div>Ничего не найдено</div>
+          }
         </div>
       </section>
     </>
