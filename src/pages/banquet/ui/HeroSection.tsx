@@ -16,8 +16,8 @@ export function HeroSection() {
             <p>Конечно, наиболее популярны свадебные банкеты. Заказав свадьбу, в нашем загородном банкетном комплексе, вы получаете свадебный пакет услуг в подарок! Такая свадьба будет необычной и запоминающейся.</p>
           </div>
           <div className={styles['banquet__gallery']}>
-          <Slider images={BANQUET_IMAGES_DATA}/>
-          <Button variant='primary' href='#' className={styles['banquet__button']}>Забронировать мероприятие</Button>
+            <Slider images={BANQUET_IMAGES_DATA} />
+            <Button variant='primary' link='#fos2' className={styles['banquet__button']}>Забронировать мероприятие</Button>
           </div>
         </div>
       </div>

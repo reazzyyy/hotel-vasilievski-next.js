@@ -1,60 +1,63 @@
-.contactInfo {
-  position: absolute;
-  z-index: 1000;
-  top: 20px;
-  left: 20px;
-  display: flex;
-  width: 100%;
-  max-width: 560px;
-  padding: 32px 24px;
-  border-radius: 8px;
-  flex-direction: column;
-  gap: 16px;
-  background: #fff;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+.contact {
+  &__info {
+    position: absolute;
+    z-index: 1000;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    padding: 32px 24px;
+    border-radius: 8px;
+    flex-direction: column;
+    gap: 16px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
 
-  // Выравнивание по контейнеру на больших экранах
-  @media (width >= 1800px) {
-    left: calc((100% - 1760px) / 2 + 20px);
+    // Выравнивание по контейнеру на больших экранах
+    @media (width <=1200px) {
+      top: unset;
+      right: 20px;
+      bottom: 10px;
+      left: 20px;
+      width: unset;
+      max-width: unset;
+    }
+
+    @media (width >=1800px) {
+      left: calc((100% - 1760px) / 2 + 20px);
+    }
+
+    @media (width >=1200px) {
+      top: 20%;
+    }
   }
 
-  @media (width >= 768px) {
-    top: 20%;
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
-}
 
-.item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.icon {
-  flex-shrink: 0;
-  color: #333;
-}
-
-.item:first-child {
-  align-items: unset;
-
-  & .icon {
-    margin-top: 5px;
+  &__icon {
+    flex-shrink: 0;
+    color: #333;
   }
-}
 
-.text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  line-height: 1.5;
-  text-decoration: none;
-  color: var(--color-text-neutral-600);
-  transition: color 0.2s ease;
-}
+  &__text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    text-decoration: none;
+    color: var(--color-text-neutral-600);
+    transition: color 0.2s ease;
+  }
 
-.title {
-  margin-bottom: 8px;
+  &__title {
+    margin-bottom: 8px;
+  }
 }
 
 .vk {
@@ -62,16 +65,5 @@
     display: flex;
     align-items: center;
     color: #4164ee;
-  }
-}
-
-@media (width <= 768px) {
-  .contactInfo {
-    top: unset;
-    right: 20px;
-    bottom: 10px;
-    left: 20px;
-    width: unset;
-    max-width: unset;
   }
 }

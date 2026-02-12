@@ -1,35 +1,29 @@
 'use client';
 
-import { Tabs } from '@features/Tabs';
+import { Tabs, type Tab } from '@features/Tabs';
 import { RoomCard } from '@entities/room/ui/RoomCard';
 import styles from './RoomsSection.module.scss';
 import Button from '@shared/ui/button';
-import type { Room, RoomList } from '@shared/api/bitrix/rooms';
-import { useEffect, useState } from 'react';
+import type { Rooms } from '@shared/api/bitrix/rooms';
+import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { ROOM_TABS } from '../model';
 import { useIsMobile } from '@shared/lib';
 
-export function RoomsSection({ rooms, isTouchDevice }: { rooms: RoomList; isTouchDevice?: boolean; }) {
-  const [activeTab, setActiveTab] = useState<string>('popular');
+export function RoomsSection({ items, tabs, isTouchDevice }: Rooms & { isTouchDevice?: boolean; }) {
+  const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
   const isMobile = useIsMobile(991);
 
-  const onTabChange = (tab: string) => {
+  const onTabChange = (tab: Tab) => {
     setActiveTab(tab);
   };
 
-  const TABS_DATA_RU = [...new Set(rooms.map((room) => room.alias_ru).flat())].reverse();
-  const TABS_DATA_EN = [...new Set(rooms.map((room) => room.alias).flat())].reverse();
-  const TABS_DATA = TABS_DATA_RU.map((alias, index) => ({ title: TABS_DATA_EN[index], description: alias }));
-
-
-  const filteredCards = rooms.filter((card) => card.alias.includes(activeTab));
+  const filteredCards = items.filter((card) => card.alias.includes(activeTab.title));
 
   return (
     <section>
       <div className={'container'}>
         <h2 className={'title'}>Номера</h2>
-        <Tabs tabs={TABS_DATA} activeTab={activeTab} onTabChange={onTabChange} />
+        <Tabs tabs={tabs} activeTab={activeTab} onTabChange={onTabChange} />
         {isMobile ? (
           <div className={styles['rooms-slider']}>
             <Swiper

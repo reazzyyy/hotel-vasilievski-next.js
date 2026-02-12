@@ -17,6 +17,7 @@
   }
 
   &__title {
+    line-height: 90%;
     text-align: center;
     color: #fff;
   }
@@ -43,16 +44,19 @@
 
   &__sale {
     font-size: 16px;
+    line-height: 130%;
     color: rgb(255 255 255 / 100%);
   }
 
   &__text {
+    line-height: 130%;
     opacity: 0.3;
   }
 
 
 
   &__description {
+    line-height: 130%;
     text-align: center;
     color: #fff;
   }
@@ -67,6 +71,7 @@
     &__description {
       max-width: 110px;
       font-size: 10px;
+      line-height: 90%;
     }
 
     &__title {
@@ -77,6 +82,7 @@
     &__sale,
     &__text {
       font-size: 10px;
+      line-height: 90%;
     }
 
     &__button {

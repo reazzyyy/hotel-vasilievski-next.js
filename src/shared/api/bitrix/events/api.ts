@@ -8,6 +8,7 @@ import {
   type EventPerPage,
   EventDetailPageResponseSchema,
 } from './schema';
+import { mapEventsImagePath, mapImagesInArray } from '@shared/lib/mappers';
 
 export async function getEvents(): Promise<EventList> {
   const data = await bitrixRequest<unknown>({
@@ -22,7 +23,7 @@ export async function getEvents(): Promise<EventList> {
     return [];
   }
 
-  return parsed.data.result;
+  return mapEventsImagePath(parsed.data.result);
 }
 
 export async function getEventsPerPage(page: number, limit: number): Promise<EventPerPage> {
@@ -70,5 +71,5 @@ export async function getEventBySlug(slug: string): Promise<EventDetailPage | nu
     return null;
   }
 
-  return parsed.data.result;
+  return { ...parsed.data.result, images: mapImagesInArray(parsed.data.result.images) };
 }

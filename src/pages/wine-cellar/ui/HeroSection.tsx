@@ -15,8 +15,8 @@ export function HeroSection() {
             <p>А для того, чтобы процесс дегустации проходил максимально комфортно создатели парк-отеля позаботились об особой атмосфере. Ощущение самых настоящих европейских каникул не будет покидать гостей «Васильевского» благодаря поистине европейскому уровню сервиса и инсталляциям, изображающим достопримечательности Праги.</p>
           </div>
           <div className={styles['wine-cellar__gallery']}>
-          <Slider images={WINE_CELLAR_IMAGES_DATA}/>
-          <Button variant='primary' href='#' className={styles['wine-cellar__button']}>Забронировать мероприятие</Button>
+            <Slider images={WINE_CELLAR_IMAGES_DATA} />
+            <Button variant='primary' link='#fos2' className={styles['wine-cellar__button']}>Забронировать мероприятие</Button>
           </div>
         </div>
       </div>

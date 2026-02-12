@@ -3,19 +3,20 @@
 import { useState, useRef, useEffect } from 'react';
 import styles from './Tabs.module.scss';
 import clsx from 'clsx';
-import type { TabList } from '../../model';
+import type { Tab, TabList } from '../../model';
 
 type TabsProps = TabList & {
-  activeTab: string;
-  onTabChange: (tab: string) => void;
+  activeTab?: Tab | null;
+  onTabChange: (tab: Tab) => void;
   variant?: 'white' | null;
 };
 
 export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
   const [isOpen, setIsOpen] = useState(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const activeTabData = tabs.find((tab) => tab.title === activeTab) || tabs[0];
+  const activeTabData = activeTab || tabs[0];
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -28,7 +29,7 @@ export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSelect = (tab: string) => {
+  const handleSelect = (tab: Tab) => {
     onTabChange(tab);
     setIsOpen(false);
   };
@@ -40,8 +41,8 @@ export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
         {tabs.map((tab) => (
           <li
             key={tab.title}
-            className={clsx(styles['tabs__tab'], activeTab === tab.title && styles['tabs__tab_active'])}
-            onClick={() => onTabChange(tab.title)}
+            className={clsx(styles['tabs__tab'], activeTabData.title === tab.title && styles['tabs__tab_active'])}
+            onClick={() => onTabChange(tab)}
           >
             {tab.description}
           </li>
@@ -75,9 +76,9 @@ export function Tabs({ tabs, activeTab, onTabChange, variant }: TabsProps) {
                 key={tab.title}
                 className={clsx(
                   styles['tabs-dropdown__item'],
-                  activeTab === tab.title && styles['tabs-dropdown__item_active'],
+                  activeTabData.title === tab.title && styles['tabs-dropdown__item_active'],
                 )}
-                onClick={() => handleSelect(tab.title)}
+                onClick={() => handleSelect(tab)}
               >
                 {tab.description}
               </li>

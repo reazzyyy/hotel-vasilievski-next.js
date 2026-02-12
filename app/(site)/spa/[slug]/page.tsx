@@ -1,4 +1,3 @@
-// import { SPA_DETAIL_DATA } from '@/pages/spa/model';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { Gallery } from '@widgets/GallerySection';
 import styles from './Page.module.scss';
@@ -6,7 +5,6 @@ import { getSpaBySlug } from '@/shared/api/bitrix/spa';
 
 export default async function SpaDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
   const { slug } = await params;
-  // const DATA = SPA_DETAIL_DATA.find(item => item.id === slug);
   const DATA = await getSpaBySlug(slug);
 
   const SPA_DETAIL_IMAGES = DATA?.images;
@@ -26,7 +24,7 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ slug
       <Breadcrumbs items={breadcrumbs} />
       <div className="container">
         <h1>{DATA?.title}</h1>
-        <div className={styles['spa-detail__description']} dangerouslySetInnerHTML={{__html:String(DATA?.description)}}></div>
+        <div className={styles['spa-detail__description']} dangerouslySetInnerHTML={{ __html: String(DATA?.description) }}></div>
         {DATA?.card?.[0] ? (
           <div className={styles['spa-detail__card']}>
             <div className={styles['spa-detail__wrapper']}>

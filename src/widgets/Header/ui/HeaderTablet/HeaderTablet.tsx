@@ -33,9 +33,10 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
           <nav className={stylesHeaderDesktop['header__nav']}>
             <Button
               variant="icon-secondary"
-              onClick={() => {setMenuOpen((prev) => !prev)
+              onClick={() => {
+                setMenuOpen((prev) => !prev);
                 if (menuOpen) setActiveDropdown(null);
-              } }
+              }}
             >
               <Image
                 src={menuOpen ? '/_static/close.svg' : '/_static/burger.svg'}
@@ -58,63 +59,63 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
             <div className={stylesHeaderDesktop.right}>
               <div className={stylesHeaderDesktop['header__right']}>
                 <Button link="/booking">Забронировать</Button>
-              <div className={stylesHeaderDesktop['header__right-item']}>
-                <Button variant="icon" link='#fos2'>
-                  <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
-                </Button>
-              </div>
+                <div className={stylesHeaderDesktop['header__right-item']}>
+                  <Button variant="icon" link='#fos2'>
+                    <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
+                  </Button>
+                </div>
               </div>
             </div>
           </nav>
         </div>
 
         {menuOpen && (
-  <div className={clsx(stylesHeaderDesktop['is-dropdown-open'], stylesHeaderDesktop['header__dropdown'])}>
-    <ul className={clsx(stylesHeaderDesktop['header__menu'], style['header-tablet__menu'])}>
-      {menu.map((item) => {
-        const hasChildren = item.children.length > 0;
-        const isOpen = activeDropdown === item.text;
-        return (
-          <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
-            {hasChildren ? (
-              <div
-                className={stylesHeaderDesktop['header__dropdown-trigger']}
-                onClick={() => setActiveDropdown((prev) => (prev === item.text ? null : item.text))}
-              >
-                {item.text}
-                <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
-                  <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
-                </div>
+          <div className={clsx(stylesHeaderDesktop['is-dropdown-open'], stylesHeaderDesktop['header__dropdown'])}>
+            <ul className={clsx(stylesHeaderDesktop['header__menu'], style['header-tablet__menu'])}>
+              {menu.map((item) => {
+                const hasChildren = item.children.length > 0;
+                const isOpen = activeDropdown === item.text;
+                return (
+                  <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
+                    {hasChildren ? (
+                      <div
+                        className={stylesHeaderDesktop['header__dropdown-trigger']}
+                        onClick={() => setActiveDropdown((prev) => (prev === item.text ? null : item.text))}
+                      >
+                        {item.text}
+                        <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
+                          <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
+                        </div>
+                      </div>
+                    ) : (
+                      <NavItem label={item.text} href={item.link} />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className={clsx(style['header-tablet__phone-wrapper'])}>
+              <a className={style['header-tablet__phone']} href="tel:+78469226737">
+                +7 (846) 922-67-37
+              </a>
+              <span>Бронирование круглосуточно</span>
+            </div>
+
+            <div
+              className={clsx(
+                stylesHeaderDesktop['header__dropdown-panel'],
+                activeDropdown && stylesHeaderDesktop['panel-open'],
+              )}
+            >
+              <div className={style['header-tablet__dropdow-content']}>
+                {activeItem?.children.map((child) => (
+                  <NavItem key={child.link} label={child.text} href={child.link} />
+                ))}
               </div>
-            ) : (
-              <NavItem label={item.text} href={item.link} />
-            )}
-          </li>
-        );
-      })}
-    </ul>
-
-    <div className={clsx( style['header-tablet__phone-wrapper'])}>
-      <a className={style['header-tablet__phone']} href="tel:+78469226737">
-        +7 (846) 922-67-37
-      </a>
-      <span>Бронирование круглосуточно</span>
-    </div>
-
-    <div
-      className={clsx(
-        stylesHeaderDesktop['header__dropdown-panel'],
-        activeDropdown && stylesHeaderDesktop['panel-open'],
-      )}
-    >
-      <div className={style['header-tablet__dropdow-content']}>
-        {activeItem?.children.map((child) => (
-          <NavItem key={child.link} label={child.text} href={child.link} />
-        ))}
-      </div>
-    </div>
-  </div>
-)}
+            </div>
+          </div>
+        )}
 
       </div>
     </header>

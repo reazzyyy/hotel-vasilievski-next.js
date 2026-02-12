@@ -90,7 +90,11 @@ h4,
 p {
   font-family: var(--font-manrope);
   font-weight: 600;
-  line-height: 100%;
+  line-height: 150%;
+
+  @include bp(md) {
+    line-height: 140%;
+  }
 }
 
 span {

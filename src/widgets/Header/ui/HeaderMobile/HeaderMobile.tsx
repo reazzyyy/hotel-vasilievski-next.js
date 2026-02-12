@@ -75,7 +75,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
             <Link href="/" className={menuOpen ? styles['header-mobile__logo_open'] : styles['header-mobile__logo']}>
               <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
             </Link>
-            <Button variant="icon" link='#fos2' className={styles['header-mobile__phone-button']}>
+            <Button onClick={() => setMenuOpen(false)} variant="icon" link='#fos2' className={styles['header-mobile__phone-button']}>
               <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
             </Button>
           </div>
@@ -104,7 +104,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                             className={clsx(isOpen && styles['aside-panel__arrow_rotated'])}
                           />
                         </div>
-                        <ul className={clsx( styles['aside-panel__dropdown'],isOpen && styles ['aside-panel__dropdown_open'])}>
+                        <ul className={clsx(styles['aside-panel__dropdown'], isOpen && styles['aside-panel__dropdown_open'])}>
                           {item.children.map((child) => (
                             <li key={child.link}>
                               <NavItem label={child.text} href={child.link} onClick={closeMenu} />

@@ -1,10 +1,13 @@
 
 import { Gallery } from '@/widgets/GallerySection';
-import { WINE_CELLAR_IMAGES_DATA_ALL } from './model';
 import { HeroSection } from './ui/HeroSection';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
+import { getWinePageGallery } from '@shared/api/bitrix/gallery';
 
-export function WineCellarPage() {
+
+export async function WineCellarPage() {
+  const GALLERY = await getWinePageGallery();
+
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
     href: '/complex',
@@ -19,7 +22,10 @@ export function WineCellarPage() {
       <section>
         <div className='container'>
           <h2 className={'title'}>Фотогалерея</h2>
-          <Gallery images={WINE_CELLAR_IMAGES_DATA_ALL} />
+          {GALLERY ?
+            <Gallery images={GALLERY.items} />
+            : <div>Ничего не найдено</div>
+          }
         </div>
       </section>
     </>

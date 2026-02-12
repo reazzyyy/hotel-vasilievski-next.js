@@ -23,31 +23,31 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
       <Breadcrumbs items={breadcrumbs} />
       <section className={styles.promotion}>
         <div className={clsx('container', styles.promotion__container)}>
-          <h1><div dangerouslySetInnerHTML={{__html:String(promotion?.title)}}></div></h1>
+          <h1><div dangerouslySetInnerHTML={{ __html: String(promotion?.title) }}></div></h1>
           <div className={styles.promotion__wrapper}>
 
-          
-              {promotion?.description?.[0].trim() && (
-                <div className={styles.promotion__content}>
-                  {promotion.description?.[0] && (
-                    <div dangerouslySetInnerHTML={{__html:String(promotion?.description)}}>
+
+            {promotion?.description?.[0].trim() && (
+              <div className={styles.promotion__content}>
+                {promotion.description?.[0] && (
+                  <div dangerouslySetInnerHTML={{ __html: String(promotion?.description) }}>
                   </div>
-                  )}
-                  <Button link="/booking" variant="primary">Забронировать проживание</Button>
-                </div>
+                )}
+                <Button link="/booking" variant="primary">Забронировать проживание</Button>
+              </div>
+            )}
+
+            <div className={styles.promotion__image}>
+              {promotion?.image && (
+                <Image
+                  src={process.env.NEXT_PUBLIC_SITE_BASE_URL + promotion?.image}
+                  alt={promotion?.title}
+                  width={850}
+                  height={400}
+                />
               )}
-                
-                  <div className={styles.promotion__image}>
-                    {promotion?.image && (
-                      <Image
-                        src={'https://main.hotel-vasilevsky.ru/' + promotion?.image}
-                        alt={promotion?.title}
-                        width={850}
-                        height={400}
-                      />
-                    )}
-                  </div>
-        
+            </div>
+
           </div>
         </div>
       </section>

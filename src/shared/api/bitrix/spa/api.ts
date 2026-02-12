@@ -1,5 +1,5 @@
 import { bitrixRequest } from '@/shared/api';
-import { spaResponseSchema, spaDetailPageSchema, SpaResponse, SpaDetailPage, spaDetailPageResponseSchema, } from './schema';
+import { spaResponseSchema, SpaDetailPage, spaDetailPageResponseSchema, } from './schema';
 import { ServiceCard } from '@/shared/ui/serviceCard/model';
 
 export async function getSpa(): Promise<ServiceCard[]> {

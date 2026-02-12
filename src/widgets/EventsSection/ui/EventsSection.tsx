@@ -1,17 +1,17 @@
-import { EventsSlider } from '@entities/events/ui/EventsSlider';
-import { EVENTS_DATA_SM } from '@entities/events/model';
 import styles from './EventsSection.module.scss';
-import { Button } from '@shared/ui';
 import Link from 'next/link';
+import { Button, InfoCardsSlider } from '@shared/ui';
+import { getEvents } from '@shared/api/bitrix/events';
 
-export function EventsSection() {
+export async function EventsSection() {
+  const EVENTS_DATA = await getEvents();
   return (
     <section className={styles.promotion}>
       <div className="container">
         <div className={styles.header}>
           <h2 className={styles.title}>События</h2>
         </div>
-        <EventsSlider cards={EVENTS_DATA_SM} />
+        <InfoCardsSlider cards={EVENTS_DATA} href='/events' />
         <Link href="/events">
           <Button className={`${styles.button} ${styles['events-sale-btn']}`} variant="primary">
             Смотреть все события

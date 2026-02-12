@@ -54,7 +54,7 @@ export function RoomSlider({
               {limitedImages.map((image, index) => (
                 <SwiperSlide key={index}>
                   <Image
-                    src={'https://main.hotel-vasilevsky.ru' + image}
+                    src={process.env.NEXT_PUBLIC_SITE_BASE_URL + image}
                     alt={image}
                     width={415}
                     height={280}
@@ -67,7 +67,7 @@ export function RoomSlider({
             </Swiper>
           </div>
         )}
-        {isTouchDevice && <Image src={'https://main.hotel-vasilevsky.ru/' + images[0]} alt={images[0]} fill priority={true} />}
+        {isTouchDevice && <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + images[0]} alt={images[0]} fill priority={true} />}
       </div>
     </Link>
   );

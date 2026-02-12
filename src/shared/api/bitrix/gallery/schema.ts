@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const GalleryItemSchema = z.object({
-  id: z.string(),
+  id: z.number(),
   image: z.string(),
   alt: z.string().optional(),
   category: z.string().nullable().optional(),

@@ -1,9 +1,9 @@
-import type { GalleryItem } from '@shared/api/bitrix/gallery/';
 import { ReactNode } from 'react';
+import type { Gallery } from '@shared/api/bitrix/gallery';
 
 
-export type GallerySectionProps = {
-  images: GalleryItem[];
+
+export type GallerySectionProps = Gallery & {
   children?: ReactNode;
   className?: string;
 };

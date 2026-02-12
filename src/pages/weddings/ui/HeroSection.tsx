@@ -2,8 +2,6 @@ import styles from './HeroSection.module.scss';
 import { WEDDINGS_IMAGES_DATA } from '../model';
 import { Slider } from '@shared/ui/slider';
 import { Button } from '@shared/ui';
-import { Gallery } from '@widgets/GallerySection';
-import { WEDDINGS_IMAGES_DATA_ALL } from '../model';
 
 export function HeroSection() {
 
@@ -55,19 +53,14 @@ export function HeroSection() {
 
             <div className={styles.content__right}>
               <Slider images={WEDDINGS_IMAGES_DATA} />
-              <Button variant='primary' href='#' className={styles.button} >Забронировать мероприятие</Button>
+              <Button variant='primary' link='#fos2' className={styles.button} >Забронировать мероприятие</Button>
             </div>
 
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="container">
-          <h2 className={'title'}>Фотогалерея</h2>
-          <Gallery images={WEDDINGS_IMAGES_DATA_ALL} />
-        </div>
-      </section>
+
 
     </>
   );

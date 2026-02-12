@@ -1,7 +1,6 @@
-import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
-import Image from 'next/image';
-import { getEventBySlug, getEvents } from '@shared/api/bitrix/events/api';
 import styles from './page.module.scss';
+import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
+import { getEventBySlug, getEvents } from '@shared/api/bitrix/events/api';
 import { Gallery } from '@widgets/GallerySection';
 import { InfoCardsSlider } from '@shared/ui/cardsSlider/infoCardsSlider';
 
@@ -10,7 +9,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const EVENT = await getEventBySlug(slug);
   const SIMILAR_EVENTS = await getEvents();
 
-  const EVENT_IMAGES = EVENT?.images.map((image) => ({ id: image, image: 'https://main.hotel-vasilevsky.ru' + image, alt: EVENT?.title ?? '' })) ?? [];
+  const EVENT_IMAGES = EVENT?.images.map((image, index) => ({ id: index, image, alt: EVENT?.title ?? '' })) ?? [];
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
