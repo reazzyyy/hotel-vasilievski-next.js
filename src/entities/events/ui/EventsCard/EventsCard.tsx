@@ -1,8 +1,10 @@
-import { EventsCardProps } from '@entities/events/model/types';
+// import { EventsCardProps } from '@entities/events/model/types';
 import styles from './EventsCard.module.scss';
 import Image from 'next/image';
+import type { InfoCardProps } from '@shared/ui/InfoCard';
 
-export function EventsCard(props: EventsCardProps) {
+
+export function EventsCard(props: InfoCardProps) {
   return (
     <div className={styles.event}>
       <Image key={props.id} src={props.images} alt="" width={415} height={300}></Image>

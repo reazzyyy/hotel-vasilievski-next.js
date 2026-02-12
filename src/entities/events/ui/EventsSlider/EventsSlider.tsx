@@ -4,13 +4,13 @@ import styles from './EventsSlider.module.scss';
 import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-import { EventsCard } from '../EventsCard';
-import type { EventsSliderProps } from '../../model';
+import type { EventList } from '@shared/api/bitrix/events';
+import { InfoCard } from '@shared/ui/InfoCard';
 
 
-export const EventsSlider = ({ cards }: EventsSliderProps) => {
+export const EventsSlider = ({ cards, path }: { cards: EventList, path: string; }) => {
+
   const swiperRef = useRef<SwiperType | null>(null);
-
   const slidePrev = () => {
     swiperRef.current?.slidePrev();
   };
@@ -48,7 +48,7 @@ export const EventsSlider = ({ cards }: EventsSliderProps) => {
       >
         {cards.map((card) => (
           <SwiperSlide key={card.id}>
-            <EventsCard {...card} />
+            <InfoCard path={path} {...card} />
           </SwiperSlide>
         ))}
       </Swiper>
