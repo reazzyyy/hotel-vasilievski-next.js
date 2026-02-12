@@ -175,6 +175,7 @@ import styles from './Map.module.scss';
 import { Button } from '@/shared/ui';
 import Image from 'next/image';
 import { Suspense } from 'react';
+import { useIsMobile } from '@shared/lib';
 
 
 type ReactifiedApi = ReactifiedModule<typeof ymaps3>;
@@ -182,14 +183,13 @@ type ReactifiedApi = ReactifiedModule<typeof ymaps3>;
 export function Map({ children }: { children?: React.ReactNode; }) {
   const [reactifiedApi, setReactifiedApi] = React.useState<ReactifiedApi>();
   const [zoom, setZoom] = React.useState(15);
+  const [mapCenter, setMapCenter] = React.useState<[number, number]>([49.299536, 53.14014]);
 
-  const LOCATION: YMapLocationRequest = React.useMemo(
-    () => ({
-      center: [49.299536, 53.14014], // starting position [lng, lat]
-      zoom
-    }),
-    [zoom]
-  );
+  const LOCATION: YMapLocationRequest = {
+    center: mapCenter, // starting position [lng, lat]
+    zoom
+  };
+  const isMobile = useIsMobile(1200);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -198,6 +198,11 @@ export function Map({ children }: { children?: React.ReactNode; }) {
       if (!isMounted) return;
       setReactifiedApi(reactify.bindTo(React, ReactDOM).module(ymaps3));
     });
+
+    if (window.innerWidth <= 1200) {
+      setMapCenter([49.300814, 53.133744]);
+    }
+
 
     return () => {
       isMounted = false;
@@ -230,14 +235,14 @@ export function Map({ children }: { children?: React.ReactNode; }) {
   return (
     <div className={styles.map}>
 
-      <Suspense fallback='...loadinfg'>
+      <Suspense fallback='...loading'>
         <YMap location={LOCATION} behaviors={['drag', 'pinchZoom']}>
           <YMapDefaultSchemeLayer />
           <YMapDefaultFeaturesLayer />
           <YMapMarker coordinates={MARKER_COORDINATES} >
             <Image className={styles.marker} src="/_static/map-bullet.svg" alt="Marker" width={85} height={128} />
           </YMapMarker>
-          <YMapControls position='right'>
+          <YMapControls position={isMobile ? 'right top' : 'right'}>
             <YMapControl>
               <Button onClick={handleZoomIn}>+</Button>
             </YMapControl>
