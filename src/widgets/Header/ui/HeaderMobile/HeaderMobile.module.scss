@@ -1,6 +1,6 @@
 .header-mobile {
   position: fixed;
-  z-index: 30;
+  z-index: 10000;
   top: 20px;
   right: 0;
   left: 0;
@@ -26,7 +26,6 @@
     }
   }
 
-   
 
   }
 
@@ -78,12 +77,13 @@
 
 .aside-panel {
   position: fixed;
-  z-index: 25;
+  z-index: 9999;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
   padding-top: 0;
+  overflow: scroll;
   background:  #333536;
   transform: translateX(-100%);
   transition: transform 0.25s ease;
