@@ -1,9 +1,11 @@
 import styles from './page.module.scss';
 import { GallerySection } from '@widgets/GallerySection';
-import { GALLERY_ITEMS_ALL } from './model';
+import { getGallery } from '@shared/api/bitrix/gallery';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 
-export function GalleryPage() {
+export async function GalleryPage() {
+  const GALLERY = await getGallery();
+
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
     href: '/about',
@@ -15,7 +17,8 @@ export function GalleryPage() {
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <GallerySection images={GALLERY_ITEMS_ALL} className={styles.gallery} />
+      {GALLERY &&
+        <GallerySection items={GALLERY.items} tabs={GALLERY.tabs} className={styles.gallery} />}
     </>
   );
 }
