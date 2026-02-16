@@ -15,6 +15,8 @@ export default async function AboutPage() {
     label: 'О нас',
     href: '/about',
   }];
+
+
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />

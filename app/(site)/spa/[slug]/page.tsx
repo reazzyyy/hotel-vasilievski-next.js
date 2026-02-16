@@ -1,13 +1,22 @@
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { Gallery } from '@widgets/GallerySection';
+import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import styles from './Page.module.scss';
 import { getSpaBySlug } from '@/shared/api/bitrix/spa';
+import type { Metadata } from 'next';
 
-export default async function SpaDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return getSeoMetadata(`/spa/${slug}`);
+}
+
+export default async function SpaDetailPage({ params }: Props) {
   const { slug } = await params;
   const DATA = await getSpaBySlug(slug);
 
-  const SPA_DETAIL_IMAGES = DATA?.images;
+  const GALLERY = DATA?.images;
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Спа-центр',
@@ -49,9 +58,16 @@ export default async function SpaDetailPage({ params }: { params: Promise<{ slug
         ) : null}
       </div>
 
-      {SPA_DETAIL_IMAGES && (
-        <Gallery images={SPA_DETAIL_IMAGES} />
-      )}
+      <section>
+        <div className='container'>
+          <h2 className={'title'}>Фотогалерея</h2>
+          {GALLERY ?
+            <Gallery images={GALLERY} />
+            : <div>Ничего не найдено</div>
+          }
+        </div>
+      </section>
+
 
     </section>
   );

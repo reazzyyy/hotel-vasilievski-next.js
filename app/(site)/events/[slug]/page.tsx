@@ -1,10 +1,19 @@
 import styles from './page.module.scss';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { getEventBySlug, getEvents } from '@shared/api/bitrix/events/api';
+import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import { Gallery } from '@widgets/GallerySection';
 import { InfoCardsSlider } from '@shared/ui/cardsSlider/infoCardsSlider';
+import type { Metadata } from 'next';
 
-export default async function EventPage({ params }: { params: Promise<{ slug: string; }>; }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return getSeoMetadata(`/events/${slug}`);
+}
+
+export default async function EventPage({ params }: Props) {
   const { slug } = await params;
   const EVENT = await getEventBySlug(slug);
   const SIMILAR_EVENTS = await getEvents();
