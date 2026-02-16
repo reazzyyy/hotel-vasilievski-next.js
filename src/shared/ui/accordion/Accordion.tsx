@@ -15,11 +15,11 @@ export function Accordion(props: AccordionItemProps) {
             <div className={`${styles['accordion__content']}`}>{props.children}</div>
           </div>
 
-          {variant === 'price-list' && (
+          {variant === 'price-list' && props.pdf && (
             <Button
               variant="primary"
               className={styles.button}
-              link={props.pdf ?? ''}
+              link={process.env.NEXT_PUBLIC_SITE_BASE_URL + props.pdf}
               target="_blank"
               rel="noopener noreferrer"
             >
