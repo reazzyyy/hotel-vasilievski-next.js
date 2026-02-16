@@ -17,8 +17,8 @@ export function HeroSection() {
             <p>Самое современное звуковое и светомузыкальное оборудование, которым оснащен банкетный комплекс, позволяет проводить здесь любые зажигательные торжества: от банкетов и свадеб до корпоративных мероприятий.</p>
           </div>
           <div className={styles.gallery}>
-          <Slider images={RESTAURANT_IMAGES_DATA}/>
-          <Button variant='primary' href='#' className={styles.gallery__button}>Забронировать ресторан</Button>
+            <Slider images={RESTAURANT_IMAGES_DATA} />
+            <Button variant='primary' link='#fos2' className={styles.gallery__button}>Забронировать ресторан</Button>
           </div>
         </div>
       </div>
