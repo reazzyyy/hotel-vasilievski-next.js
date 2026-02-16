@@ -1,6 +1,7 @@
 import { bitrixRequest } from '@/shared/api';
 import { spaResponseSchema, SpaDetailPage, spaDetailPageResponseSchema, } from './schema';
 import { ServiceCard } from '@/shared/ui/serviceCard/model';
+import { mapImagePath } from '@shared/lib/mappers/imagePathMapper';
 
 export async function getSpa(): Promise<ServiceCard[]> {
   const data = await bitrixRequest<unknown>({
@@ -28,5 +29,6 @@ export async function getSpaBySlug(slug: string): Promise<SpaDetailPage | null> 
     console.error('[getSpaBySlug] Failed to parse response:', parsed.error);
     return null;
   }
-  return parsed.data.result;
+
+  return { ...parsed.data.result, images: parsed.data.result.images?.map(image => ({ ...image, image: mapImagePath(image.image) })) || [] };
 }
