@@ -92,7 +92,7 @@ export default async function ContactsPage() {
               <div className={styles['contacts__block-item']}>
                 <p className={styles['contacts__block-title']}><Image src={'/_static/scroll.svg'} alt='location' width={24} height={24} /> Cертификаты</p>
               </div>
-              <a href="tel:+7 (846) 231-46-75" className={styles['contacts__block-text']}>
+              <a href='/_static/sertificate.pdf' target="_blank" rel="noopener noreferrer" className={styles['contacts__block-text']}>
                 Показать
                 <Image src={'/_static/arrow-right-blue.svg'} alt='Иконка стрелки' width={24} height={24} />
               </a>

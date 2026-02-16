@@ -1,15 +1,21 @@
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import { Table } from '@shared/ui';
 import { Gallery } from '@widgets/GallerySection/ui/Gallery';
+import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import styles from './page.module.scss';
 import { getLeisureItemsBySlug } from '@shared/api/bitrix/leisure';
 import { TableSchema } from '@shared/ui/table';
 import { parseTableFromHtml } from '@shared/ui/table';
+import type { Metadata } from 'next';
 
+type Props = { params: Promise<{ slug: string }> };
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return getSeoMetadata(`/leisure/${slug}`);
+}
 
-
-export default async function LeisureDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
+export default async function LeisureDetailPage({ params }: Props) {
   const { slug } = await params;
 
   const LEISURE_DETAIL_DATA = await getLeisureItemsBySlug(slug);

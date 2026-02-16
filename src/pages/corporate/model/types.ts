@@ -31,7 +31,7 @@ export type CorporateAboutList = {
   id: string;
   icon: string;
   text: string;
-}
+};
 
 export type CorporateCardsProps = {
   cards: CorporateCard[];
@@ -65,7 +65,7 @@ export const CORPORATE_CARDS_DATA: CorporateCard[] = [
     title: 'Доп. услуги',
     subtitle: 'Безлимитная аквазона с термальными комплексами, а также разнообразные спортивные площадки и развлечения',
     icon: '/_static/circle-plus.svg',
-    href: '/spa'
+    href: '/leisure'
   },
   {
     id: '4',
@@ -95,7 +95,7 @@ export const CORPORATE_OFFER_DATA: CorporateOffer[] = [
   {
     id: '4',
     title: 'Аренда конференц-зала в подарок',
-    image: '/_static/corporate/corporate-4.png',
+    image: '/_static/corporate/corporate-4.webp',
   },
 ];
 

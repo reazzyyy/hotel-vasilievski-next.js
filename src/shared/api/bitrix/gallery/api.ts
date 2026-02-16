@@ -60,7 +60,7 @@ export async function getRestaurantPageGallery(): Promise<Gallery | null> {
 
 export async function getCorporatePageGallery(): Promise<Gallery | null> {
   const data = await bitrixRequest<unknown>({
-    path: 't7cb2t5zkmm04yzc/mymenu.gallery.list?id=24&prop=PHOTOS&element_id=74',
+    path: 't7cb2t5zkmm04yzc/mymenu.gallery.list?id=26&prop=PHOTOS&element_id=134',
   });
 
   const parsed = GalleryResponseSchema.safeParse(data);

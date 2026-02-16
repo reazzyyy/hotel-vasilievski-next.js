@@ -1,12 +1,22 @@
 import Image from 'next/image';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
-import { getNewsItemById, getNewsItemBySlug } from '@shared/api/bitrix/news';
+import { getNewsItemBySlug } from '@shared/api/bitrix/news';
+import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import styles from './page.module.scss';
-import { NewsSlider } from '@/entities/news/ui/NewsSlider/NewsSlider';
 import { getNews } from '@/shared/api/bitrix/news';
 import { InfoCardsSlider } from '@shared/ui';
+import type { Metadata } from 'next';
 
-export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string; }>; }) {
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return getSeoMetadata(`/news/${slug}`);
+}
+
+export default async function NewsDetailPage({ params }: Props) {
   const { slug } = await params;
   const news = await getNewsItemBySlug(slug);
 

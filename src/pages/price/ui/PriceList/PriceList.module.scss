@@ -6,4 +6,14 @@
       text-align: start;
     }
   }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include bp(md) {
+      gap: 8px;
+    }
+  }
 }

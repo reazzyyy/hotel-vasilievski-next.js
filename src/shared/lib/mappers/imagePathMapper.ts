@@ -14,3 +14,7 @@ export const mapEventsImagePath = (items: InfoCardProps[]) => {
 export const mapImagesInArray = (array: string[]) => {
   return array.map(item => (url + item));
 };
+
+export const mapImagePath = (image: string) => {
+  return url + image;
+};

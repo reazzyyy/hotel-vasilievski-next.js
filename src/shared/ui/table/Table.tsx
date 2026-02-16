@@ -41,25 +41,25 @@ export async function Table(props: TableProps) {
       </div>
 
       <div className={styles['table_mobile']}>
-      {header && <h3>{header}</h3>}
-    
-      {data.map(card => (
-        <div key={card.id} className={styles['table__card']}>
-          <h4>{card.title}</h4>
-    
-          {card.options.map(option => (
-            <div key={option.id} className={styles['table__row']}>
-              <p className={styles['table__price']}>
-                {option.price} ₽
-              </p>
-              <p className={styles['table__label']}>
-                {option.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
+        {header && <h3>{header}</h3>}
+
+        {data.map((card, index) => (
+          <div key={card.id + index} className={styles['table__card']}>
+            <h4>{card.title}</h4>
+
+            {card.options.map(option => (
+              <div key={option.id} className={styles['table__row']}>
+                <p className={styles['table__price']}>
+                  {option.price} ₽
+                </p>
+                <p className={styles['table__label']}>
+                  {option.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
 
     </>
   );
