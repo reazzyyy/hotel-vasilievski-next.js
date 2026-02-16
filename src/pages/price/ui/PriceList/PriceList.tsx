@@ -1,24 +1,27 @@
 import styles from './PriceList.module.scss';
-import { Accordion } from '@shared/ui';
+import { Accordion, TableSchema } from '@shared/ui';
 import { PRICE_FAQ_DATA } from '../../model/types';
 import { Table } from '@shared/ui';
-import { PRICE_TABLE_DATA } from '@shared/ui/table';
+import { parseTableFromHtml } from '@shared/ui/table/helper';
+import { type PriceList } from '@shared/api/bitrix/price';
 
-export function PriceList() {
-  const data = PRICE_FAQ_DATA;
+export function PriceList({ items }: { items: PriceList; }) {
+  console.log(items);
+  const DATA = items.map(item => ({ ...item, table: parseTableFromHtml(item.table) }));
   return (
     <section className={styles.price}>
       <div className="container">
         <h1 className={`title ${styles['price__title']}`}>Прайс-лист</h1>
         <div className={styles['price__wrapper']}>
-        {data.map((item, index) => (
-            <Accordion key={index} {...item} variant='price-list'>
-              <Table {...PRICE_TABLE_DATA} />
+          {DATA.map((item, index) => (
+
+            < Accordion key={index} {...item} variant='price-list' >
+              {item.table && <Table {...item.table} />}
             </Accordion>
           ))}
         </div>
-        
+
       </div>
-    </section>
+    </section >
   );
 }
