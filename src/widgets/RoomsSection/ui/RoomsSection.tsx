@@ -10,20 +10,21 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { useIsMobile } from '@shared/lib';
 
 export function RoomsSection({ items, tabs, isTouchDevice }: Rooms & { isTouchDevice?: boolean; }) {
-  const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
+  const [activeTab, setActiveTab] = useState<Tab | null>(tabs[0] ? tabs[0] : null);
   const isMobile = useIsMobile(991);
 
   const onTabChange = (tab: Tab) => {
     setActiveTab(tab);
   };
 
-  const filteredCards = items.filter((card) => card.alias.includes(activeTab.title));
+  const filteredCards = items.filter((card) => card.alias.includes(activeTab?.title || ''));
 
   return (
     <section>
       <div className={'container'}>
         <h2 className={'title'}>Номера</h2>
-        <Tabs tabs={tabs} activeTab={activeTab} onTabChange={onTabChange} />
+        {activeTab && <Tabs tabs={tabs} activeTab={activeTab} onTabChange={onTabChange} />}
+        {!filteredCards.length && <p style={{ textAlign: 'center', marginTop: '20px' }}>Возникла ошибка при загрузке номеров</p>}
         {isMobile ? (
           <div className={styles['rooms-slider']}>
             <Swiper
@@ -60,9 +61,9 @@ export function RoomsSection({ items, tabs, isTouchDevice }: Rooms & { isTouchDe
           </div>
         )}
 
-        <Button variant="primary" link="/booking" className={styles['rooms-button']}>
+        {filteredCards.length > 0 && <Button variant="primary" link="/booking" className={styles['rooms-button']}>
           Смотреть все номера
-        </Button>
+        </Button>}
       </div>
     </section>
   );

@@ -47,6 +47,29 @@ export default async function LeisureDetailPage({ params }: Props) {
 
           <div className={styles['leisure-detail__description']} dangerouslySetInnerHTML={{ __html: String(LEISURE_DETAIL_DATA?.description) }}></div>
 
+          {LEISURE_DETAIL_DATA?.card?.[0] ? (
+          <div className={styles['leisure-detail__card']}>
+            <div className={styles['leisure-detail__wrapper']}>
+              {LEISURE_DETAIL_DATA.card.map((item, index) =>
+                item.time && item.subtitle ? (
+                  <div key={index} className={styles['leisure-detail__item']}>
+                    <div>
+                      <p className={styles['leisure-detail__time']}>{item.time}</p>
+                      <p className={styles['leisure-detail__text']}>{item.subtitle}</p>
+                    </div>
+                  </div>
+                ) : null
+              )}
+            </div>
+
+            {LEISURE_DETAIL_DATA.subtext && (
+              <p className={styles['leisure-detail__subtext']}>
+                {LEISURE_DETAIL_DATA.subtext}
+              </p>
+            )}
+          </div>
+        ) : null}
+
           {TABLE_DATA && <Table {...TABLE_DATA} />}
 
         </div>

@@ -38,14 +38,17 @@ export function ByTimeCard(props: ByTimeProps) {
       </div>
       <div className={styles['by-time-card-right']}>
         {props.images.map((item, idx) => (
-          <Image
-            key={`${idx}`}
-            src={item}
-            alt="Изображения досугов"
-            width={414}
-            height={496}
-            className={styles.image}
-          />
+          <div key={`${idx}`} className={styles['by-time-card-right__image']}>
+            <Image
+              key={`${idx}`}
+              src={item}
+              alt="Изображения досугов"
+              // width={414}
+              // height={496}
+              fill={true}
+              quality={100}
+            />
+          </div>
         ))}
       </div>
     </div>

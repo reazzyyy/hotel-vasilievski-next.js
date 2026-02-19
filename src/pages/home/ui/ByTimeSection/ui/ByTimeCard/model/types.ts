@@ -44,7 +44,7 @@ export const BY_TIME_SM: ByTimeProps[] = [
     ],
     description:
       'Всесезонный бассейн 200 м2 с термальной зоной (русско-финская, инфракрасная сауны и хамам) для всех проживающих гостей предоставляется безлимитное посещение. А также широкий выбор расслабляющих и косметических процедур для полноценного отдыха и расслабления.',
-    images: ['/_static/by-time/spa-first.webp', '/_static/by-time/spa-second.webp', '/_static/by-time/spa-thirty.webp'],
+    images: ['/_static/by-time/spa-1.webp', '/_static/by-time/spa-2.webp', '/_static/by-time/spa-3.webp'],
     buttonsText: 'Забронировать спа',
     links: [{ text: 'Забронировать спа', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о спа', link: '/spa', variant: 'secondary' }],
   },
