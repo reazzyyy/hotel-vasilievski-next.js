@@ -45,7 +45,7 @@
 
   &__card {
     display: flex;
-    max-width: 700px;
+    max-width: 735px;
     margin: 0 auto;
     border: 1px solid rgb(229 231 232 / 100%);
     border-radius: 12px;
@@ -58,40 +58,57 @@
   }
 
   &__wrapper {
+    position: relative;
     display: flex;
+    width: 100%;
     padding: 20px 24px;
     border-radius: 12px;
+    flex-wrap: wrap;
     background-color: rgb(229 231 232 / 100%);
 
     @include bp(lg) {
       flex-direction: column;
     }
+
+    
   }
 
   &__item {
     display: flex;
+    box-sizing: border-box;
+    flex: 0 0 50%;
 
-    &:nth-child(1) {
-      &::after {
-        display: block;
-        width: 1px;
-        height: 100%;
-        margin: 0 56px;
-        background-color: rgb(207 210 210);
-        content: "";
+    // левая колонка — нечётные элементы
+    &:nth-child(odd) {
+      padding-right: 64px;
+      border-right: 1px solid rgb(207 210 210);
+    }
 
-        @include bp(lg) {
-          display: block;
-          width: 100%;
-          height: 1px;
-          margin: 12px 0;
-          content: "";
-        }
-      }
+    // правая колонка — чётные элементы
+    &:nth-child(even) {
+      padding-left: 64px;
+    }
+
+    // если элементов нечётное количество,
+    // последняя карточка на новой строке на всю ширину
+    &:last-child:nth-child(odd) {
+      margin-top: 16px;
+      padding: 0;
+      border-right: none;
+      flex-basis: 100%;
+      justify-content: center;
+      text-align: center;
     }
 
     @include bp(lg) {
+      padding: 0;
+      border-right: none;
+      flex-basis: 100%;
       flex-direction: column;
+    }
+
+    &:only-child {
+        min-width: 100%;
     }
 
   }
@@ -126,7 +143,6 @@
     font-weight: 600;
     line-height: 150%;
     color: var(--color-text-neutral-600);
-    text-wrap: nowrap;
 
     @include bp(md) {
       text-wrap: wrap;

@@ -18,6 +18,11 @@ export const LeisureCardListSchema = z.array(LeisureCardSchema);
 export const LeisureDetailPageSchema = z.object({
   title: z.string(),
   subtitle: z.string().nullish(),
+  card: z.array(z.object({
+    time: z.string().optional(),
+    subtitle: z.string().optional(),
+  })).optional(),
+  subtext: z.string().optional(),
   table: TableSchema.nullish(),
   description: z.string().nullish(),
   images: z.array(z.string()),
