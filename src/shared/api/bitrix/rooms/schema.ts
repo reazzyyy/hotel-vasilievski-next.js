@@ -5,7 +5,7 @@ export const RoomSchema = z.object({
   booking_id: z.number(),
   name: z.string(),
   description: z.string(),
-  price: z.number(),
+  price: z.string(),
   characteristics: z.array(z.object({
     icon: z.string(),
     title: z.string(),
