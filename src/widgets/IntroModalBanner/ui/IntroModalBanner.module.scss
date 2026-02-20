@@ -3,26 +3,30 @@
 .intro-modal-banner {
   position: fixed;
   z-index: 9999999;
-  top: 10%;
+  top: 50%;
   inset-inline: 5%;
   max-width: 1720px;
   margin-inline: auto;
+  transform: translateY(-50%);
 
   @include bp(xxlCustom) {
-    top: 1%;
     inset-inline: 1%;
     max-width: 85%;
-    max-height: 90%;
+    height: 100%;
+    max-height: 90vh;
+  }
 
+  @include bp(lg) {
+    max-height: 100dvh;
+
+  }
+
+  &__container {
     @include bp(lg) {
-      top: 12%;
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @include bp(smMobile) {
-      top: 15%;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
     }
   }
 }
@@ -37,25 +41,27 @@
   background: linear-gradient(0deg, rgb(0 0 0 / 40%) 0%, rgb(0 0 0 / 40%) 100%);
 }
 
-.modal__close {
-  position: absolute;
-  z-index: 99;
-  top: 20px;
-  right: 20px;
-  background-color: var(--color-text-white);
+.modal {
+  &__close {
+    position: absolute;
+    z-index: 99;
+    top: 20px;
+    right: 20px;
+    background-color: var(--color-text-white);
 
-  @include bp(lg) {
-    position: relative;
-    top: unset;
-    right: unset;
-    display: flex;
-    width:85%;
-    min-width: 275px;
-    margin: 0 auto;
-  }
+    @include bp(lg) {
+      position: relative;
+      top: unset;
+      right: unset;
+      display: flex;
+      width: 85%;
+      min-width: 275px;
+      margin: 12px auto 0;
+    }
 
     @include bp(md) {
-      width:70%;
+      width: 70%;
       min-width: unset;
     }
+  }
 }

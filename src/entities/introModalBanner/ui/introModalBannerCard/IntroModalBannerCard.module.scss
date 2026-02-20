@@ -3,15 +3,20 @@
 .backup-card {
   position: relative;
   display: flex;
-  min-height: 100%;
+
+  // min-height: 100%;
   padding: 12px;
   border-radius: 12px;
   gap: 44px;
   background-color: var(--color-text-white);
 
   @include bp(xxlCustom) {
+    height: 100%;
+    max-height: 90vh;
     flex-direction: column;
+    justify-content: flex-start;
     gap: 8px;
+    overflow: auto;
   }
 
   @include bp(md) {
@@ -19,37 +24,22 @@
     justify-content: space-between;
   }
 
-  // &__image {
-  //   border-radius: 4px;
-  //   object-fit: cover;
 
-  //   @include bp(xxlCustom) {
-  //     width: auto;
-  //     // max-height: 300px;
-  //     width: 100%;
-  //     aspect-ratio: 16 / 9;
-  //     object-fit: cover;
-  //   }
-
-  //   @include bp(md) {
-  //     // max-height: 200px;
-  //   }
-  // }
-
-  &__image_wrapper { 
+  &__image_wrapper {
     position: relative;
     width: 100%;
     max-width: 804px;
     aspect-ratio: 16 / 9;
     border-radius: 4px;
-    overflow: hidden;
-    
+
+    // overflow: hidden;
+
     & img {
       object-fit: cover;
     }
 
     @include bp(xxxlCustom) {
-      max-width: unset;
+      max-width: 100%;
     }
 
     @include bp(md) {
@@ -65,12 +55,12 @@
   &__info {
     display: flex;
     max-width: 828px;
-    min-height: 100%;
     flex-direction: column;
     justify-content: space-between;
 
     @include bp(xxlCustom) {
       max-width: unset;
+      justify-content: flex-start;
     }
 
     @include bp(lg) {
@@ -87,7 +77,8 @@
   max-width: 787px;
   margin-top: 24px;
   margin-bottom: 12px;
-  font-family: var(--font-alice); line-height: 90%;
+  font-family: var(--font-alice);
+  line-height: 90%;
 
   @include fluid-size(font-size, 22px, 64px);
 
@@ -113,19 +104,20 @@
       height: 18px;
     }
 
-  & p {
-    @include fluid-size(font-size, 14px, 16px);
+    & p {
+      @include fluid-size(font-size, 14px, 16px);
+    }
   }
-}
 
 }
 
 .subtitle {
   margin-bottom: 20px;
-  font-size: 32px; line-height: 90%;
+  font-size: 32px;
+  line-height: 90%;
 
   @include fluid-size(font-size, 14px, 32px);
-  
+
 
   @include bp(lg) {
     margin-bottom: 16px;
@@ -152,9 +144,6 @@
     margin-bottom: 12px;
   }
 
-  @include bp(lg) {
-    display: none;
-  }
 
   &__item {
     display: flex;
