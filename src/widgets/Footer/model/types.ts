@@ -10,39 +10,39 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 1,
       text: 'Об отеле',
-      blockLinks: [ 
-      {
-        id: 1,
-        text: 'О нас',
-        href: '/about',
-      },
-      {
-        id: 2,
-        text: 'События',
-        href: '/news',
-      },
-      {
-        id: 3,
-        text: 'Галерея',
-        href: '/gallery',
-      },
-      {
-        id: 4,
-        text: 'Отзывы',
-        href: '/reviews',
-      },
-      {
-        id: 5,
-        text: 'Ответы на вопросы',
-        href: '/reviews',
-      },
+      blockLinks: [
+        {
+          id: 1,
+          text: 'О нас',
+          href: '/about',
+        },
+        {
+          id: 2,
+          text: 'События',
+          href: '/news',
+        },
+        {
+          id: 3,
+          text: 'Галерея',
+          href: '/gallery',
+        },
+        {
+          id: 4,
+          text: 'Отзывы',
+          href: '/reviews',
+        },
+        {
+          id: 5,
+          text: 'Ответы на вопросы',
+          href: '/reviews',
+        },
       ],
       href: '/about',
     },
     {
       id: 2,
       text: 'Ресторанный комплекс',
-      blockLinks: [ {
+      blockLinks: [{
         id: 1,
         text: 'О ресторане',
         href: '/restaurant',
@@ -68,7 +68,7 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 3,
       text: 'Номера',
-      blockLinks: [ {
+      blockLinks: [{
         id: 1,
         text: 'Сюит Вилла',
         href: '/catalog/rooms/villa',
@@ -129,7 +129,7 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 4,
       text: 'Досуг',
-      blockLinks: [ {
+      blockLinks: [{
         id: 1,
         text: 'Варианты досуга',
         href: '/leisure',
@@ -175,7 +175,7 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 5,
       text: 'Спа-центр',
-      blockLinks: [ {
+      blockLinks: [{
         id: 1,
         text: 'О спа-центре',
         href: '/spa',
@@ -221,7 +221,7 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 6,
       text: 'Прайс-лист',
-      blockLinks: [ {
+      blockLinks: [{
         id: 1,
         text: 'Зимний отдых',
         href: '/price',
@@ -278,7 +278,7 @@ export const FOOTER_DATA: FooterDataProps = {
           text: 'Перейти',
           href: 'mailto:info.vasilevsky@gmail.com',
           icon: '/_static/tg.svg',
-          },
+        },
       ],
       href: '/contacts',
     },
@@ -297,7 +297,7 @@ export const FOOTER_DATA: FooterDataProps = {
     {
       id: 10,
       text: 'Акции',
-      href: '/promotions',
+      href: '/discounts',
       icon: '/_static/arrow-right.svg',
     },
   ],
