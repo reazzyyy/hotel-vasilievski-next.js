@@ -61,7 +61,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
                 <Button link="/booking">Забронировать</Button>
                 <div className={stylesHeaderDesktop['header__right-item']}>
                   <Button variant="icon" link='#fos2'>
-                    <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
+                    <Image src="/_static/send-white.svg" alt="send" width={24} height={24} />
                   </Button>
                 </div>
               </div>

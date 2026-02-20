@@ -63,7 +63,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
               </div>
               <div className={stylesHeaderDesktop['header__right-item']}>
                 <Button variant="icon-secondary" link='#fos2'>
-                  <Image src="/_static/pen-line.svg" alt="pen-line" width={24} height={24} />
+                  <Image className={stylesHeaderDesktop['header__icon-send']} src="/_static/send.svg" alt="send" width={24} height={24} />
                 </Button>
               </div>
             </div>
