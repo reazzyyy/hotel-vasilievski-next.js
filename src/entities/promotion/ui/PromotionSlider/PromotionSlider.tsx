@@ -48,7 +48,7 @@ export const PromotionSlider = ({ cards }: PromotionSliderProps) => {
       >
         {cards.map((card) => (
           <SwiperSlide key={card.id}>
-            <ServiceCard {...card} variant="slider-card" href={`/promotion/${card.slug}`} />
+            <ServiceCard {...card} variant="slider-card" href={`/discounts/${card.slug}`} />
           </SwiperSlide>
         ))}
       </Swiper>

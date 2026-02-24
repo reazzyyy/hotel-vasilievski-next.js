@@ -5,6 +5,8 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
+import stylesHeaderDesktop from '../HeaderDesktop/HeaderDesktop.module.scss';
+
 import { NavItem } from '@/shared/ui/navItem';
 import Button from '@/shared/ui/button';
 // import { Input } from '@/shared/ui/input';
@@ -76,7 +78,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
               <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
             </Link>
             <Button onClick={() => setMenuOpen(false)} variant="icon" link='#fos2' className={styles['header-mobile__phone-button']}>
-              <Image src="/_static/pen-line-white.svg" alt="pen-line" width={24} height={24} />
+              <Image src="/_static/send-white.svg" alt="send" width={24} height={24} />
             </Button>
           </div>
         </div>

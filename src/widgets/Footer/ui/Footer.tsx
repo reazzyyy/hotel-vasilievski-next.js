@@ -116,7 +116,7 @@ export async function Footer() {
           />
 
           <Link href="https://relevant.ru" className={styles['footer-bottom__link']}>
-            <p>Разработка и продвижение сайта</p>
+            <p>Разработка и продвижение сайта &mdash;</p>
             <Image src={relevantIcon} alt="Relevant" />
           </Link>
         </div>

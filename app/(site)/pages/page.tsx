@@ -20,7 +20,7 @@ export default function Pages() {
           <li><Link href="/gallery">Фотогалерея</Link></li>
           <li><Link href="/news">Новости</Link></li>
           <li><Link href="/restaurant">Ресторан</Link></li>
-          <li><Link href="/promotion">Акции</Link></li>
+          <li><Link href="/discounts">Акции</Link></li>
         </ul>
       </div>
     </section>

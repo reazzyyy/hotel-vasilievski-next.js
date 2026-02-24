@@ -12,10 +12,10 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Акции',
-    href: '/promotion',
+    href: '/discounts',
   }, {
     label: promotion?.title || '',
-    href: `/promotion/${slug}`,
+    href: `/discounts/${slug}`,
   }];
 
   return (
@@ -54,7 +54,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
       <section className={styles.similar}>
         <div className="container">
           <h2 className={styles.similar__title}>Похожие акции</h2>
-          <ServiceCardsSlider cards={SIMILAR_PROMOTIONS} href='/promotion' />
+          <ServiceCardsSlider cards={SIMILAR_PROMOTIONS} href='/discounts' />
         </div>
       </section >
     </>

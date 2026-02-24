@@ -16,28 +16,35 @@
 
   & .title {
     &__mobile {
-    display: none;
-    margin-bottom: 28px;
+      display: none;
+      margin-bottom: 28px;
 
-    @include bp(lg) {
-      display: block;
-    }
+      @include bp(lg) {
+        display: block;
+      }
 
-    @include bp(md) {
-      align-items: start;
+      @include bp(md) {
+        align-items: start;
       }
     }
 
-  &__desktop {
-    display: block;
-    margin-bottom: 40px;
+    &__desktop {
+      display: block;
+      margin-bottom: 40px;
 
-    @include bp(lg) {
-      display: none;
+      @include bp(lg) {
+        display: none;
+      }
+    }
+
+
+  }
+
+  &-info {
+    &__number {
+      color: var(--color-text-primary);
     }
   }
-}
-
 
 
   & .wrapper {
@@ -83,7 +90,7 @@
       margin-bottom: 24px;
     }
 
-    > div {
+    >div {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -132,4 +139,3 @@
     }
   }
 }
-

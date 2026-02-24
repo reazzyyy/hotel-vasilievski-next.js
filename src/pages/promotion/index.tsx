@@ -9,7 +9,7 @@ import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 export default async function PromotionPage({ searchParams }: { searchParams: Promise<{ page?: string; }>; }) {
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Акции',
-    href: '/promotion',
+    href: '/discounts',
   }];
   const { page: pageParam } = await searchParams;
   const isMobile = (await cookies()).get('isMobile')?.value === 'true';
@@ -24,10 +24,10 @@ export default async function PromotionPage({ searchParams }: { searchParams: Pr
         <h1>Акции</h1>
         <div className={clsx('container', styles['promotion__container'])}>
           {items.map((item) => (
-            <ServiceCard key={item.id} {...item} href={`/promotion/${item.slug ?? item.id}`} isMobile={isMobile} />
+            <ServiceCard key={item.id} {...item} href={`/discounts/${item.slug ?? item.id}`} isMobile={isMobile} />
           ))}
 
-          <Pagination page={page} total={totalPages} path='/promotion' />
+          <Pagination page={page} total={totalPages} path='/discounts' />
         </div>
       </section>
     </>

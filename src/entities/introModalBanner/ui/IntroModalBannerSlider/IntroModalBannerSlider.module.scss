@@ -2,7 +2,12 @@
 
 .controls {
   @include bp(lg) {
-    margin-bottom: 12px;
+    display: flex;
+    width: 100%;
+    margin-top: 12px;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   button {
@@ -11,35 +16,41 @@
     background-color: var(--color-text-white);
   }
 
-  & button:first-of-type {
-    position: absolute;
-    top: 50%;
-    left: -3%;
+  &__button {
+    &--prev {
+      position: absolute;
+      top: 50%;
+      left: -3%;
 
-    @include bp(xxl) {
-      left: -5%;
+      @include bp(xxl) {
+        left: -5%;
+      }
+
+      @include bp(lg) {
+        position: relative;
+        inset: 0;
+        height: auto;
+      }
     }
 
-    @include bp(lg) {
-      top: unset;
-      bottom: 0;
-      left: 0;
+    &--next {
+      position: absolute;
+      top: 50%;
+      right: -3%;
+
+      @include bp(xxl) {
+        right: -5%;
+      }
+
+      @include bp(lg) {
+        position: relative;
+        inset: 0;
+        height: auto;
+      }
     }
-  }
 
-  & button:last-of-type {
-    position: absolute;
-    top: 50%;
-    right: -3%;
-
-    @include bp(xxl) {
-      right: -5%;
-    }
-
-    @include bp(lg) {
-      top: unset;
-      right: 0;
-      bottom: 0;
+    &--close {
+      width: 85%;
     }
   }
 }
@@ -76,8 +87,6 @@
     :global(.swiper-slide) {
       height: auto;
     }
-    
+
   }
 }
-
-
