@@ -2,21 +2,22 @@
 
 .header-tablet {
   &__phone {
+    margin-bottom: 4px;
     font-weight: 600;
     text-decoration: none;
     color: inherit;
-  
+
     @include fluid-size(font-size, 17px, 18px);
-  
+
     &-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-  
+
       & span {
         font-size: 12px;
         line-height: normal;
-        color:#ADB3B3;
+        color: #ADB3B3;
       }
     }
   }
@@ -41,6 +42,3 @@
     }
   }
 }
-
-
-
