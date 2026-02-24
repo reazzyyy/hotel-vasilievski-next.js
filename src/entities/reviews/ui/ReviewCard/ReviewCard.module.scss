@@ -136,6 +136,16 @@
 
     @include bp(md) {
       padding: 10px 8px;
+
+      & img {
+        display: none;
+      }
+    }
+
+    @include bp(lg) {
+      & img {
+        display: none;
+      }
     }
 
     &-container {
@@ -160,16 +170,22 @@
     }
   }
 
-  &__author-container {
-    display: flex;
-    flex-basis: 30%;
-    align-items: center;
-    gap: 12px;
+  &__author {
+    &-container {
+      display: flex;
+      flex-basis: 30%;
+      align-items: center;
+      gap: 12px;
 
-    p {
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 140%;
+      p {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 140%;
+      }
+    }
+
+    &-image {
+      border-radius: 8px;
     }
   }
 }

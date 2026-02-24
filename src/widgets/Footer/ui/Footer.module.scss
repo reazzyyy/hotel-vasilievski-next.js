@@ -331,6 +331,7 @@
     width: 100%;
     margin: 48px 0 0;
     border: 1px solid #4c5152;
+
     @include bp-min(lg) {
       margin: 0;
     }
@@ -376,7 +377,7 @@
       }
 
       img {
-        margin-left: 37px;
+        margin-left: 8px;
 
         @include bp(md) {
           margin-left: 0;

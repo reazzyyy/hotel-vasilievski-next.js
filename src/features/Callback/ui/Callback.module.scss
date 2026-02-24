@@ -11,7 +11,7 @@
     position: relative;
     padding: 80px 20px;
     border-radius: 16px;
-    background-color: var(--color-primary);
+    background: radial-gradient(circle at 50% 50%, #813038 0%, #64282f 100%);
 
     @include bp(md) {
       padding: 20px;
