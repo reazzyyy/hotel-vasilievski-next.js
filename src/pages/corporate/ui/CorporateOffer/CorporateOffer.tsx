@@ -15,7 +15,7 @@ export function CorporateOffer({ images }: CorporateOfferProps) {
 
         <div className={styles['corporate-special']}>
           <h2 className={styles['corporate-special__title']}>Специальные условия</h2>
-          <p className={styles['corporate-special__text']}>Предложение действует до 11 декабря 2025 г. (с понедельника по четверг) для групп от 30 персон. Скидки не суммируются</p>
+          <p className={styles['corporate-special__text']}>Предложение действует до 30 апреля 2026 г. (с понедельника по четверг) для групп от 30 персон. Скидки не суммируются</p>
           <p className={styles['corporate-special__text']}>Предложение не распространяется на ранее сделанные бронирования и специальные заезды (праздничные даты, каникулы)</p>
           <Button variant="tertiary" link='#fos2' className={styles['corporate-special__button']}>Подать заявку</Button>
         </div>
