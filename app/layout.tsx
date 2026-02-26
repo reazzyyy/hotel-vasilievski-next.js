@@ -11,13 +11,13 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://main.hotel-vasilevsky.ru/'),
+  metadataBase: new URL('https://hotel-vasilevsky.ru/'),
   title: 'Парк-Отель «Васильевский»',
   description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
   openGraph: {
     title: 'Гостиница Парк-Отель «Васильевский» — загородный ресторанно-гостиничный комплекс в Самаре',
     description: 'Официальный сайт базы отдыха «Парк-отель Васильевский» в Безенчукском районе. В нашем гостинично-ресторанном комплексе есть все для Вашего комфортного отдыха',
-    url: 'https://main.hotel-vasilevsky.ru/',
+    url: 'https://hotel-vasilevsky.ru/',
     type: 'article',
     images: '/app/icon0.svg',
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     title: 'Парк-Отель «Васильевский»',
   },
-  manifest: 'https://main.hotel-vasilevsky.ru/public/_static/meta/manifest.json',
+  manifest: 'https://hotel-vasilevsky.ru/public/_static/meta/manifest.json',
 
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
         />
         <Script id="deploy-version" strategy="afterInteractive">
-          {'console.log("Deploy version: 23.01.2026 14,41");'}
+          {`console.log("Deploy version: ${new Date().toLocaleDateString()}");`}
         </Script>
         <Header />
         <main>
@@ -58,6 +58,12 @@ export default function RootLayout({
 
         </main>
         <Footer />
+
+        <Script strategy="beforeInteractive" type="text/javascript" src="https://simplegram.ru/uploads/widget.js"></Script>
+        <Script id="simplegram-widget" strategy="beforeInteractive" type="text/javascript">
+          {'SimplegramWidget.init({bot_name: "hotel_vasilevsky_bot", form: "square", size: "md", text: "" });'}
+        </Script>
+        
       </body>
     </html>
   );
