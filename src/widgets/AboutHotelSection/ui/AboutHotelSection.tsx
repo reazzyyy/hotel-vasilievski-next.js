@@ -41,7 +41,7 @@ export function AboutHotelSection() {
             <hr></hr>
           </div>
 
-          <Button link={'/about'} className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
+          <Button link={'/company'} className={`${styles.button} ${styles['promotion-sale-btn']}`} variant="primary">
             Узнать больше о комплексе
           </Button>
         </div>

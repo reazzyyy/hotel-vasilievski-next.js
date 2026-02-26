@@ -7,7 +7,7 @@ import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 export default function ComplexPage() {
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   }];
   return (
     <>

@@ -6,7 +6,7 @@ import styles from './InfoCard.module.scss';
 
 export function InfoCard({ id, slug, images, title, date, className, path }: InfoCardProps & { path: string; className?: string; }) {
 
-  const src = images.startsWith('http') ? images : 'https://main.hotel-vasilevsky.ru' + images;
+  const src = images.startsWith('http') ? images : 'https://hotel-vasilevsky.ru' + images;
   return (
     <Link
       href={path + '/' + slug}

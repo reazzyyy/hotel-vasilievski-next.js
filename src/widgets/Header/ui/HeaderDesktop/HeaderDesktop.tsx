@@ -10,8 +10,6 @@ import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Button from '@/shared/ui/button';
 
 import styles from './HeaderDesktop.module.scss';
-import vasilievskyLogo from '/public/_static/logo.svg';
-import ArrowIcon from '/public/_static/chevron-down.svg';
 
 type HeaderDesktopProps = {
   menu: MenuItem[] | null;
@@ -48,7 +46,7 @@ function MenuItems({
                 isOpen && styles['is-icon-open']
               )}
             >
-              <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
+              <Image src="/_static/chevron-down.svg" alt="Стрелка" width={24} height={24} />
             </span>
           </Link>
         ) : (
@@ -87,7 +85,7 @@ export function HeaderDesktop({ menu }: HeaderDesktopProps) {
             <div className={styles['header__nav-center']}>
               <Link href="/" className={styles['header__logo']}>
                 <Image
-                  src={vasilievskyLogo}
+                  src="/_static/logo.svg"
                   alt="Васильевский парк отель"
                   width={172}
                   height={83}

@@ -5,7 +5,7 @@ const introModalBannerPropsSchema = z.object({
   image: z.string(),
   title: z.string(),
   date: z.object({ icon: z.string(), text: z.string() }),
-  subTitle: z.string(),
+  subTitle: z.string().nullish(),
   advantages: z.array(z.object({ icon: z.string(), text: z.string() })),
   price: z.string(),
   subText: z.string(),

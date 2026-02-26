@@ -11,7 +11,7 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
         <div className={styles.content}>
           <div className={styles.buttons}>
 
-            <Button variant="icon-white" link={'/complex/entertainments'}>
+            <Button variant="icon-white" link={'/restaurant/activity'}>
               <div>
                 <Image src="/_static/complex/party.svg" alt="Иконка развлечений" width={36} height={36} />
                 Мероприятия
@@ -19,7 +19,7 @@ export function HeroSection({ title, contentTitle, text, info, images }: HeroSec
               <Image src="/_static/complex/right.svg" alt="Стрелка вправо" width={6} height={12} />
             </Button>
 
-            <Button variant="icon-white" link={'/complex/weddings'}>
+            <Button variant="icon-white" link={'/restaurant/wedding'}>
               <div>
                 <Image src="/_static/complex/diamond.svg" alt="Иконка кольца" width={36} height={36} />
                 Свадьбы

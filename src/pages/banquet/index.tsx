@@ -9,10 +9,10 @@ export async function BanquetPage() {
   const GALLERY = await getBanquetPageGallery();
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   }, {
     label: 'Банкеты',
-    href: '/banquet',
+    href: '/restaurant/bankety',
   }];
   return (
     <>

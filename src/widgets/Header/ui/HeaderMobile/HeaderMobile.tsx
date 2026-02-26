@@ -5,18 +5,11 @@ import Image from 'next/image';
 import clsx from 'clsx';
 
 import styles from './HeaderMobile.module.scss';
-import stylesHeaderDesktop from '../HeaderDesktop/HeaderDesktop.module.scss';
 
 import { NavItem } from '@/shared/ui/navItem';
 import Button from '@/shared/ui/button';
 // import { Input } from '@/shared/ui/input';
 
-import Logo from '/public/_static/logo.svg';
-import LogoWhite from '/public/_static/logo-white.svg';
-import BurgerIcon from '/public/_static/burger.svg';
-import CloseIcon from '/public/_static/close-white.svg';
-import ArrowIcon from '/public/_static/chevron-down-white.svg';
-import PhoneIcon from '/public/_static/phone-icon.svg';
 import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import Link from 'next/link';
 
@@ -68,14 +61,14 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
           <div className={styles['header-mobile__bar']}>
             <Button variant="icon-secondary" className={styles['header-mobile__burger']} onClick={toggleMenu}>
               <Image
-                src={menuOpen ? CloseIcon : BurgerIcon}
+                src={menuOpen ? '/_static/close-white.svg' : '/_static/burger.svg'}
                 alt={menuOpen ? 'Закрыть меню' : 'Меню'}
                 width={24}
                 height={24}
               />
             </Button>
             <Link href="/" className={menuOpen ? styles['header-mobile__logo_open'] : styles['header-mobile__logo']}>
-              <Image src={menuOpen ? LogoWhite : Logo} alt="Логотип" width={172} height={83} />
+              <Image src={menuOpen ? '/_static/logo-white.svg' : '/_static/logo.svg'} alt="Логотип" width={172} height={83} />
             </Link>
             <Button onClick={() => setMenuOpen(false)} variant="icon" link='#fos2' className={styles['header-mobile__phone-button']}>
               <Image src="/_static/send-white.svg" alt="send" width={24} height={24} />
@@ -99,7 +92,7 @@ export function HeaderMobile({ menu }: HeaderMobileProps) {
                         <div className={styles['aside-panel__item-header']} onClick={() => toggleDropdown(item.text)}>
                           <span>{item.text}</span>
                           <Image
-                            src={ArrowIcon}
+                            src="/_static/chevron-down-white.svg"
                             alt=""
                             width={24}
                             height={24}

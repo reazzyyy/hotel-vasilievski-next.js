@@ -2,8 +2,6 @@ import styles from './Footer.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
 // import { FOOTER_DATA } from '../model/types';
-import vasilievskyIcon from '/public/_static/logo-grey.svg';
-import relevantIcon from '/public/_static/relevant.svg';
 import Button from '@shared/ui/button';
 import { getFooter } from '@shared/api/bitrix/footer';
 
@@ -110,14 +108,16 @@ export async function Footer() {
           </p>
 
           <Image
-            src={vasilievskyIcon}
+            width={132}
+            height={63}
+            src="/_static/logo-grey.svg"
             className={styles['footer-bottom__icon']}
             alt="Васильевский парк отель"
           />
 
           <Link href="https://relevant.ru" className={styles['footer-bottom__link']}>
             <p>Разработка и продвижение сайта &mdash;</p>
-            <Image src={relevantIcon} alt="Relevant" />
+            <Image width={115} height={17} src="/_static/relevant.svg" alt="Relevant" />
           </Link>
         </div>
       </div>

@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'main.hotel-vasilevsky.ru',
       },
+      {
+        protocol: 'https',
+        hostname: 'hotel-vasilevsky.ru',
+      },
     ],
   },
 };

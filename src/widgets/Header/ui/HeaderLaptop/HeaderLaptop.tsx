@@ -9,9 +9,6 @@ import type { MenuItem } from '@/shared/api/bitrix/menu/schema';
 import { NavItem } from '@/shared/ui/navItem';
 import Button from '@/shared/ui/button';
 
-import vasilievskyLogo from '/public/_static/logo.svg';
-import ArrowIcon from '/public/_static/chevron-down.svg';
-
 import stylesHeaderDesktop from '../HeaderDesktop/HeaderDesktop.module.scss';
 import style from './HeaderLaptop.module.scss';
 
@@ -44,7 +41,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
 
             <Link href="/" className={stylesHeaderDesktop['header__logo']}>
               <Image
-                src={vasilievskyLogo}
+                src="/_static/logo.svg"
                 alt="Васильевский парк отель"
                 width={172}
                 height={83}
@@ -91,7 +88,7 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                       <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={() => setMenuOpen(false)} onMouseEnter={handleDropdownClick}>
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
-                          <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
+                          <Image src="/_static/chevron-down.svg" alt="Стрелка" width={24} height={24} />
                         </div>
                       </Link>
                     ) : (

@@ -12,11 +12,11 @@ export async function WeddingsPage() {
   const breadcrumbs = [...BREADCRUMBS_ITEMS,
   {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   },
   {
     label: 'Свадьбы',
-    href: '/weddings',
+    href: '/restaurant/wedding',
   }];
   return (
     <>

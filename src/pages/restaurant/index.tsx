@@ -9,10 +9,10 @@ export async function RestaurantPage() {
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   }, {
     label: 'Ресторан',
-    href: '/restaurant',
+    href: '/restaurant/restoran',
   }];
   return (
     <>

@@ -51,14 +51,14 @@ export const CORPORATE_CARDS_DATA: CorporateCard[] = [
     title: 'Расположение',
     subtitle: 'Загородный комплекс с большими возможностями территории, всего в 100 км от г. Самары',
     icon: '/_static/leisure/volleyball.svg',
-    href: '/about'
+    href: '/company'
   },
   {
     id: '2',
     title: 'Конференции',
     subtitle: 'Профессионально оборудованный конференц-зал на 100 человек для семинаров и конференций',
     icon: '/_static/mic-vocal.svg',
-    href: '/complex'
+    href: '/restaurant'
   },
   {
     id: '3',
@@ -72,7 +72,7 @@ export const CORPORATE_CARDS_DATA: CorporateCard[] = [
     title: 'Ресторан',
     subtitle: 'Завтраки «шведский стол», организация кофе-брейков, обедов и ужинов, а также банкетное меню',
     icon: '/_static/soup-2.svg',
-    href: '/complex/restaurant',
+    href: '/restaurant/restoran',
   },
 ];
 

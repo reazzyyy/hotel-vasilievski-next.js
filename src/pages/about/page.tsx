@@ -13,7 +13,7 @@ export default async function AboutPage() {
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'О нас',
-    href: '/about',
+    href: '/company',
   }];
 
 

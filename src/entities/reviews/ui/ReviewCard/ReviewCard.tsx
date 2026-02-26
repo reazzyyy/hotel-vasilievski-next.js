@@ -23,7 +23,7 @@ export function ReviewCard({
             return (
               <div className={styles['review-card__image-container']} key={`${image}-${index}`}>
                 <Image
-                  src={'https://main.hotel-vasilevsky.ru' + image}
+                  src={'https://hotel-vasilevsky.ru' + image}
                   alt={title}
                   width={80}
                   height={80}
@@ -40,7 +40,7 @@ export function ReviewCard({
             <div className={styles['review-card__image-container']} key={`${image}-${index}`}>
               <Image
                 key={image}
-                src={'https://main.hotel-vasilevsky.ru' + image}
+                src={'https://hotel-vasilevsky.ru' + image}
                 alt={title}
                 width={80}
                 height={80}
@@ -64,7 +64,7 @@ export function ReviewCard({
       <div className={styles['review-card__link-container']}>
         <div className={styles['review-card__author-container']}>
           <Image
-            src={authorImage ? 'https://main.hotel-vasilevsky.ru' + authorImage : '/_static/avatar.svg'}
+            src={authorImage ? 'https://hotel-vasilevsky.ru' + authorImage : '/_static/avatar.svg'}
             alt={author}
             width={44}
             height={44}

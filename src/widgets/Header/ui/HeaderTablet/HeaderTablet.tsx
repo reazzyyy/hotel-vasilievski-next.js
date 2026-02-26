@@ -6,8 +6,6 @@ import { NavItem } from '@/shared/ui/navItem';
 import stylesHeaderDesktop from '../HeaderDesktop/HeaderDesktop.module.scss';
 
 import style from './HeaderTablet.module.scss';
-import vasilievskyLogo from '/public/_static/logo.svg';
-import ArrowIcon from '/public/_static/chevron-down.svg';
 import Button from '@/shared/ui/button';
 // import { Input } from '@/shared/ui/input';
 import clsx from 'clsx';
@@ -48,7 +46,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
 
             <Link href="/" className={stylesHeaderDesktop['header__logo']}>
               <Image
-                src={vasilievskyLogo}
+                src="/_static/logo.svg"
                 className={stylesHeaderDesktop.logo}
                 alt="Васильевский парк отель"
                 width={172}
@@ -84,7 +82,7 @@ export function HeaderTablet({ menu }: HeaderTabletProps) {
                       >
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
-                          <Image src={ArrowIcon} alt="Стрелка" width={24} height={24} />
+                          <Image src="/_static/chevron-down.svg" alt="Стрелка" width={24} height={24} />
                         </div>
                       </div>
                     ) : (
