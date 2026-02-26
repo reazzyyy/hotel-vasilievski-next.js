@@ -10,11 +10,11 @@ export async function EntertainmentsPage() {
   const breadcrumbs = [...BREADCRUMBS_ITEMS,
   {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   },
   {
     label: 'Мероприятия ',
-    href: '/entertainments',
+    href: '/restaurant/activity',
   }];
 
   return (

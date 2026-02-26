@@ -25,7 +25,7 @@ export function CorporateAbout({ }: CorporateAboutProps) {
                   </li>
                 ))}
               </ul>
-              <Button link='/about' variant='primary' className={styles['corporate-about__button']}>Узнать больше об отеле</Button>
+              <Button link='/company' variant='primary' className={styles['corporate-about__button']}>Узнать больше об отеле</Button>
             </div>
             <Image src={card.image} alt={card.title} width={850} height={741} className={styles['corporate-about__image']}></Image>
           </div>

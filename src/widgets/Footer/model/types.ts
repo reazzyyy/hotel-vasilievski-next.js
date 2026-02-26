@@ -14,7 +14,7 @@ export const FOOTER_DATA: FooterDataProps = {
         {
           id: 1,
           text: 'О нас',
-          href: '/about',
+          href: '/company',
         },
         {
           id: 2,
@@ -37,7 +37,7 @@ export const FOOTER_DATA: FooterDataProps = {
           href: '/reviews',
         },
       ],
-      href: '/about',
+      href: '/company',
     },
     {
       id: 2,
@@ -45,17 +45,17 @@ export const FOOTER_DATA: FooterDataProps = {
       blockLinks: [{
         id: 1,
         text: 'О ресторане',
-        href: '/restaurant',
+        href: '/restaurant/restoran',
       },
       {
         id: 2,
         text: 'Мероприятия',
-        href: '/entertainments',
+        href: '/restaurant/activity',
       },
       {
         id: 3,
         text: 'Свадьбы',
-        href: '/weddings',
+        href: '/restaurant/wedding',
       },
       {
         id: 4,
@@ -63,7 +63,7 @@ export const FOOTER_DATA: FooterDataProps = {
         href: '/menu',
       },
       ],
-      href: '/complex',
+      href: '/restaurant',
     },
     {
       id: 3,
@@ -137,7 +137,7 @@ export const FOOTER_DATA: FooterDataProps = {
       {
         id: 2,
         text: 'Развлекательный комплекс',
-        href: '/complex',
+        href: '/restaurant',
       },
       {
         id: 3,

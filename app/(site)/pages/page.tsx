@@ -12,14 +12,13 @@ export default function Pages() {
       <div className="container">
         <h1>Pages</h1>
         <ul>
-          <li><Link href="/about">Об отеле</Link></li>
+          <li><Link href="/company">Об отеле</Link></li>
           <li><Link href="/booking">Booking</Link></li>
-          <li><Link href="/complex">Ресторанный комплекс</Link></li>
-          <li><Link href="/entertainments">Мероприятия</Link></li>
+          <li><Link href="/restaurant">Ресторанный комплекс</Link></li>
           <li><Link href="/events">События</Link></li>
           <li><Link href="/gallery">Фотогалерея</Link></li>
           <li><Link href="/news">Новости</Link></li>
-          <li><Link href="/restaurant">Ресторан</Link></li>
+          <li><Link href="/restaurant/restoran">Ресторан</Link></li>
           <li><Link href="/discounts">Акции</Link></li>
         </ul>
       </div>

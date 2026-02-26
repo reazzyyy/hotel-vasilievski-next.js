@@ -35,7 +35,7 @@ export async function ComplexCards() {
                 А еще у нас можно праздновать <span>свадьбы и мероприятия!</span>
               </h3>
               <p className={styles['composition-more__text']}>Узнайте больше об уникальных условиях и выгодных предложениях</p>
-              <Link href="/complex/weddings">
+              <Link href="/restaurant/wedding">
                 <Button variant="primary">
                   <div>
                     <Image
@@ -49,7 +49,7 @@ export async function ComplexCards() {
                   </div>
                 </Button>
               </Link>
-              <Link href="/complex/entertainments">
+              <Link href="/restaurant/activity">
                 <Button variant="primary">
                   <div>
                     <Image

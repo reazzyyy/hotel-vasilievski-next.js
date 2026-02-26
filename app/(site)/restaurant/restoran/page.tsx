@@ -1,9 +1,9 @@
-import { BanquetPage } from '@/pages/banquet';
+import { RestaurantPage } from '@pages/restaurant';
 import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getSeoMetadata('/complex/banquet');
+  return getSeoMetadata('/restaurant/restoran');
 }
 
-export default BanquetPage;
+export default RestaurantPage;

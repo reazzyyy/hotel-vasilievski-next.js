@@ -10,10 +10,10 @@ export async function WineCellarPage() {
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Ресторанный комплекс',
-    href: '/complex',
+    href: '/restaurant',
   }, {
     label: 'Винный погреб',
-    href: '/wine-cellar',
+    href: '/restaurant/vinnyy-pogreb',
   }];
   return (
     <>

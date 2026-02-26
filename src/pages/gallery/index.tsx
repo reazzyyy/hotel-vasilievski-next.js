@@ -8,7 +8,7 @@ export async function GalleryPage() {
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
-    href: '/about',
+    href: '/company',
   }, {
     label: 'Фотогалерея',
     href: '/gallery',

@@ -29,7 +29,7 @@ export function ServiceCard({ isMobile, variant, ...props }: ServiceCardWithMobi
 
       <Image
         className={styles['service-card__image']}
-        src={'https://main.hotel-vasilevsky.ru' + props.images}
+        src={'https://hotel-vasilevsky.ru' + props.images}
         alt={props.title}
         width={415}
         height={480}

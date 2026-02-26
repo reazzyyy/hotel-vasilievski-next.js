@@ -6,7 +6,7 @@ import { Gallery } from '@widgets/GallerySection';
 import { InfoCardsSlider } from '@shared/ui/cardsSlider/infoCardsSlider';
 import type { Metadata } from 'next';
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string; }>; };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -22,7 +22,7 @@ export default async function EventPage({ params }: Props) {
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
-    href: '/about',
+    href: '/company',
   }, {
     label: 'События',
     href: '/events',

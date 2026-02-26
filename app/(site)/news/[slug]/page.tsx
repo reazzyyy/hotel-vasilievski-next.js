@@ -8,7 +8,7 @@ import { InfoCardsSlider } from '@shared/ui';
 import type { Metadata } from 'next';
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -42,15 +42,15 @@ export default async function NewsDetailPage({ params }: Props) {
 
                 <h3>{news?.subtitle}</h3>
 
-    
-                  <div className={styles['news-detail__info']} dangerouslySetInnerHTML={{__html:String(news?.description)}}></div>
+
+                <div className={styles['news-detail__info']} dangerouslySetInnerHTML={{ __html: String(news?.description) }}></div>
 
 
               </div>
             )}
 
             {news?.image && (
-              <Image className={styles['news-detail__image']} src={'https://main.hotel-vasilevsky.ru' + news?.image} alt={news?.title} width={850} height={400} />
+              <Image className={styles['news-detail__image']} src={'https://hotel-vasilevsky.ru' + news?.image} alt={news?.title} width={850} height={400} />
             )}
           </div>
         </div>

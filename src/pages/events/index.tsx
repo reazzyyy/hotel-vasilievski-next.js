@@ -11,7 +11,7 @@ export default async function EventsPage({ searchParams }: { searchParams?: Prom
 
   const breadcrumbs = [...BREADCRUMBS_ITEMS, {
     label: 'Об отеле',
-    href: '/about',
+    href: '/company',
   }, {
     label: 'События',
     href: '/events',

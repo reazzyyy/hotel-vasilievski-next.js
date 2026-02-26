@@ -20,7 +20,7 @@ export const BY_TIME_SM: ByTimeProps[] = [
       'Банкетные предложения с индивидуальным подходом, изысканным меню и идеальной организацией торжества в современном пространстве с панорамными видами. Возможность организации от камерного мероприятия в "Витражном" зале ресторана, до масштабного торжества в основном зале ресторана или летней веранде.',
     images: ['/_static/by-time/wending-first.webp', '/_static/by-time/wending-second.webp'],
     buttonsText: 'Забронировать свадьбу',
-    links: [{ text: 'Забронировать свадьбу', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о свадьбах', link: 'complex/weddings', variant: 'secondary' }],
+    links: [{ text: 'Забронировать свадьбу', link: '#fos2', variant: 'primary' }, { text: 'Подробнее о свадьбах', link: '/restaurant/wedding', variant: 'secondary' }],
   },
   {
     id: '2',
