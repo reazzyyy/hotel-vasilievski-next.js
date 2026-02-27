@@ -6,7 +6,6 @@ import type { TableProps } from '@shared/ui/table';
 export function parseTableFromHtml(html: string): TableProps | null {
 
   const decodedHtml = decode(html);
-  console.log(decodedHtml);
 
   const $ = cheerio.load(decodedHtml);
 

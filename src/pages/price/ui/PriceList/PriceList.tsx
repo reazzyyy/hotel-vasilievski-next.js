@@ -6,7 +6,6 @@ import { parseTableFromHtml } from '@shared/ui/table/helper';
 import { type PriceList } from '@shared/api/bitrix/price';
 
 export function PriceList({ items }: { items: PriceList; }) {
-  console.log(items);
   const DATA = items.map(item => ({ ...item, table: parseTableFromHtml(item.table) }));
   return (
     <section className={styles.price}>
