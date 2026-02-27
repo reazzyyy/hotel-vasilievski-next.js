@@ -12,7 +12,6 @@ export async function RoomsSectionServer() {
   const isTouchDevice = (await cookies()).get('isMobile')?.value === 'true';
 
   const ROOMS = await getRooms();
-  console.log(ROOMS);
 
   return <RoomsSection {...ROOMS} isTouchDevice={isTouchDevice} />;
 }

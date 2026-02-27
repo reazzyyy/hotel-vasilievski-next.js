@@ -24,7 +24,6 @@ export async function getLeisureItemsBySlug(slug: string): Promise<LeisureDetail
     path: 'ozt1q2s403qu8s1w/mymenu.dosug.detail?slug=' + slug,
   });
 
-  console.log('RAW DETAIL DATA:', LEISURE_DETAIL_DATA);
 
   const parsed = LeisureDetailResponseSchema.safeParse(LEISURE_DETAIL_DATA);
 
