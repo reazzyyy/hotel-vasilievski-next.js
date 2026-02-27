@@ -17,11 +17,11 @@ export async function getGallery(): Promise<Gallery | null> {
   }
 
 
-
-  return {
-    ...parsed.data.result,
-    items: mapGalleryImagePath(parsed.data.result.items),
-  };
+  return parsed.data.result;
+  // return {
+  //   ...parsed.data.result,
+  //   items: mapGalleryImagePath(parsed.data.result.items),
+  // };
 }
 export async function getAboutPageGallery(): Promise<Gallery | null> {
   const data = await bitrixRequest<unknown>({
