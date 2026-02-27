@@ -8,7 +8,7 @@ const introModalBannerPropsSchema = z.object({
   subTitle: z.string().nullish(),
   advantages: z.array(z.object({ icon: z.string(), text: z.string() })),
   price: z.string(),
-  subText: z.string(),
+  subText: z.string().nullish(),
 });
 
 export const introModalBannerResponseSchema = z.object({

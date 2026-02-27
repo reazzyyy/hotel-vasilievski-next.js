@@ -21,7 +21,7 @@ export function IntroModalBannerCard(props: IntroModalBannerProps & { onHandleCl
         <h2 className={styles.title}>{props.title}</h2>
 
         <div className={styles.date}>
-          <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + props.date.icon} alt="" width={24} height={24} />
+          <Image src={'/_static/modal-backup/calendar-days.svg'} alt="Иконка календаря" width={24} height={24} />
           <p className={styles.date__text}>{props.date.text}</p>
         </div>
 
@@ -38,7 +38,7 @@ export function IntroModalBannerCard(props: IntroModalBannerProps & { onHandleCl
 
         <div className={styles.price}>
           <h3 className={styles.price__title}>{props.price}</h3>
-          <p className={styles.price__text}>{props.subTitle}</p>
+          <p className={styles.price__text}>{props.subText}</p>
           <Button onClick={props.onHandleClose} variant="primary" link="#fos2" className={styles.backup__button}>
             Забронировать
           </Button>
