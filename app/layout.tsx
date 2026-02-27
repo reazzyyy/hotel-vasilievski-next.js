@@ -63,7 +63,16 @@ export default function RootLayout({
         <Script id="simplegram-widget" strategy="beforeInteractive" type="text/javascript">
           {'SimplegramWidget.init({bot_name: "hotel_vasilevsky_bot", form: "square", size: "md", text: "" });'}
         </Script>
-        
+
+        <style>
+          {`
+          @media (max-width: 768px) {
+            .simplegram-widget {
+                bottom: 80px;
+              }
+            }
+          `}
+        </style>
       </body>
     </html>
   );
