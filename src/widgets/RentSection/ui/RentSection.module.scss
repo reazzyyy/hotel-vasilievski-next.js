@@ -1,0 +1,17 @@
+@use "../../../shared/styles/mixins" as *;
+
+.rent {
+  &-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(415px, 1fr));
+    gap: 20px;
+
+    @include bp(md) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+
+& .room {
+  height:  100%;
+}
+}
