@@ -37,7 +37,7 @@ export function RentSection({ items, tabs }: Rooms) {
             return (
               <label
                 key={tab.title}
-                className={`${styles['switchers__switch']} ${isActive ? styles.active : ''}`}
+                className={clsx(styles['switchers__switch'], { [styles.active]: isActive })}
               >
                 <input
                   type="checkbox"
