@@ -5,6 +5,8 @@ import { RoomCard } from '@entities/room/ui/RoomCard';
 import styles from './RentSection.module.scss';
 import type { Rooms } from '@shared/api/bitrix/rooms';
 
+import clsx from 'clsx';
+
 export function RentSection({ items, tabs }: Rooms) {
   const [activeToggles, setActiveToggles] = useState<string[]>([]);
 
@@ -26,36 +28,49 @@ export function RentSection({ items, tabs }: Rooms) {
   return (
     <section className={styles.rent}>
       <div className="container">
-        <h2 className="title">Номера</h2>
-
         {/* Тоглы */}
-        <div className={styles.switchers}>
+        <div className={clsx(styles['rent__switchers'], 'switchers')}>
+          <p className={styles['switchers__title-mobile']}>Категории номеров</p>
           {tabs.map(tab => {
             const isActive = activeToggles.includes(tab.title);
+
             return (
-              <button
+              <label
                 key={tab.title}
-                onClick={() => handleToggle(tab.title)}
-                className={isActive ? styles.active : ''}
+                className={`${styles['switchers__switch']} ${isActive ? styles.active : ''}`}
               >
-                {tab.description}
-              </button>
+                <input
+                  type="checkbox"
+                  checked={isActive}
+                  onChange={() => handleToggle(tab.title)}
+                />
+                <span className={styles.slider}></span>
+                <span className={styles.description}>{tab.description}</span>
+              </label>
             );
           })}
         </div>
 
         {/* Выбранные категории */}
         {activeToggles.length > 0 && (
-          <div className={styles.selected}>
-            {activeToggles
-              .map(title => tabs.find(t => t.title === title)?.description ?? title)
-              .join(', ')}
-          </div>
-        )}
+        <div className={styles['rent__selected-wrapper']}>
+          {activeToggles.map(title => {
+            const tab = tabs.find(t => t.title === title);
+            return (
+              <span
+                key={title} 
+                className={styles['rent__selected']}
+              >
+                {tab?.description ?? title}
+              </span>
+            );
+          })}
+        </div>
+      )}
 
         {/* Карточки */}
         {filteredRooms.length ? (
-          <div className={styles.grid}>
+          <div className={styles['rent__cards']}>
             {filteredRooms.map(room => (
               <RoomCard key={room.id} {...room} />
             ))}
