@@ -11,8 +11,8 @@ export function RentSection({ items, tabs }: Rooms) {
   const handleToggle = (title: string) => {
     setActiveToggles(prev =>
       prev.includes(title)
-        ? prev.filter(t => t !== title) 
-        : [...prev, title] 
+        ? prev.filter(t => t !== title)
+        : [...prev, title]
     );
   };
 
@@ -20,9 +20,7 @@ export function RentSection({ items, tabs }: Rooms) {
     activeToggles.length === 0
       ? items
       : items.filter(room =>
-          activeToggles.some(toggle =>
-            room.alias.includes(toggle)
-          )
+          room.alias.some(a => activeToggles.includes(a))
         );
 
   return (
@@ -30,10 +28,10 @@ export function RentSection({ items, tabs }: Rooms) {
       <div className="container">
         <h2 className="title">Номера</h2>
 
+        {/* Тоглы */}
         <div className={styles.switchers}>
           {tabs.map(tab => {
             const isActive = activeToggles.includes(tab.title);
-
             return (
               <button
                 key={tab.title}
@@ -46,12 +44,16 @@ export function RentSection({ items, tabs }: Rooms) {
           })}
         </div>
 
+        {/* Выбранные категории */}
         {activeToggles.length > 0 && (
           <div className={styles.selected}>
-            {activeToggles.join(', ')}
+            {activeToggles
+              .map(title => tabs.find(t => t.title === title)?.description ?? title)
+              .join(', ')}
           </div>
         )}
 
+        {/* Карточки */}
         {filteredRooms.length ? (
           <div className={styles.grid}>
             {filteredRooms.map(room => (
