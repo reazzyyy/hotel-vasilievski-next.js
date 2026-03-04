@@ -45,9 +45,9 @@ export default function RootLayout({
         <Script
           id="yandex-maps"
           src={`https://api-maps.yandex.ru/3.0/?apikey=${yandexMapsApiKey}&lang=ru_RU`}
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
-        <Script id="deploy-version" strategy="afterInteractive">
+        <Script id="deploy-version" strategy="lazyOnload">
           {`console.log("Deploy version: ${new Date().toLocaleDateString()}");`}
         </Script>
         <Header />
@@ -59,8 +59,8 @@ export default function RootLayout({
         </main>
         <Footer />
 
-        <Script strategy="beforeInteractive" type="text/javascript" src="https://simplegram.ru/uploads/widget.js"></Script>
-        <Script id="simplegram-widget" strategy="beforeInteractive" type="text/javascript">
+        <Script strategy="lazyOnload" type="text/javascript" src="https://simplegram.ru/uploads/widget.js"></Script>
+        <Script id="simplegram-widget" strategy="lazyOnload" type="text/javascript">
           {'SimplegramWidget.init({bot_name: "hotel_vasilevsky_bot", form: "square", size: "md", text: "" });'}
         </Script>
 
