@@ -14,7 +14,7 @@ export function PriceListSection() {
           <table className={styles['price-list__table']}>
             <thead className={styles['price-list__thead']}>
               <tr>
-                <th className={styles['price-list__th']}>Категория номера</th>
+                <th className={styles['price-list__th_one']}>Категория номера</th>
                 {data.periods.map((period, i) => (
                   <th key={i} className={styles['price-list__th']}>
                     <div className={styles['price-list__period-title']}>{period.title}</div>

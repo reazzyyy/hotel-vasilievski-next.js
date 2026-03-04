@@ -1,6 +1,17 @@
+@use "../../../shared/styles/mixins" as *;
+
 .price-list {
   &__table-wrapper {
     overflow-x: auto;
+  }
+
+  &__th {
+    &_one {
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+      color:  #222;
+    }
   }
 
   &__thead {
@@ -14,9 +25,9 @@
 
     th,
     td {
-      padding: 12px 16px;
+      padding: 24px;
       border: 1px solid #E5E7E8;
-      text-align: center;
+      text-align: left;
     }
 
     th:first-child,
@@ -26,25 +37,56 @@
   }
 
   &__period-title {
+    position: relative;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    font-size: 18px;
     font-weight: 600;
+    color: #813038;
+  
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-radius: 1px;
+      background:  #E5E7E8;
+      content: '';
+    }
   }
 
   &__period-desc {
-    display: block;
-    margin-top: 4px;
-    font-size: 13px;
-    color: #555;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 120%; 
+    color: #686F72;
   }
 
   &__category {
+    font-family: (--font-manrope);
+    font-size: 18px;
+    font-style: normal;
     font-weight: 600;
+    line-height: normal;
+    color: #222;
   }
 
   &__capacity {
-    font-size: 13px;
-    color: #555;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 120%;
+    color:  #686F72; 
   }
 
+  &__cell {
+    font-family: var(--font-alice);
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 90%; 
+    color:  #222;
+  }
+  
   &__children {
     display: flex;
     margin-top: 24px;
