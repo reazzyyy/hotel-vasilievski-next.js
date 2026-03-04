@@ -23,27 +23,27 @@ export const HERO: HeroSectionData = {
   ],
   images: [
     {
-      src: '/_static/about-hotel/about-card-1.png',
+      src: '/_static/about-hotel/about-card-1.webp',
       alt: 'Вид сверху на отель',
     },
     {
-        src: '/_static/about-hotel/about-card-2.png',
+      src: '/_static/about-hotel/about-card-2.webp',
       alt: 'Коттедж зимой',
     },
     {
-        src: '/_static/about-hotel/about-card-3.png',
+      src: '/_static/about-hotel/about-card-3.webp',
       alt: 'Ресторан',
     },
     {
-        src: '/_static/about-hotel/about-card-4.png',
+      src: '/_static/about-hotel/about-card-4.webp',
       alt: 'Сцена мероприятия',
     },
     {
-        src: '/_static/about-hotel/about-card-5.png',
+      src: '/_static/about-hotel/about-card-5.webp',
       alt: 'Аллея',
     },
     {
-        src: '/_static/about-hotel/about-card-6.png',
+      src: '/_static/about-hotel/about-card-6.webp',
       alt: 'Интерьер номера',
     },
   ],
