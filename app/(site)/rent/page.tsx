@@ -2,6 +2,7 @@ import { getSeoMetadata } from '@shared/api/bitrix/seo';
 import type { Metadata } from 'next';
 import { RentSectionServer } from '@widgets/RentSection/ui/RentSectionServer';
 // import { PriceListSection } from '@widgets/PriceListSection/ui/PriseListSection';
+import {ConditionsSection} from '@widgets/ConditionsSections/index'
 
 import { PriceList } from '@pages/price/ui/PriceList/PriceList';
 import { getPrice } from '@shared/api/bitrix/price';
@@ -20,6 +21,8 @@ export default async function RentPage() {
       <PriceList items={PRICE_LIST || []} />
 
       <RentSectionServer />
+
+      <ConditionsSection />
     </>
   );
 }
