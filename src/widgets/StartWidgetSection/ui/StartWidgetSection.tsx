@@ -4,9 +4,9 @@ import styles from './StartWidgetSection.module.scss';
 
 export function StartWidgetSection() {
   return (
-    <section className={clsx(styles['section__widget'])}>
+    <section className={clsx(styles.widget)}>
       <div className="container">
-        <div id="start-widget" className={styles.widget} />
+        <div id="start-widget" className={styles.widget__item} />
         <Widget />
       </div>
     </section>
