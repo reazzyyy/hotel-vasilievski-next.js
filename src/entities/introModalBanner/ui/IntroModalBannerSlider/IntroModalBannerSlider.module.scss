@@ -8,6 +8,7 @@
     align-items: stretch;
     justify-content: space-between;
     gap: 8px;
+
   }
 
   button {
@@ -51,6 +52,10 @@
 
     &--close {
       width: 85%;
+
+      &:only-child {
+        width: 100%;
+      }
     }
   }
 }
