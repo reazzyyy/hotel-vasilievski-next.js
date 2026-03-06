@@ -104,7 +104,8 @@ export async function Footer() {
 
         <div className={styles['footer-bottom']}>
           <p className={styles['footer-bottom__text']}>
-            © 2025 Парк-отель &quot;Васильевский&quot;
+
+            © {new Date().getFullYear()} Парк-отель &quot;Васильевский&quot;
           </p>
 
           <Image
