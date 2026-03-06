@@ -177,8 +177,37 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 import { useIsMobile } from '@shared/lib';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type ReactifiedApi = ReactifiedModule<any>;
 
-type ReactifiedApi = ReactifiedModule<typeof ymaps3>;
+type Ymaps3Global = {
+  import: (id: string) => Promise<{ reactify: unknown }>;
+  ready: Promise<void>;
+  [key: string]: unknown;
+};
+
+function getYmaps3WhenReady(): Promise<Ymaps3Global> {
+  return new Promise<Ymaps3Global>((resolve, reject) => {
+    const win = typeof window !== 'undefined' ? (window as unknown as { ymaps3?: Ymaps3Global }) : null;
+    if (win?.ymaps3) {
+      resolve(win.ymaps3);
+      return;
+    }
+    let attempts = 0;
+    const maxAttempts = 150; // 15 sec
+    const id = setInterval(() => {
+      attempts++;
+      const ym = typeof window !== 'undefined' ? (window as unknown as { ymaps3?: Ymaps3Global }).ymaps3 : undefined;
+      if (ym) {
+        clearInterval(id);
+        resolve(ym);
+      } else if (attempts >= maxAttempts) {
+        clearInterval(id);
+        reject(new Error('ymaps3 не загружен. Проверьте скрипт Яндекс.Карт и API ключ.'));
+      }
+    }, 100);
+  });
+}
 
 export function Map({ children }: { children?: React.ReactNode; }) {
   const [reactifiedApi, setReactifiedApi] = React.useState<ReactifiedApi>();
@@ -194,15 +223,25 @@ export function Map({ children }: { children?: React.ReactNode; }) {
   React.useEffect(() => {
     let isMounted = true;
 
-    Promise.all([ymaps3.import('@yandex/ymaps3-reactify'), ymaps3.ready]).then(([{ reactify }]) => {
-      if (!isMounted) return;
-      setReactifiedApi(reactify.bindTo(React, ReactDOM).module(ymaps3));
-    });
+    getYmaps3WhenReady()
+      .then((ymaps3) => {
+        if (!isMounted) return;
+        return Promise.all([ymaps3.import('@yandex/ymaps3-reactify'), ymaps3.ready]).then(([mod]) => {
+          if (!isMounted) return;
+          const reactify = mod.reactify as { bindTo: (a: typeof React, b: typeof ReactDOM) => { module: (ym: Ymaps3Global) => ReactifiedApi } };
+          setReactifiedApi(reactify.bindTo(React, ReactDOM).module(ymaps3));
+        });
+      })
+      .catch((err: unknown) => {
+        if (isMounted && process.env.NODE_ENV === 'development') {
+          // eslint-disable-next-line no-console
+          console.error('Ошибка загрузки карты:', err);
+        }
+      });
 
-    if (window.innerWidth <= 1200) {
+    if (typeof window !== 'undefined' && window.innerWidth <= 1200) {
       setMapCenter([49.300814, 53.133744]);
     }
-
 
     return () => {
       isMounted = false;

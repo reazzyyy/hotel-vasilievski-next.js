@@ -11,7 +11,7 @@
       align-items: stretch;
     }
 
-    & :global(.swiper-slide) {
+    & :global(.swiper-slide:not(.room-slider__slide)) {
       display: flex;
       height: auto;
     }

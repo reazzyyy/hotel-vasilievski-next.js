@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     images: '/app/icon0.svg',
   },
   icons: {
-    icon: '/app/icon1.png',
-    apple: '/app/apple-icon.png'
+    icon: './icon1.png',
+    apple: './apple-icon.png'
   },
   appleWebApp: {
     title: 'Парк-Отель «Васильевский»',
@@ -59,7 +59,7 @@ export default function RootLayout({
         </main>
         <Footer />
 
-        <Script strategy="lazyOnload" type="text/javascript" src="https://simplegram.ru/uploads/widget.js"></Script>
+        <Script strategy="afterInteractive" type="text/javascript" src="https://simplegram.ru/uploads/widget.js"></Script>
         <Script id="simplegram-widget" strategy="lazyOnload" type="text/javascript">
           {'SimplegramWidget.init({bot_name: "hotel_vasilevsky_bot", form: "square", size: "md", text: "" });'}
         </Script>
