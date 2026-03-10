@@ -29,6 +29,14 @@ export function IntroModalBannerSlider({ cards, onHandleClose, isMobile }: Intro
 
 
   const Controls = () => {
+    if (cards.length <= 1) return (isMobile && (
+      <div className={styles.controls}>
+        <Button variant="icon" className={styles['controls__button--close']} onClick={onHandleClose}>
+          <Image src={'/_static/x-mark.svg'} alt="Закрыть" width={24} height={24} />
+        </Button>
+      </div>
+    ));
+
     return (
       <div className={styles.controls}>
         <Button

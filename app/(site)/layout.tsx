@@ -4,8 +4,7 @@ import '../globals.scss';
 import { CallbackWithReset } from '@features/Callback';
 import { Map } from '@widgets/Map';
 import { ContactInfo } from '@widgets/Map/ui/ContactInfo';
-
-
+import { ViewTransition } from 'react';
 
 export default function SiteLayout({
   children,
@@ -13,7 +12,7 @@ export default function SiteLayout({
   children: ReactNode;
 }>) {
   return (
-    <>
+    <ViewTransition >
       {children}
 
       <CallbackWithReset
@@ -27,6 +26,6 @@ export default function SiteLayout({
         <ContactInfo />
       </Map>
 
-    </>
+    </ViewTransition>
   );
 }

@@ -3,9 +3,10 @@ import styles from './RoomSlider.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
+import clsx from 'clsx';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-// Import Swiper styles
+// Import Swiper styles`   
 
 // import required modules
 import { Pagination } from 'swiper/modules';
@@ -52,12 +53,11 @@ export function RoomSlider({
               allowTouchMove={!isTouchDevice}
             >
               {limitedImages.map((image, index) => (
-                <SwiperSlide key={index}>
+                <SwiperSlide key={index} className={clsx(styles['room-slider__slide'], 'room-slider__slide')}>
                   <Image
                     src={process.env.NEXT_PUBLIC_SITE_BASE_URL + image}
                     alt={image}
-                    width={415}
-                    height={280}
+                    fill
                     sizes="(max-width: 968px) 100vw"
                     priority={index === 0}
                     className={styles['room-slider__image']}
