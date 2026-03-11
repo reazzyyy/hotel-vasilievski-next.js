@@ -8,7 +8,7 @@ import { InfoCardsSlider } from '@shared/ui';
 import type { Metadata } from 'next';
 
 type Props = {
-  params: Promise<{ slug: string; }>;
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -22,13 +22,17 @@ export default async function NewsDetailPage({ params }: Props) {
 
   const SIMILAR_NEWS = await getNews();
 
-  const breadcrumbs = [...BREADCRUMBS_ITEMS, {
-    label: 'Новости',
-    href: '/news',
-  }, {
-    label: news?.title || '',
-    href: `/news/${slug}`,
-  }];
+  const breadcrumbs = [
+    ...BREADCRUMBS_ITEMS,
+    {
+      label: 'Новости',
+      href: '/news',
+    },
+    {
+      label: news?.title || '',
+      href: `/news/${slug}`,
+    },
+  ];
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
@@ -39,18 +43,23 @@ export default async function NewsDetailPage({ params }: Props) {
           <div className={styles['news-detail__wrapper']}>
             {(news?.description?.[0] || news?.subtitle) && (
               <div className={styles['news-detail__content']}>
-
                 <h3>{news?.subtitle}</h3>
 
-
-                <div className={styles['news-detail__info']} dangerouslySetInnerHTML={{ __html: String(news?.description) }}></div>
-
-
+                <div
+                  className={styles['news-detail__info']}
+                  dangerouslySetInnerHTML={{ __html: String(news?.description) }}
+                ></div>
               </div>
             )}
 
             {news?.image && (
-              <Image className={styles['news-detail__image']} src={'https://hotel-vasilevsky.ru' + news?.image} alt={news?.title} width={850} height={400} />
+              <Image
+                className={styles['news-detail__image']}
+                src={'https://hotel-vasilevsky.ru' + news?.image}
+                alt={news?.title}
+                width={850}
+                height={400}
+              />
             )}
           </div>
         </div>
@@ -59,7 +68,7 @@ export default async function NewsDetailPage({ params }: Props) {
       <section className={styles['similar']}>
         <div className="container">
           <h2 className={styles['similar__title']}>Похожие новости</h2>
-          <InfoCardsSlider cards={SIMILAR_NEWS} href='/news' />
+          <InfoCardsSlider cards={SIMILAR_NEWS} href="/news" />
         </div>
       </section>
     </>

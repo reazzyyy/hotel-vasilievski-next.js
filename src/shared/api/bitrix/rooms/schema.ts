@@ -6,10 +6,14 @@ export const RoomSchema = z.object({
   name: z.string(),
   description: z.string(),
   price: z.string(),
-  characteristics: z.array(z.object({
-    icon: z.string(),
-    title: z.string(),
-  })).optional(),
+  characteristics: z
+    .array(
+      z.object({
+        icon: z.string(),
+        title: z.string(),
+      }),
+    )
+    .optional(),
   alias: z.array(z.string()),
   alias_ru: z.array(z.string()),
   images: z.array(z.string()),
@@ -26,13 +30,12 @@ export const RoomListSchema = z.array(RoomSchema);
 
 export const RoomsShema = z.object({
   items: RoomListSchema,
-  tabs: TabsList
+  tabs: TabsList,
 });
 
 export const RoomResponseSchema = z.object({
-  result: RoomsShema
+  result: RoomsShema,
 });
-
 
 export type Room = z.infer<typeof RoomSchema>;
 export type Rooms = z.infer<typeof RoomsShema>;
