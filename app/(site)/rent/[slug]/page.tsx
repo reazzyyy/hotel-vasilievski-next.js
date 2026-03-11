@@ -11,7 +11,7 @@ import { PriceList } from '@/pages/price/index';
 import { getPrice } from '@shared/api/bitrix/price';
 import { ConditionsSection } from '@widgets/ConditionsSections/ui/ConditionsSections';
 import { getRooms } from '@/shared/api/bitrix/rooms';
-import { RoomsSlider } from '@shared/ui/roomSlider/RoomSlider';
+import { RoomSimilarSlider } from '@shared/ui/RoomSimilarSlider/RoomSimilarSlider';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -137,7 +137,7 @@ export default async function RentDetailPage({ params }: Props) {
       <section className={styles['rent-slider']}>
         <div className="container">
           <h2 className={styles['rent-slider__title']}>Похожие номера</h2>
-          <RoomsSlider items={rooms.items} />
+          <RoomSimilarSlider items={rooms.items} />
         </div>
       </section>
 

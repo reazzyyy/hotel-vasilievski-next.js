@@ -5,9 +5,9 @@ import type { Room } from '@shared/api/bitrix/rooms';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { useRef } from 'react';
-import styles from './RoomSlider.module.scss';
+import styles from './RoomSimilarSlider.module.scss';
 
-export function RoomsSlider({ items, isTouchDevice }: { items: Room[]; isTouchDevice?: boolean }) {
+export function RoomSimilarSlider({ items, isTouchDevice }: { items: Room[]; isTouchDevice?: boolean }) {
   const swiperRef = useRef<SwiperType | null>(null);
 
   const slidePrev = () => {
@@ -20,7 +20,7 @@ export function RoomsSlider({ items, isTouchDevice }: { items: Room[]; isTouchDe
 
   return (
     <div className={styles['rooms-slider']}>
-      <div className={styles.controls}>
+      <div className={styles.controls} data-count={items.length}>
         <button onClick={slidePrev} aria-label="Предыдущий слайд">
           {'<'}
         </button>
