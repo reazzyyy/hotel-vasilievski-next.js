@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RentPage() {
   return (
-    <>
+    <>asd
       <h2 className={'title'}>Аренда коттеджей в Самарской области</h2>
 
     </>
