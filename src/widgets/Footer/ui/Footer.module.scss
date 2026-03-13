@@ -134,7 +134,7 @@
         @include bp-min(lg) {
           @include bp(xxxlCustom) {
             padding-top: 28px;
-            grid-area: 7 / 3 / 5 / 4;
+            grid-area: 4 / 3 / 5 / 4;
           }
         }
 
@@ -167,14 +167,14 @@
           @include bp(lg) {
             margin-top: 20px;
             padding-bottom: 20px;
-            grid-area: 6 / 3 / 9 / 4;
+            grid-area: 5 / 3 / 7 / 4;
           }
         }
 
         @include bp-min(lg) {
           @include bp(xxxlCustom) {
             padding-top: 20px;
-            grid-area: 4 / 5 / 3 / 4;
+            grid-area: 2 / 5 / 4 / 4;
           }
         }
 
@@ -205,7 +205,7 @@
         @include bp-min(lg) {
           @include bp(xxxlCustom) {
             margin-top: 28px;
-            grid-area: 5 / 4 / 6 / 4;
+            grid-area: 4 / 4 / 5 / 4;
           }
         }
 
