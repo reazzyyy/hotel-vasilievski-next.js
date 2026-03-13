@@ -4,7 +4,7 @@
   &__title {
     margin-bottom: 40px;
     text-align: center;
-  
+
     @include bp(md) {
       margin-bottom: 28px;
       font-size: 32px;
@@ -21,22 +21,25 @@
       &__card {
         max-width: 415px;
         flex-grow: 1;
-  
+
         & h3:not(.composition-more__title) {
           margin: 0;
           margin-right: auto;
           font-size: 40px;
         }
-  
+
         @include bp(xxlCustom) {
           max-width: unset;
+        }
+
+        @include bp(md) {
+          aspect-ratio: unset;
         }
       }
     }
   }
 
   &-more {
-    
     display: flex;
     padding: 32px;
     border-radius: 12px;
@@ -47,14 +50,14 @@
     background-position: right;
     background-repeat: no-repeat;
     background-size: cover;
-  
+
     @include bp(md) {
       padding: 20px;
     }
-  
+
     &__title {
       margin-bottom: 20px;
-  
+
       span {
         margin-bottom: 20px;
         font-family: var(--font-alice);
@@ -63,16 +66,16 @@
         color: var(--color-text-brend);
       }
     }
-  
+
     &__text {
       margin-bottom: 46px;
       color: var(--color-text-neutral-600);
     }
-  
+
     & a {
       & button {
         min-width: 100%;
-  
+
         & div {
           display: flex;
           align-items: center;
@@ -80,7 +83,7 @@
         }
       }
     }
-  
+
     & a:first-of-type {
       & button {
         margin-bottom: 12px;
@@ -88,7 +91,3 @@
     }
   }
 }
-
-
-
-
