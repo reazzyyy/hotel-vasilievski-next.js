@@ -11,9 +11,7 @@ export async function AboutHotelSection() {
     <section className={styles['about']}>
       <div className={`container ${styles['about-container']}`}>
         <h2 className={styles.title__mobile}>{ABOUT_HOTEL.title}</h2>
-        <div className={styles['about-sliders']}>
-          <Slider images={ABOUT_HOTEL.images} />
-        </div>
+        <Slider images={ABOUT_HOTEL.images} />
 
         <div className={styles.wrapper}>
           <h2 className={styles.title__desktop}>{ABOUT_HOTEL.title}</h2>
