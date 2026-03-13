@@ -3,7 +3,9 @@
 .service-card {
   position: relative;
   display: flex;
-  height: 480px;
+
+  // height: 480px;
+  aspect-ratio: 415 / 480;
   padding: 0 20px 40px;
   border-radius: 12px;
   flex-direction: column;
@@ -76,7 +78,7 @@
   &-top {
     z-index: 1;
     display: flex;
-    padding: 20px 0;
+    padding: 20px 12px;
     align-items: center;
     justify-content: space-between;
 
@@ -152,6 +154,7 @@
     background: #FFF;
 
     &:not(.slider-card) {
+
       &::before,
       &::after {
         display: none;
@@ -212,7 +215,7 @@
     }
 
     @include bp(md) {
-      height: 400px;
+      // height: 400px;
 
       & .service {
         &-card {

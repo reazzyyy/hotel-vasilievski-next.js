@@ -77,15 +77,20 @@ export function HeaderLaptop({ menu }: HeaderLaptopProps) {
                 const hasChildren = item.children.length > 0;
                 const isOpen = activeDropdown === item.text;
 
-                const handleDropdownClick = () => {
+                const handleDropdownHover = () => {
                   if (!hasChildren) return;
-                  setActiveDropdown((prev) => (prev === item.text ? null : item.text));
+                  setActiveDropdown(item.text);
                 };
 
                 return (
-                  <li key={item.link} className={stylesHeaderDesktop['header__menu-item']}>
+                  <li
+                    key={item.link}
+                    onClick={() => setMenuOpen(false)}
+                    onMouseEnter={handleDropdownHover}
+                    className={stylesHeaderDesktop['header__menu-item']}
+                  >
                     {hasChildren ? (
-                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']} onClick={() => setMenuOpen(false)} onMouseEnter={handleDropdownClick}>
+                      <Link href={item.link} className={stylesHeaderDesktop['header__dropdown-trigger']}>
                         {item.text}
                         <div className={clsx(stylesHeaderDesktop['header__icon'], isOpen && stylesHeaderDesktop['is-icon-open'])}>
                           <Image src="/_static/chevron-down.svg" alt="Стрелка" width={24} height={24} />

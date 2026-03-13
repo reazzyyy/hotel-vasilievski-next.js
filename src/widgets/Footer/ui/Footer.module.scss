@@ -20,7 +20,7 @@
     gap: 24px;
 
     @include bp-min(md) {
-      gap: 0;
+      gap: 0 12px;
     }
 
     @include bp-min(md) {

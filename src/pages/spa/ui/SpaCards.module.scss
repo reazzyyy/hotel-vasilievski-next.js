@@ -2,7 +2,7 @@
 
 .spa {
   padding-top: 24px;
-  
+
   &__title {
     @include bp(md) {
       text-align: start;
@@ -34,7 +34,9 @@
     @include bp(xxlCustom) {
       max-width: unset;
     }
+
+    @include bp(md) {
+      aspect-ratio: unset;
+    }
   }
 }
-
-  

@@ -10,7 +10,9 @@
 
       @include bp(md) {
         min-width: 100%;
+        aspect-ratio: unset;
       }
+
     }
 
     &__group {

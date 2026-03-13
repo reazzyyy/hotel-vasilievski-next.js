@@ -70,7 +70,7 @@ export default function RootLayout({
         })(document, window, "yandex_metrika_callbacks");`}
         </Script>
 
-        <noscript><div><Image src="https://mc.yandex.ru/watch/13607444" style={{ position: 'absolute', left: '-9999px' }} alt="" /></div></noscript>
+        <noscript><div><Image src="https://mc.yandex.ru/watch/13607444" width={0} height={0} style={{ position: 'absolute', left: '-9999px' }} alt="" /></div></noscript>
 
         <Script
           id="yandex-maps"
