@@ -36,7 +36,6 @@ export default async function ContactsPage() {
               <div className={styles['contacts__block-item']}>
                 {!isMobile ? (
                   <>
-                    <CopyItem text="+7 (846) 231-46-75" link="tel:+7 (846) 231-46-75" />
                     <CopyItem text="+7 (846) 922-67-37" link="tel:+7 (846) 922-67-37" />
                     <CopyItem text="+7 (846) 312-66-77" link="tel:+7 (846) 312-66-77" />
                   </>
