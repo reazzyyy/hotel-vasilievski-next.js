@@ -81,7 +81,7 @@ export default async function ContactsPage() {
               <div className={styles['contacts__block-item']}>
                 <p className={styles['contacts__block-title']}><Image src={'/_static/earth.svg'} alt='location' width={24} height={24} /> Соцсети</p>
               </div>
-              <a href="https://vk.com/example" target="_blank" rel="noopener noreferrer" className={styles['contacts__block-text']}>
+              <a href="https://vk.com/vasilevskyparkhotel" target="_blank" rel="noopener noreferrer" className={styles['contacts__block-text']}>
                 <Image src={'/_static/vk-blue.svg'} alt='Иконка ВКонтакте' width={24} height={24} />
                 Перейти
                 <Image src={'/_static/arrow-right-blue.svg'} alt='Иконка стрелки' width={24} height={24} />

@@ -6,4 +6,5 @@ export type SliderImage = {
 
 export type SliderProps = {
   images: SliderImage[];
+  maxThumbnails?: number;
 };

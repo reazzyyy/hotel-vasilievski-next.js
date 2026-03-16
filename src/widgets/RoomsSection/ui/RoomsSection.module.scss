@@ -1,7 +1,6 @@
 .rooms {
   &-slider {
     margin-bottom: 40px;
-
   }
 
   &-swiper {
@@ -11,7 +10,7 @@
       align-items: stretch;
     }
 
-    & :global(.swiper-slide) {
+    & :global(.swiper-slide:not(.room-slider__slide)) {
       display: flex;
       height: auto;
     }

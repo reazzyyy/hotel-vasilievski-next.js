@@ -1,5 +1,5 @@
 import { RentSectionServer } from '@widgets/RentSection/ui/RentSectionServer';
-import {ConditionsSection} from '@widgets/ConditionsSections/index'
+import { ConditionsSection } from '@widgets/ConditionsSections/index';
 
 import { PriceList } from '@pages/price/ui/PriceList/PriceList';
 import { getPrice } from '@shared/api/bitrix/price';

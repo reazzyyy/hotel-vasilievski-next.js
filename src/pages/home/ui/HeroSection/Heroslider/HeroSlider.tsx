@@ -18,7 +18,7 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
     <Swiper
       className={styles['hero__slider']}
       effect={'fade'}
-      loop={true}
+      loop={slides.length > 1}
       fadeEffect={{
         crossFade: true,
       }}
