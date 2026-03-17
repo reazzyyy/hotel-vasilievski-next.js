@@ -36,15 +36,26 @@
   }
 
   &__thumbSlide {
+    height: auto;
+    border: 2px solid transparent;
+
     img {
-      width: 114px;
-      height: 126.5px;
+      width: 100%;
+      min-width: 114px;
+      height: 100%;
+      border-radius: 12px;
 
       @include bp(md) {
         width: 100%;
+        min-width: unset;
         height: 100%;
         aspect-ratio: 1 / 1;
       }
+    }
+
+    &:global(.swiper-slide-thumb-active) {
+      border: 2px solid #813038;
+      border-radius: 14px;
     }
   }
 

@@ -129,18 +129,6 @@
       }
     }
 
-    &--pt {
-      padding-top: 0;
-      padding-bottom: 0;
-    }
-
-    &__similar {
-      display: flex;
-      max-width: 850px;
-      flex-direction: column;
-      gap: 20px;
-    }
-
     &__card {
       display: flex;
       max-width: 415px;

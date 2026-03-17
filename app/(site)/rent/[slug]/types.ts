@@ -21,7 +21,7 @@ export const RENT_DETAIL_DATA = {
     },
     {
       id: '2',
-      title: 'Кондиционер',
+      title: 'душ',
       icon: '/_static/icons/wind.svg',
     },
     {
@@ -31,17 +31,102 @@ export const RENT_DETAIL_DATA = {
     },
     {
       id: '4',
-      title: 'Кондиционер',
+      title: 'душ',
       icon: '/_static/icons/wind.svg',
     },
     {
       id: '5',
-      title: 'Кондиционер',
+      title: 'душ',
       icon: '/_static/icons/wind.svg',
     },
     {
       id: '6',
-      title: '12 услуг',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '7',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '8',
+      title: 'Кондиционер',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '9',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '10',
+      title: 'Кондиционер',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '11',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '13',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '14',
+      title: 'Кондиционер',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '15',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '16',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '17',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '18',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '19',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '20',
+      title: 'Кондиционер',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '21',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '22',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '23',
+      title: 'душ',
+      icon: '/_static/icons/wind.svg',
+    },
+    {
+      id: '24',
+      title: 'душ',
       icon: '/_static/icons/wind.svg',
     },
   ],
@@ -55,80 +140,6 @@ export const RENT_DETAIL_DATA = {
       id: '2',
       title: 'Выходные',
       price: '35 000₽',
-    },
-  ],
-};
-
-export const RENT_DETAIL_INFO = {
-  title: 'Описание',
-  characteristics: {
-    area: '24 м²',
-    guests: '1-3 человека',
-  },
-  description:
-    'Уютный однокомнатный номер с кухней и отдельным санузлом. Номер находится в одноэтажном срубовом доме. В доме 4 номера, каждый номер имеет отдельный вход. В номере возможны различные варианты размещения (1 односпальная кровать+диван-кровать / 2 раздельные кровати / двуспальная кровать)',
-  cards: [
-    {
-      id: '1',
-      title: 'В номере',
-      services: [
-        {
-          id: '1',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '2',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '3',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '4',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '5',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-      ],
-    },
-    {
-      id: '2',
-      title: 'В ванной комнате',
-      services: [
-        {
-          id: '1',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '2',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '3',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '4',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-        {
-          id: '5',
-          title: 'Кондиционер',
-          icon: '/_static/icons/wind.svg',
-        },
-      ],
     },
   ],
 };

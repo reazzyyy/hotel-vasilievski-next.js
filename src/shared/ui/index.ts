@@ -9,6 +9,7 @@ export { ServiceCard } from './serviceCard';
 export { Table } from './table';
 export { ServiceCardsSlider } from './cardsSlider';
 export { InfoCardsSlider } from './cardsSlider';
+export { ExpandableServices } from './ExpandableServices/ExpandableServices';
 
 export type { HeroProps } from './hero';
 export type { ButtonProps, ButtonAsButton, ButtonAsLink } from './button';
@@ -19,5 +20,3 @@ export { FAQ_DATA } from './accordion';
 export type { SliderProps } from './slider';
 export { TableSchema } from './table';
 export type { TableProps } from './table';
-
-
