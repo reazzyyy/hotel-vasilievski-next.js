@@ -145,6 +145,7 @@
         flex: 1 1 49%;
         font-size: 18px;
         font-weight: 600;
+        line-height: 155%;
         color: var(--color-text-neutral-600);
 
         @include bp(md) {

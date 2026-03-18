@@ -36,14 +36,11 @@ export default async function ContactsPage() {
               <div className={styles['contacts__block-item']}>
                 {!isMobile ? (
                   <>
-                    <CopyItem text="+7 (846) 231-46-75" link="tel:+7 (846) 231-46-75" />
                     <CopyItem text="+7 (846) 922-67-37" link="tel:+7 (846) 922-67-37" />
                     <CopyItem text="+7 (846) 312-66-77" link="tel:+7 (846) 312-66-77" />
                   </>
                 ) : (
                   <>
-                    <a className={styles['contacts__block-text']} href="tel:+7 (846) 231-46-75" >+7 (846) 231-46-75
-                      <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                     <a className={styles['contacts__block-text']} href="tel:+7 (846) 922-67-37" >+7 (846) 922-67-37 <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                     <a className={styles['contacts__block-text']} href="tel:+7 (846) 312-66-77" >+7 (846) 312-66-77 <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                   </>
