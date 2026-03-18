@@ -41,8 +41,6 @@ export default async function ContactsPage() {
                   </>
                 ) : (
                   <>
-                    <a className={styles['contacts__block-text']} href="tel:+7 (846) 231-46-75" >+7 (846) 231-46-75
-                      <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                     <a className={styles['contacts__block-text']} href="tel:+7 (846) 922-67-37" >+7 (846) 922-67-37 <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                     <a className={styles['contacts__block-text']} href="tel:+7 (846) 312-66-77" >+7 (846) 312-66-77 <div className={styles['contacts__block-icon']}><Image src={'/_static/phone.svg'} alt='phone' width={24} height={24} /></div></a>
                   </>

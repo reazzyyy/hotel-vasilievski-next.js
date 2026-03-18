@@ -48,7 +48,7 @@ export function ReviewCardSlider({ cards }: ReviewCardSliderProps) {
         }}
       >
         {cards?.map((review: ReviewCardProps) => (
-          <SwiperSlide key={review.id}>
+          <SwiperSlide className={styles['review-card-slide']} key={review.id}>
             <ReviewCard {...review} />
           </SwiperSlide>
         ))}
