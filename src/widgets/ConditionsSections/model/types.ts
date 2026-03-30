@@ -1,20 +1,6 @@
-export interface ImportantPoint {
-  img: string;
-  text: string;
-}
+import type { Conditions } from '@shared/api/bitrix/conditions';
 
-export interface ImportantBlock {
-  title: string;
-  points: ImportantPoint[];
-}
-
-export interface ConditionsSection {
-  important: ImportantBlock;
-  conditions: string[];
-}
-
-
-export const CONDITIONS_SECTION: ConditionsSection = {
+export const CONDITIONS_SECTION: Conditions = {
   important: {
     title: 'Важно',
     points: [
