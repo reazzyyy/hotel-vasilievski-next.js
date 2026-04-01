@@ -1,0 +1,49 @@
+@use "../../styles/mixins.scss" as *;
+
+.rooms-slider {
+  position: relative;
+  width: 100%;
+}
+
+.rooms-swiper {
+  padding: 20px 0;
+
+  :global(.swiper-slide) {
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+.controls {
+  position: absolute;
+  top: -94px;
+  right: 0;
+  display: flex;
+  gap: 12px;
+
+  &[data-count="1"],
+  &[data-count="2"],
+  &[data-count="3"],
+  &[data-count="4"] {
+    display: none;
+  }
+
+  @include bp(md) {
+    display: none;
+  }
+
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    background-color: var(--color-secondary);
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+
+    &[disabled] {
+      opacity: 0.5;
+    }
+  }
+}

@@ -1,0 +1,151 @@
+@use "../../../shared/styles/mixins" as *;
+
+.rent {
+  padding-top: 0;
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(415px, 1fr));
+    gap: 20px;
+
+    @include bp(sm) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+
+  & .room {
+    height: 100%;
+  }
+
+  & .switchers {
+    &__title-mobile {
+      display: none;
+      margin-bottom: 12px;
+      font-family: var(--font-alice);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 100%;
+      color: var(--color-text-primary);
+
+      @include bp(xl) {
+        display: block;
+      }
+    }
+
+    &__switch {
+      position: relative;
+      display: flex;
+      padding: 7px 20px;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+
+      input {
+        position: absolute;
+        width: 0;
+        height: 0;
+        opacity: 0;
+      }
+
+      @include bp(xl) {
+        padding: 7px 0;
+      }
+
+      .slider {
+        position: relative;
+        width: 32px;
+        height: 20px;
+        border-radius: 20px;
+        background-color: #cfd2d2;
+        transition: background-color 0.3s;
+
+        &::before {
+          position: absolute;
+          top: 2px;
+          left: 2px;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background-color: #fff;
+          transition: transform 0.3s;
+          content: "";
+        }
+      }
+
+      input:checked+.slider {
+        background-color: #595f61;
+      }
+
+      input:checked+.slider::before {
+        transform: translateX(12px);
+      }
+
+      .description {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: normal;
+        color: var(--color-text-neutral-600);
+      }
+    }
+  }
+
+  &__switchers {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 40px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #E5E7E8;
+
+    @include bp(xl) {
+      width: 100%;
+      padding: 20px;
+      flex-flow: column wrap;
+    }
+  }
+
+
+
+
+  &__selected-wrapper {
+    display: flex;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    row-gap: 15px;
+
+    @include bp(md) {
+      display: none;
+    }
+  }
+
+  &__selected {
+    position: relative;
+    padding: 0 20px;
+    font-family: var(--font-alice);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 90%;
+    color: var(--color-text-primary);
+
+    @include fluid-size(font-size, 64px, 36px);
+
+    &:not(:first-child)::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 1px;
+      height: 40px;
+      border-radius: 10px;
+      background: #CFD2D2;
+      transform: translateY(-50%);
+      content: '';
+    }
+
+    &:first-child {
+      padding-left: 0;
+    }
+  }
+
+
+}

@@ -1,0 +1,46 @@
+.services {
+  display: flex;
+  margin-bottom: 8px;
+  flex-direction: column;
+  gap: 16px;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__item {
+    display: flex;
+    padding: 8px 24px;
+    border-radius: 12px;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    background-color: #f5f6f6;
+
+    & p {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 100%;
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__button {
+    padding: 8px 24px;
+    border: 1px solid #cfd2d2;
+    border-radius: 12px;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+
+    & span {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 100%;
+      color: var(--color-text-primary);
+    }
+  }
+}

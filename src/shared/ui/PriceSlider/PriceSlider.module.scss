@@ -1,0 +1,71 @@
+@use "../../styles/mixins.scss" as *;
+
+.slider {
+  position: relative;
+  max-width: 250px;
+  margin-left: auto;
+
+  @include bp(xxxlCustom) {
+    margin-left: unset;
+  }
+
+  @include bp(md) {
+    width: 100%;
+    max-width: unset;
+    margin-bottom: 22px;
+    order: -1;
+  }
+
+  :global(.swiper-pagination) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: auto; // важно
+    display: flex;
+    width: auto; // важно
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background: #813038;
+  }
+
+  :global(.swiper-pagination-bullet) {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+.dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #cfd2d2;
+  cursor: pointer;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @include bp(md) {
+    padding: 6px 12px;
+  }
+}
+
+.amount {
+  font-family: var(--font-alice);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 90%;
+  color: #813038;
+}
+
+.title {
+  font-family: var(--font-manrope);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 100%;
+  color: #595f61;
+}

@@ -4,13 +4,20 @@ import { PRICE_FAQ_DATA } from '../../model/types';
 import { Table } from '@shared/ui';
 import { parseTableFromHtml } from '@shared/ui/table/helper';
 import { type PriceList } from '@shared/api/bitrix/price';
+import clsx from 'clsx';
 
-export function PriceList({ items }: { items: PriceList; }) {
+interface PriceListProps {
+  items: PriceList;
+  title?: string;
+  className?: string;
+}
+
+export function PriceList({ items, title, className }: PriceListProps) {
   const DATA = items.map(item => ({ ...item, table: parseTableFromHtml(item.table) }));
   return (
-    <section className={styles.price}>
+    <section className={clsx(styles.price, className)}>
       <div className="container">
-        <h1 className={`title ${styles['price__title']}`}>Прайс-лист</h1>
+        {title && <h1 className={`title ${styles['price__title']}`}>{title}</h1>}
         <div className={styles['price__wrapper']}>
           {DATA.map((item, index) => (
 
