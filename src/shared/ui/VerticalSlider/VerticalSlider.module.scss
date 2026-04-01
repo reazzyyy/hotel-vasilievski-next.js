@@ -36,8 +36,14 @@
   }
 
   &__thumbSlide {
-    height: auto;
+    display: flex;
+    height: 126px;
     border: 2px solid transparent;
+
+    @include bp(md) {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
 
     img {
       width: 100%;
@@ -46,9 +52,8 @@
       border-radius: 12px;
 
       @include bp(md) {
-        width: 100%;
         min-width: unset;
-        height: 100%;
+        height: auto;
         aspect-ratio: 1 / 1;
       }
     }

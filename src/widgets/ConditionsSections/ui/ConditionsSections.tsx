@@ -1,9 +1,10 @@
 import clsx from 'clsx';
 import { CONDITIONS_SECTION } from '../model';
 import styles from './ConditionsSections.module.scss';
+import type { Conditions } from '@shared/api/bitrix/conditions';
+import Image from 'next/image';
 
-export const ConditionsSection = () => {
-  const { important, conditions } = CONDITIONS_SECTION;
+export const ConditionsSection = ({ conditions, important }: Conditions) => {
 
   return (
     <section className={styles.conditions}>
@@ -19,20 +20,20 @@ export const ConditionsSection = () => {
             <div className={styles['important__list']}>
               {important.points.map((item, index) => (
                 <div key={index} className={styles['important__item']}>
-                  <img className={styles['important__img']} src={item.img} alt="" />
+                  <Image className={styles['important__img']} src={item.img ?? ''} alt="" width={48} height={48} />
                   <span className={styles['important__description']}>{item.text}</span>
                 </div>
               ))}
             </div>
           </div>
 
-         <div className={styles['conditions__list-wrapper']}>
-          <ol className={styles['conditions__list']}>
+          <div className={styles['conditions__list-wrapper']}>
+            <ol className={styles['conditions__list']}>
               {conditions.map((item, index) => (
                 <li key={index}>{item}</li>
               ))}
             </ol>
-          </div>       
+          </div>
         </div>
       </div>
     </section>

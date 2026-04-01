@@ -1,7 +1,7 @@
 'use client';
 import styles from './VerticalSlider.module.scss';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Thumbs } from 'swiper/modules';
+import { FreeMode, Navigation, Thumbs } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import Image from 'next/image';
 import { SliderProps } from '../slider/model/types';
@@ -12,12 +12,12 @@ import { useIsMobile } from '@shared/lib';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
+import 'swiper/css/free-mode';
+
 
 export function VerticalSlider({ images, maxThumbnails = 4 }: SliderProps) {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
   const mainSwiperRef = useRef<SwiperType | null>(null);
-
-  const visibleImages = images.slice(0, maxThumbnails);
 
   const handlePrev = () => mainSwiperRef.current?.slidePrev();
   const handleNext = () => mainSwiperRef.current?.slideNext();
@@ -29,8 +29,8 @@ export function VerticalSlider({ images, maxThumbnails = 4 }: SliderProps) {
       {/* Основной слайдер */}
       <Swiper
         slidesPerView={1}
-        modules={[Navigation, Thumbs]}
-        navigation={true}
+        modules={[FreeMode, Navigation, Thumbs]}
+        loop={true}
         thumbs={{ swiper: thumbsSwiper }}
         className={styles.slider__main}
         onSwiper={(swiper) => (mainSwiperRef.current = swiper)}
@@ -51,20 +51,23 @@ export function VerticalSlider({ images, maxThumbnails = 4 }: SliderProps) {
       {/* Миниатюры справа */}
       <div className={styles.slider__thumbnails}>
         <Swiper
-          slidesPerView={isMobile ? 3.4 : visibleImages.length}
+          slidesPerView={isMobile ? 3.4 : maxThumbnails}
           direction={isMobile ? 'horizontal' : 'vertical'}
-          modules={[Thumbs]}
-          onSwiper={(swiper) => setThumbsSwiper(swiper)}
-          className={styles.slider__thumbs}
+          freeMode={true}
+          watchSlidesProgress={true}
+          onSwiper={setThumbsSwiper}
           spaceBetween={8}
+          // loop={true}
+          modules={[FreeMode, Thumbs]}
+          className={styles.slider__thumbs}
         >
-          {visibleImages.map((image) => (
+          {images.map((image) => (
             <SwiperSlide key={image.id} className={styles.slider__thumbSlide}>
               <Image
                 alt={image.alt ?? ''}
                 src={image.src}
-                width={80}
-                height={80}
+                width={200}
+                height={200}
                 className={styles.slider__thumbnail}
               />
             </SwiperSlide>

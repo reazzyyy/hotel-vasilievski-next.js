@@ -5,6 +5,7 @@ import { PriceList } from '@pages/price/ui/PriceList/PriceList';
 import { getPrice } from '@shared/api/bitrix/price';
 import { Breadcrumbs, BREADCRUMBS_ITEMS } from '@shared/ui/Breadcrumbs';
 import styles from './page.module.scss';
+import { CONDITIONS_SECTION } from '@/widgets/ConditionsSections/model';
 
 export default async function RentPage() {
   const PRICE_LIST = await getPrice();
@@ -23,7 +24,7 @@ export default async function RentPage() {
 
       <RentSectionServer />
 
-      <ConditionsSection />
+      <ConditionsSection {...CONDITIONS_SECTION} />
     </>
   );
 }
