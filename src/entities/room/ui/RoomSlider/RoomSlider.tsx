@@ -6,7 +6,7 @@ import { useRef } from 'react';
 import clsx from 'clsx';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
-// Import Swiper styles`   
+// Import Swiper styles`
 
 // import required modules
 import { Pagination } from 'swiper/modules';
@@ -67,7 +67,9 @@ export function RoomSlider({
             </Swiper>
           </div>
         )}
-        {isTouchDevice && <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + images[0]} alt={images[0]} fill priority={true} />}
+        {isTouchDevice && (
+          <Image src={process.env.NEXT_PUBLIC_SITE_BASE_URL + images[0]} alt={images[0]} fill priority={true} />
+        )}
       </div>
     </Link>
   );

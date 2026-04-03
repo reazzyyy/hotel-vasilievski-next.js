@@ -1,4 +1,4 @@
-@use '../../../../src/shared/styles/mixins.scss' as *;
+@use "../../shared/styles/mixins" as *;
 
 .spa-detail {
   padding-top: 24px;
@@ -69,8 +69,6 @@
     @include bp(lg) {
       flex-direction: column;
     }
-
-    
   }
 
   &__item {
@@ -108,7 +106,7 @@
     }
 
     &:only-child {
-        min-width: 100%;
+      min-width: 100%;
     }
 
   }

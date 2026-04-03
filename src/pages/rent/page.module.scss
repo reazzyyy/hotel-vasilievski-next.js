@@ -1,0 +1,10 @@
+@use "../../shared/styles/mixins" as *;
+
+.rent {
+  &__pricelist {
+    margin-bottom: 24px;
+    padding-block: 0;
+
+
+  }
+}

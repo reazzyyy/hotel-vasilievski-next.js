@@ -20,7 +20,7 @@ export function HeroSection({ title, tags, slides, rating }: HeroSectionProps) {
       <section className={styles.hero}>
         <div className={clsx(styles.container, 'container')}>
           <video
-            src="/_static/hero_winter.mp4"
+            src="/_static/hero_0304.mp4"
             autoPlay
             muted
             loop

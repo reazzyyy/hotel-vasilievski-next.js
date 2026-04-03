@@ -1,6 +1,7 @@
 import Button from '../button';
 import styles from './Accordion.module.scss';
 import type { AccordionItemProps } from './model';
+import clsx from 'clsx';
 
 export function Accordion(props: AccordionItemProps) {
   const { variant } = props;
@@ -18,7 +19,7 @@ export function Accordion(props: AccordionItemProps) {
           {variant === 'price-list' && props.pdf && (
             <Button
               variant="primary"
-              className={styles.button}
+              className={clsx(styles.button, styles['button--price-list'])}
               link={process.env.NEXT_PUBLIC_SITE_BASE_URL + props.pdf}
               target="_blank"
               rel="noopener noreferrer"

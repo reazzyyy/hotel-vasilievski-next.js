@@ -1,4 +1,4 @@
-@use '../../../../src/shared/styles/mixins.scss' as *;
+@use "../../shared/styles/mixins" as *;
 
 .news-detail {
   padding-top: 24px;
@@ -52,7 +52,6 @@
 
   &__image {
     width: 100%;
-    max-width: 850px;
     height: 100%;
     border-radius: 12px;
     object-fit: cover;
