@@ -3,10 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "set NODE_OPTIONS=--require ./scripts/suppress-baseline-warning.js",
     "dev": "next dev",
-    "prebuild": "set NODE_OPTIONS=--require ./scripts/suppress-baseline-warning.js",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "lint:styles": "stylelint \"**/*.{css,scss}\"",
